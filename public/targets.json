@@ -30,6 +30,21 @@
   "vsxType": null
  },
  {
+  "name": "GD 71",
+  "ra": 88.1150829,
+  "dec": 15.887008,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 13.0,
+  "bprp": -0.452,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 13.05,
+  "vsrc": "Gaia synth"
+ },
+ {
   "name": "GJ 3470 b",
   "ra": 119.7743315,
   "dec": 15.3914555,
@@ -44,6 +59,21 @@
   "vsrc": "list",
   "vsx": "GJ 3470",
   "vsxType": "EP+BY"
+ },
+ {
+  "name": "GJ 367 b (NSV 4609)",
+  "ra": 146.12432,
+  "dec": -45.7765077,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 9.16,
+  "bprp": 2.315,
+  "vsx": "NSV 4609",
+  "vsxType": null,
+  "vm": 10.11,
+  "vsrc": "VSX"
  },
  {
   "name": "GJ 436 b",
@@ -91,6 +121,21 @@
   "vsxType": null
  },
  {
+  "name": "Gaia DR3 2463858571180401024",
+  "ra": 24.6624979,
+  "dec": -10.6879791,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 9.02,
+  "bprp": 0.658,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 9.13,
+  "vsrc": "Gaia synth"
+ },
+ {
   "name": "Gaia DR3 2470735535376954624",
   "ra": 19.2105332,
   "dec": -10.2670452,
@@ -104,6 +149,36 @@
   "vsrc": "Gaia synth",
   "vsx": null,
   "vsxType": null
+ },
+ {
+  "name": "Gaia DR3 2482164924387290752",
+  "ra": 21.3341033,
+  "dec": -5.0284348,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 9.07,
+  "bprp": 0.547,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 9.16,
+  "vsrc": "Gaia synth"
+ },
+ {
+  "name": "Gaia DR3 2484539938222707968",
+  "ra": 24.349415,
+  "dec": -2.1842369,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 9.17,
+  "bprp": 0.632,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 9.29,
+  "vsrc": "Gaia synth"
  },
  {
   "name": "Gaia DR3 2534658839312784512",
@@ -179,6 +254,21 @@
   "vsrc": "Gaia synth",
   "vsx": null,
   "vsxType": null
+ },
+ {
+  "name": "Gaia DR3 2560587969195507968",
+  "ra": 24.75336,
+  "dec": 3.2016569,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 9.1,
+  "bprp": 0.54,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 9.2,
+  "vsrc": "Gaia synth"
  },
  {
   "name": "Gaia DR3 2582910357341679360",
@@ -301,6 +391,21 @@
   "vsxType": null
  },
  {
+  "name": "Gaia DR3 5605320762428007424",
+  "ra": 111.1103675,
+  "dec": -30.9254488,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 9.01,
+  "bprp": 0.646,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 9.12,
+  "vsrc": "Gaia synth"
+ },
+ {
   "name": "HAT-P-11 b",
   "ra": 297.7093644,
   "dec": 48.0808604,
@@ -391,6 +496,21 @@
   "vsxType": null
  },
  {
+  "name": "HD 31128",
+  "ra": 73.0412904,
+  "dec": -27.06415,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 8.99,
+  "bprp": 0.704,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 9.14,
+  "vsrc": "Gaia synth"
+ },
+ {
   "name": "HD 33793 (VZ Pic)",
   "ra": 77.9191243,
   "dec": -45.0184338,
@@ -436,6 +556,21 @@
   "vsxType": "EP"
  },
  {
+  "name": "NGC 1433 SN",
+  "ra": 55.5061863,
+  "dec": -47.2219247,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": null,
+  "bprp": null,
+  "vsx": null,
+  "vsxType": null,
+  "vm": null,
+  "vsrc": null
+ },
+ {
   "name": "NGTS-1",
   "ra": 82.7143844,
   "dec": -36.6308044,
@@ -449,6 +584,21 @@
   "vsrc": "VSX",
   "vsx": "NGTS-1",
   "vsxType": "EP"
+ },
+ {
+  "name": "TIC 130645536 (HD 53705)",
+  "ra": 105.9888133,
+  "dec": -43.608035,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 5.39,
+  "bprp": 0.806,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 5.56,
+  "vsrc": "Gaia synth"
  },
  {
   "name": "TIC 289673491 (6 Cet)",
@@ -554,6 +704,21 @@
   "vsrc": "VSX",
   "vsx": "TOI-3714",
   "vsxType": "EP"
+ },
+ {
+  "name": "TOI-3757 b",
+  "ra": 91.00371,
+  "dec": 55.0201649,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 14.11,
+  "bprp": 1.851,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 14.8,
+  "vsrc": "Gaia synth"
  },
  {
   "name": "TOI-3884 b",
@@ -751,6 +916,36 @@
   "vsrc": "list",
   "vsx": "WASP-80",
   "vsxType": "EP"
+ },
+ {
+  "name": "WASP-84 b",
+  "ra": 131.1070967,
+  "dec": 1.8600293,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 10.58,
+  "bprp": 1.012,
+  "vsx": "WASP-84",
+  "vsxType": "EP+BY",
+  "vm": 10.81,
+  "vsrc": "VSX"
+ },
+ {
+  "name": "WD 0320-539",
+  "ra": 50.5617504,
+  "dec": -53.7545759,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 14.92,
+  "bprp": -0.447,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 14.96,
+  "vsrc": "Gaia synth"
  },
  {
   "name": "WD 2341+322",

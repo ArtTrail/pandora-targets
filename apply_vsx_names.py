@@ -3,7 +3,7 @@
 import json
 VSX={"HD 189733 b":"V0452 Vul","HD 33793":"VZ Pic","TOI-1268 b":"Gaia DR3 1675923009431370880",
      "TOI-1807 b":"Gaia DR3 1476485996883837184","TOI-181 b":"ASASSN-V J232841.41-342929.1","TOI-500":"NSV 3402",
-     "TIC 289673491":"6 Cet"}  # 6 Cet = HD 693 = HIP 910 (SIMBAD name; this star is NOT in VSX)
+     "TIC 289673491":"6 Cet","TIC 130645536":"HD 53705","GJ 367 b":"NSV 4609"}  # 6 Cet = HD 693 = HIP 910 (SIMBAD name; this star is NOT in VSX)
 tp,ep='public/targets.json','public/ephemeris.json'
 T=json.load(open(tp,encoding='utf8')); E=json.load(open(ep,encoding='utf8'))
 for t in T:

@@ -14,7 +14,7 @@ npx wrangler pages deploy public --project-name pandora-targets --branch main
 
 ## Rebuilding the target list
 
-Run in this order: `build_targets.py`, `add_new_targets.py`, `apply_vsx_names.py`, `build_ephemeris.py`, `apply_gaia_g.py`, `fetch_vsx.py`, `apply_v_mags.py` (V magnitude with source: target list, VSX, Gaia synthetic, or converted from G and BP-RP; also flags targets that are not in VSX). Then `make_nina_csv.py` regenerates `Pandora_Targets_NINA.csv` for the NINA variable-star plugin.
+Run in this order: `build_targets.py`, `add_new_targets.py`, `add_schedule_1214.py`, `apply_vsx_names.py`, `build_ephemeris.py`, `apply_gaia_g.py`, `fetch_vsx.py`, `apply_v_mags.py` (V magnitude with source: target list, VSX, Gaia synthetic, or converted from G and BP-RP; also flags targets that are not in VSX). Then `make_nina_csv.py` regenerates `Pandora_Targets_NINA.csv` for the NINA variable-star plugin.
 
 `apply_gaia_g.py` reads Gaia DR3 G magnitudes from a local StarFix catalog (`%AppData%\StarFix\gaia_catalog`).
 

@@ -25,12 +25,12 @@ for t in d:
     gi=g.get(t['name']); r=G.get(gi[0]) if gi else None
     gm=gi[1] if gi else None; bprp=f(r['bp_rp']) if r else None; syn=f(r['v_jkc_mag']) if r else None
     t['bprp']=round(bprp,3) if bprp is not None else None
-    mm=vsx.get(t['name']); mm=mm[1] if isinstance(mm,list) and len(mm)>1 else None
+    mm=vsx.get(t['name']); mm=mm[1] if isinstance(mm,list) and len(mm)>1 and float(mm[1]['_r'])<=5 else None   # only a VSX star within 5 arcsec is the target (20 arcsec search also returns unrelated neighbours)
     t['vsx']=mm['Name'] if mm else None; t['vsxType']=(mm['Type'] or None) if mm else None   # None = not in VSX (searched 20 arcsec; re-checked at 2 arcmin 2026-12-09)
     vm=src=None
     if t.get('v') is not None and not (gm is not None and abs(t['v']-gm)<0.006): vm,src=t['v'],'list'
     if vm is None:
-        m=vsx.get(t['name']); m=m[1] if isinstance(m,list) and len(m)>1 else None
+        m=mm
         if m and m['n_max']=='V' and m['max']: vm,src=float(m['max']),'VSX'
     if vm is None and syn is not None: vm,src=syn,'Gaia synth'
     if vm is None and gm is not None and bprp is not None and -0.5<=bprp<=2.75:
