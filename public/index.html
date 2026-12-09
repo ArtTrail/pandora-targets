@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pandora Targets Visibility</title>
+<meta name="description" content="Ground-based visibility planner for NASA Pandora mission targets: rise, meridian transit, set, and an altitude chart for any site and date.">
+<style>
+:root{
+  --bg:#eceff4; --surface:#ffffff; --surface2:#f3f5f9; --fg:#1f2733; --muted:#5b6678; --line:#d6dce8;
+  --accent:#2f6fd0; --accent-fg:#fff; --gold:#b8862b; --good:#1b8a57; --warn:#b36b00; --bad:#b83a2e;
+  --day:#fff4cf; --civil:#e7dcc2; --naut:#c5cbe0; --astro:#9aa3c7; --night:#6a739f;
+  --c0:#2f6fd0; --c1:#d9622b; --c2:#1b8a57; --c3:#8a4fc7; --c4:#c2a100; --c5:#1a9cb0; --c6:#c43c7a; --c7:#6b7a2a; --c8:#7a5a3a; --c9:#444c5c;
+  --radius:10px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d121c; --surface:#151c2b; --surface2:#111826; --fg:#e4e9f4; --muted:#93a0b8; --line:#27324a;
+  --accent:#6aa5ff; --accent-fg:#0b1220; --gold:#e2b24c; --good:#4cc98f; --warn:#e2a23c; --bad:#ef7f70;
+  --day:#4a4527; --civil:#3a3a43; --naut:#252d47; --astro:#1b2340; --night:#121a33;
+  --c0:#6aa5ff; --c1:#ff9560; --c2:#4cc98f; --c3:#c09aff; --c4:#e8c840; --c5:#4ccce0; --c6:#ff7fb5; --c7:#b2c45a; --c8:#c9a074; --c9:#aab3c6;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0d121c; --surface:#151c2b; --surface2:#111826; --fg:#e4e9f4; --muted:#93a0b8; --line:#27324a;
+  --accent:#6aa5ff; --accent-fg:#0b1220; --gold:#e2b24c; --good:#4cc98f; --warn:#e2a23c; --bad:#ef7f70;
+  --day:#4a4527; --civil:#3a3a43; --naut:#252d47; --astro:#1b2340; --night:#121a33;
+  --c0:#6aa5ff; --c1:#ff9560; --c2:#4cc98f; --c3:#c09aff; --c4:#e8c840; --c5:#4ccce0; --c6:#ff7fb5; --c7:#b2c45a; --c8:#c9a074; --c9:#aab3c6;
+  color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{width:100%;margin:0 auto;padding:20px clamp(12px,2vw,32px) 40px}
+h1{font-size:1.5rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px;align-items:end}
+label{display:flex;flex-direction:column;font-size:.78rem;color:var(--muted);gap:3px}
+input,select,button{font:inherit;color:var(--fg);background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-height:36px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+button.small{padding:4px 9px;min-height:30px;font-size:.82rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.summary{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.9rem}
+.summary b{font-weight:600}
+.msg{color:var(--muted);padding:6px 0}
+.err{color:var(--bad)}
+.chartbox{position:relative}
+canvas{width:100%;height:420px;display:block;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:.8rem;box-shadow:0 4px 14px rgba(0,0,0,.18);display:none;white-space:nowrap;z-index:2}
+.tablewrap{overflow-x:auto}
+.rm{margin-left:8px;min-height:22px;padding:0 7px;font-size:.85rem;color:var(--muted);line-height:1.2}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;user-select:none;position:sticky;top:0;background:var(--surface)}
+th.sorted::after{content:" \25BE"}th.sorted.asc::after{content:" \25B4"}
+tr.dim td{color:var(--muted);opacity:.65}
+.badge{font-size:.68rem;padding:1px 6px;border-radius:9px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad)}
+.foot{color:var(--muted);font-size:.8rem}
+h2{font-size:1.05rem;margin:0 0 8px}
+.ev{border-top:1px solid var(--line);padding:9px 0;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.ev:first-child{border-top:0}
+.ev .nm{font-weight:600;min-width:200px}
+.ev .tm{font-variant-numeric:tabular-nums}
+.ev .meta{color:var(--muted);font-size:.82rem;flex-basis:100%}
+.tag{font-size:.74rem;padding:1px 8px;border-radius:9px;border:1px solid currentColor;white-space:nowrap}
+.tag.good{color:var(--good)}.tag.warn{color:var(--warn)}.tag.bad{color:var(--bad)}
+.tcell div{margin:1px 0}
+.chip{border-radius:18px;padding:5px 14px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.chip.cu[aria-pressed="true"]{background:var(--gold);color:#14110a;border-color:var(--gold)}
+.chip[aria-pressed="false"]{color:var(--muted);text-decoration:line-through}
+tbody.grp-pandora td:first-child{border-left:4px solid var(--accent)}
+tbody.grp-custom td:first-child{border-left:4px solid var(--gold)}
+tr.grphead td{background:var(--surface2);padding:12px 8px 8px;font-size:.9rem;white-space:normal}
+.foot p{margin:6px 0}
+.chk{width:18px;height:18px;min-height:0;padding:0}
+@media (max-width:640px){canvas{height:340px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Pandora Targets Visibility</h1>
+<p class="sub">When can you observe NASA Pandora mission targets from your site? Enter a location and date to get rise, meridian transit and set times, hours observable in darkness, and an altitude chart.</p>
+
+<div class="card">
+  <div class="form">
+    <label>Latitude (&deg;) &ndash; add S or use minus for south<input id="lat" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" placeholder="e.g. 36.05 N"></label>
+    <label>Longitude (&deg;) &ndash; add W (or minus) for west<input id="lon" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" placeholder="e.g. 95.72 W"></label>
+    <label>Date (the night that begins that evening)<input id="date" type="date"></label>
+    <label>UTC offset (hours; blank = this device)<input id="tz" inputmode="text" autocomplete="off" placeholder="e.g. -6"></label>
+    <label>Min. altitude (&deg;)<input id="minalt" inputmode="decimal" value="30"></label>
+    <label>Darkness defined as<select id="twi">
+      <option value="-6">Civil (sun &lt; -6&deg;)</option>
+      <option value="-12" selected>Nautical (sun &lt; -12&deg;)</option>
+      <option value="-18">Astronomical (sun &lt; -18&deg;)</option></select></label>
+    <label>Times shown in<select id="tzmode"><option value="local">Local (UTC offset)</option><option value="utc">UTC</option></select></label>
+  </div>
+  <div class="row">
+    <button class="primary" id="go">Calculate</button>
+    <button id="geo" class="small">Use my location</button>
+    <button id="prev" class="small" type="button">&#9664; Previous night</button>
+    <button id="tonight" class="small">Tonight</button>
+    <button id="next" class="small" type="button">Next night &#9654;</button>
+    <label style="flex-direction:row;align-items:center;gap:6px"><input type="file" id="csv" accept=".csv,.txt" style="display:none"><button class="small" id="csvbtn" type="button">Add my own targets (CSV)</button></label>
+    <button class="small" id="csvtpl" type="button">CSV template</button>
+    <button class="small" id="csvclear" type="button" hidden>Remove custom targets</button>
+  </div>
+  <div id="status" class="msg"></div>
+</div>
+
+<div id="out" hidden>
+  <div class="card"><div class="summary" id="summary"></div></div>
+
+  <div class="card" id="trcard" hidden><h2>Possible exoplanet transits on this night</h2><div id="trlist"></div></div>
+
+  <div class="card">
+    <div class="chartbox"><canvas id="chart"></canvas><div class="tip" id="tip"></div></div>
+    <div class="legend" id="legend"></div>
+    <div class="row">
+      <label style="flex-direction:row;align-items:center;gap:6px" title="Plots the targets that stay above your minimum altitude for the longest time while it is dark"><span>Plot the</span><input type="number" id="topn" min="1" max="99" step="1" value="8" inputmode="numeric" style="width:4.5em" aria-label="Number of targets to plot"><span>targets visible longest</span></label>
+      <button class="small" id="selall">Select all observable</button>
+      <button class="small" id="selnone">Clear</button>
+      <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="moon" class="chk" checked> Moon</label>
+      <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="hideno" class="chk"> Hide targets that never reach min. altitude</label>
+      <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="onlytr" class="chk"> Only targets with a transit</label>
+      <span class="msg" style="margin:0">Dots mark meridian transit; shaded bands mark exoplanet transits.</span>
+    </div>
+  </div>
+
+  <div class="card" id="icscard">
+    <div class="row" style="margin:0 0 6px">
+      <b>Calendar export (.ics)</b>
+      <label style="flex-direction:row;align-items:center;gap:6px"><span>Target</span><select id="icstarget" aria-label="Target for calendar export" style="max-width:260px"></select></label>
+      <label style="flex-direction:row;align-items:center;gap:6px"><span>Events</span><select id="icstype" aria-label="Which events to include"><option value="both">Transits and visibility</option><option value="transit">Transits only</option><option value="vis">Visibility only</option></select></label>
+      <label style="flex-direction:row;align-items:center;gap:6px"><span>From</span><input type="date" id="icsfrom" aria-label="First night"></label>
+      <label style="flex-direction:row;align-items:center;gap:6px"><span>to</span><input type="date" id="icsto" aria-label="Last night"></label>
+      <label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="icsalarm" class="chk" checked> Remind me 1 hour before transits</label>
+      <button class="small" id="icsgo" type="button">Download .ics</button>
+    </div>
+    <div class="msg" id="icsmsg" style="margin:0">Choose the first and last night (up to 90 nights; they start out as the date above plus 30 nights). Uses your location, minimum altitude and darkness settings. Import the file into Google, Apple or Outlook calendar. Times are exact UTC, so your calendar shows them in local time. Predictions drift, so download a fresh file every few weeks.</div>
+  </div>
+
+  <div class="card"><div class="row" style="margin:0 0 10px"><input id="q" type="search" placeholder="Search targets by name" aria-label="Search targets" autocomplete="off" style="min-width:230px"></div><div class="row" id="grpbar" hidden style="margin:0 0 10px"></div><div class="tablewrap"><table id="tbl"></table></div></div>
+</div>
+
+<div class="card foot">
+  <p><b>Notes.</b> This is ground-site visibility only; it does not say whether the Pandora satellite itself can see a target from its orbit. Times are accurate to about a minute. Sun and Moon use low-precision formulas, target positions are precessed from J2000 to the date, and atmospheric refraction is ignored. Moon separation is measured at the target&rsquo;s highest point during the dark window.</p>
+  <p><b>Transits.</b> Transit predictions use each planet&rsquo;s period and mid-transit time from the NASA Exoplanet Archive (confirmed planets) or the TESS Objects of Interest list (unconfirmed candidates, which may turn out to be false positives). Times are converted from barycentric to Earth UTC. Ingress and egress are first and last contact (the full transit duration). Ephemerides drift as errors accumulate, so each prediction shows its estimated timing uncertainty; widen your window when it is large. &ldquo;Full transit + baseline&rdquo; means the whole transit plus at least 30 minutes before and after are inside your dark window and above your minimum altitude. Not every target has a known transiting planet.</p>
+  <p>The target list merges the Pandora exoplanet host stars with additional targets from Pandora observing schedules. Coordinates come from SIMBAD and the NASA Exoplanet Archive (proper-motion corrected to J2000). This page is an unofficial planning aid and is not affiliated with NASA or the Pandora mission. Your location is used only in your browser and is never sent anywhere. Targets you upload are saved only in this browser so they are there next time; the Remove buttons erase them.</p>
+  <p>CSV format for custom targets: header row with <code>name,ra,dec</code>. RA in hours as <code>hh:mm:ss</code> or in decimal degrees; Dec as <code>&plusmn;dd:mm:ss</code> or decimal degrees; coordinates in J2000. The CSV template button downloads an example file. Rows that cannot be read are skipped and reported after upload.</p>
+</div>
+</div>
+
+<script>
+"use strict";
+const D2R=Math.PI/180, R2D=180/Math.PI;
+const $=id=>document.getElementById(id);
+const COLORS=['--c0','--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8','--c9'];
+let TARGETS=[], CUSTOM=[], EPH={}, HIDE={pandora:false,custom:false}, AUTOCUSTOM=false, RES=null, SORT={key:'hours',asc:false}, SEL=new Set();
+
+/* ---------- astronomy ---------- */
+const jdOf=ms=>ms/86400000+2440587.5;
+const norm360=x=>((x%360)+360)%360;
+function gmst(jd){const T=(jd-2451545)/36525;return norm360(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T);}
+function precess(raDeg,decDeg,jd){ // J2000 -> mean equator/equinox of date
+  const T=(jd-2451545)/36525;
+  const z1=(2306.2181*T+0.30188*T*T+0.017998*T*T*T)/3600*D2R,
+        z2=(2306.2181*T+1.09468*T*T+0.018203*T*T*T)/3600*D2R,
+        th=(2004.3109*T-0.42665*T*T-0.041833*T*T*T)/3600*D2R;
+  const a=raDeg*D2R,d=decDeg*D2R;
+  const A=Math.cos(d)*Math.sin(a+z1), B=Math.cos(th)*Math.cos(d)*Math.cos(a+z1)-Math.sin(th)*Math.sin(d), C=Math.sin(th)*Math.cos(d)*Math.cos(a+z1)+Math.cos(th)*Math.sin(d);
+  return {ra:norm360(Math.atan2(A,B)*R2D+z2*R2D), dec:Math.asin(Math.max(-1,Math.min(1,C)))*R2D};
+}
+function altOf(raDeg,decDeg,latDeg,lonDeg,jd){
+  const H=(gmst(jd)+lonDeg-raDeg)*D2R, p=latDeg*D2R, d=decDeg*D2R;
+  return Math.asin(Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(H))*R2D;
+}
+function eclToEq(lamDeg,betDeg,jd){
+  const eps=(23.439291-0.0130042*(jd-2451545)/36525)*D2R, l=lamDeg*D2R, b=betDeg*D2R;
+  const x=Math.cos(b)*Math.cos(l), y=Math.cos(b)*Math.sin(l)*Math.cos(eps)-Math.sin(b)*Math.sin(eps), z=Math.cos(b)*Math.sin(l)*Math.sin(eps)+Math.sin(b)*Math.cos(eps);
+  return {ra:norm360(Math.atan2(y,x)*R2D), dec:Math.asin(z)*R2D};
+}
+function sunPos(jd){
+  const n=jd-2451545, L=280.460+0.9856474*n, g=(357.528+0.9856003*n)*D2R;
+  const lam=L+1.915*Math.sin(g)+0.020*Math.sin(2*g);
+  return eclToEq(lam,0,jd);
+}
+function moonPos(jd){
+  const T=(jd-2451545)/36525, s=x=>Math.sin(x*D2R), c=x=>Math.cos(x*D2R);
+  const lam=218.32+481267.881*T+6.29*s(135.0+477198.87*T)-1.27*s(259.3-413335.36*T)+0.66*s(235.7+890534.22*T)+0.21*s(269.9+954397.74*T)-0.19*s(357.5+35999.05*T)-0.11*s(186.5+966404.03*T);
+  const bet=5.13*s(93.3+483202.02*T)+0.28*s(228.2+960400.89*T)-0.28*s(318.3+6003.15*T)-0.17*s(217.6-407332.21*T);
+  const par=0.9508+0.0518*c(135.0+477198.87*T)+0.0095*c(259.3-413335.36*T)+0.0078*c(235.7+890534.22*T)+0.0028*c(269.9+954397.74*T);
+  const e=eclToEq(lam,bet,jd); e.par=par; return e;
+}
+function sepDeg(r1,d1,r2,d2){
+  const a=d1*D2R,b=d2*D2R,dl=(r1-r2)*D2R;
+  const cs=Math.sin(a)*Math.sin(b)+Math.cos(a)*Math.cos(b)*Math.cos(dl);
+  return Math.acos(Math.max(-1,Math.min(1,cs)))*R2D;
+}
+const sunAlt=(lat,lon,jd)=>{const p=sunPos(jd);return altOf(p.ra,p.dec,lat,lon,jd);};
+function moonAlt(lat,lon,jd){const p=moonPos(jd);const a=altOf(p.ra,p.dec,lat,lon,jd);return a-p.par*Math.cos(a*D2R);}
+
+/* ---------- transits ---------- */
+function bjdToEarthMs(bjd,pr){
+  const sp=sunPos(bjd), g=(357.528+0.9856003*(bjd-2451545))*D2R;
+  const R=1.00014-0.01671*Math.cos(g)-0.00014*Math.cos(2*g);
+  const s=[Math.cos(sp.dec*D2R)*Math.cos(sp.ra*D2R),Math.cos(sp.dec*D2R)*Math.sin(sp.ra*D2R),Math.sin(sp.dec*D2R)];
+  const n=[Math.cos(pr.dec*D2R)*Math.cos(pr.ra*D2R),Math.cos(pr.dec*D2R)*Math.sin(pr.ra*D2R),Math.sin(pr.dec*D2R)];
+  const lt=499.0048*(-R*(s[0]*n[0]+s[1]*n[1]+s[2]*n[2])); // seconds: BJD = JD_Earth + lt
+  return ((bjd-2440587.5)*86400-lt-69.184)*1000;       // barycentric TDB -> Earth UTC
+}
+const TCLS={'full-base':['Full transit + baseline','good',3],'full':['Full transit, limited baseline','good',2],'partial':['Partial transit','warn',1],'none':['Not observable','bad',0.5]};
+function findTransits(eph,pr,lat,lon,dusk,dawn,minAlt,twi){
+  const out=[], MIN=60000;
+  eph.forEach(e=>{
+    const durMs=e.dur*3600e3;
+    const nS=Math.ceil((jdOf(dusk-durMs/2-3*3600e3)-e.t0)/e.per), nE=Math.floor((jdOf(dawn+durMs/2+3*3600e3)-e.t0)/e.per);
+    for(let n=nS;n<=nE;n++){
+      const bjd=e.t0+n*e.per, mid=bjdToEarthMs(bjd,pr), ing=mid-durMs/2, egr=mid+durMs/2;
+      if(egr<dusk||ing>dawn)continue;
+      const obsAt=t=>{const jd=jdOf(t);return sunAlt(lat,lon,jd)<twi&&altOf(pr.ra,pr.dec,lat,lon,jd)>=minAlt;};
+      let inN=0,inObs=0,fo=null,lo=null;
+      for(let t=ing;t<=egr;t+=MIN){inN++;if(obsAt(t)){inObs++;if(fo===null)fo=t;lo=t;}}
+      let pre=0,post=0;
+      while(pre<90&&obsAt(ing-(pre+1)*MIN))pre++;
+      while(post<90&&obsAt(egr+(post+1)*MIN))post++;
+      const cover=inObs/Math.max(1,inN);
+      const cls=cover>=0.99?((pre>=30&&post>=30)?'full-base':'full'):(cover>0?'partial':'none');
+      const jm=jdOf(mid), altMid=altOf(pr.ra,pr.dec,lat,lon,jm);
+      let why='';
+      if(cls==='none') why=sunAlt(lat,lon,jm)>=twi?'the sky is not dark enough':'the target is below your minimum altitude';
+      const known=(e.t0Err>0||e.perErr>0);
+      const sigMin=Math.sqrt(e.t0Err*e.t0Err+n*n*e.perErr*e.perErr)*1440;
+      out.push({pl:e.pl,status:e.status,per:e.per,ing,mid,egr,dur:e.dur,depth:e.depth_ppt,altMid,cover,pre,post,cls,why,fo,lo,known,sigMin});
+    }
+  });
+  return out;
+}
+
+/* ---------- compute ---------- */
+function computeNight(P){
+  const {lat,lon,tz,minAlt,twi}=P;
+  const startMs=P.noonMs; // local noon of chosen date, in UTC ms
+  const STEP=120000; let dusk=null,dawn=null,sawNight=false;
+  const thr=twi;
+  for(let t=startMs;t<=startMs+24*3600e3;t+=STEP){
+    const a=sunAlt(lat,lon,jdOf(t));
+    if(dusk===null && a<thr){dusk=t;}
+    else if(dusk!==null && dawn===null && a>=thr){dawn=t;break;}
+  }
+  let note="";
+  if(dusk===null){ // sun never gets low enough: fall back to the whole day
+    note="The sun does not get low enough for your chosen darkness level on this date; showing the full 24 hours.";
+    dusk=startMs; dawn=startMs+24*3600e3;
+  } else if(dawn===null){dawn=startMs+24*3600e3;note="The sun stays below your chosen darkness level through the end of the window.";}
+  const mid=(dusk+dawn)/2, jdMid=jdOf(mid);
+  const nowStep=300000, samples=[];
+  for(let t=dusk;t<=dawn+1;t+=nowStep)samples.push(t);
+  // sun/moon per sample
+  const sun=samples.map(t=>sunAlt(lat,lon,jdOf(t)));
+  const moon=samples.map(t=>moonAlt(lat,lon,jdOf(t)));
+  const mp=moonPos(jdMid), sp=sunPos(jdMid);
+  const elong=sepDeg(mp.ra,mp.dec,sp.ra,sp.dec);
+  const illum=(1-Math.cos(elong*D2R))/2;
+  const all=TARGETS.concat(CUSTOM);
+  const rows=all.map(tg=>{
+    const pr=precess(tg.ra,tg.dec,jdMid);
+    const alts=samples.map(t=>altOf(pr.ra,pr.dec,lat,lon,jdOf(t)));
+    let max=-99,maxI=0,above=0,first=null,last=null;
+    alts.forEach((a,i)=>{if(a>max){max=a;maxI=i;} if(a>=minAlt){above++; if(first===null)first=i; last=i;}});
+    const hours=above*nowStep/3600e3;
+    // meridian transit nearest to mid-night
+    let jd=jdMid;
+    for(let k=0;k<3;k++){let H=norm360(gmst(jd)+lon-pr.ra+180)-180; jd-=H/360.98564736629;}
+    const trMs=(jd-2440587.5)*86400000;
+    const trAlt=90-Math.abs(lat-pr.dec);
+    const tjd=jdOf(samples[maxI]), mpp=moonPos(tjd);
+    const sep=sepDeg(pr.ra,pr.dec,mpp.ra,mpp.dec);
+    // contiguous intervals above min altitude
+    let ints=[],cur=null;
+    alts.forEach((a,i)=>{ if(a>=minAlt){ if(!cur)cur=[i,i]; else cur[1]=i;} else if(cur){ints.push(cur);cur=null;} });
+    if(cur)ints.push(cur);
+    const eph=tg.custom?null:EPH[tg.name]; const transits=eph?findTransits(eph,pr,lat,lon,dusk,dawn,minAlt,twi):null;
+    return {tg,pr,alts,max,maxT:samples[maxI],transits,hasEph:!!eph,hours,first:first===null?null:samples[first],last:last===null?null:samples[last],
+      upAtDusk:alts[0]>=minAlt, upAtDawn:alts[alts.length-1]>=minAlt, trMs,trAlt,sep,ints,
+      trIn: trMs>=dusk&&trMs<=dawn};
+  });
+  return {P,dusk,dawn,samples,sun,moon,illum,rows,note,mpMid:mp,sunMid:sp};
+}
+
+/* ---------- formatting ---------- */
+const pad=n=>String(n).padStart(2,'0');
+function fmtT(ms,P,withDay){
+  const off=P.utcMode?0:P.tz;
+  const d=new Date(ms+off*3600e3);
+  let s=pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());
+  if(withDay){ const base=new Date(P.noonMs+off*3600e3); const dd=Math.round((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(base.getUTCFullYear(),base.getUTCMonth(),base.getUTCDate()))/86400000); if(dd>0)s+='+'+dd; else if(dd<0)s+=dd; }
+  return s;
+}
+const tzLabel=P=>P.utcMode?'UTC':('UTC'+(P.tz>=0?'+':'')+P.tz);
+function hms(x,isRa){const v=isRa?x/15:Math.abs(x);const h=Math.floor(v),m=Math.floor((v-h)*60),s=Math.round(((v-h)*60-m)*60);let H=h,M=m,S=s;if(S===60){S=0;M++;}if(M===60){M=0;H++;}
+  return (isRa?'':(x<0?'-':'+'))+pad(H)+':'+pad(M)+':'+pad(S);}
+
+/* ---------- read inputs ---------- */
+function parseCoord(str,pos,neg){
+  const m=String(str||'').trim().replace('−','-').replace(/[°]/g,'').match(/^([+-]?\d+(?:\.\d+)?)\s*([A-Za-z])?$/);
+  if(!m)return NaN; let v=parseFloat(m[1]); const L=(m[2]||'').toUpperCase();
+  if(L){ if(L===neg){v=-Math.abs(v);} else if(L===pos){v=Math.abs(v);} else return NaN; }
+  return v;
+}
+function readInputs(){
+  const lat=parseCoord($('lat').value,'N','S'), lon=parseCoord($('lon').value,'E','W');
+  const ds=$('date').value; let tz=parseFloat(($('tz').value||'').replace('−','-'));
+  if(isNaN(tz)&&$('tz').value.trim()==='')tz=-new Date().getTimezoneOffset()/60;
+  const minAlt=parseFloat($('minalt').value), twi=parseFloat($('twi').value);
+  const utcMode=$('tzmode').value==='utc';
+  if(!(lat>=-90&&lat<=90)) throw new Error('Enter a latitude such as 36.05 N (or 33.9 S).');
+  if(!(lon>=-180&&lon<=360)) throw new Error('Enter a longitude such as 95.72 W (or 2.35 E).');
+  if(!ds) throw new Error('Pick a date.');
+  if(!(tz>=-14&&tz<=14)&&!utcMode) throw new Error('Enter a UTC offset between -14 and 14 hours, or choose UTC.');
+  if(!(minAlt>=0&&minAlt<90)) throw new Error('Minimum altitude must be between 0 and 90.');
+  const [y,m,d]=ds.split('-').map(Number);
+  const off=isNaN(tz)?0:tz;
+  const noonMs=Date.UTC(y,m-1,d,12)-off*3600e3;
+  return {lat,lon,tz:off,minAlt,twi,utcMode,noonMs,ds};
+}
+
+/* ---------- render ---------- */
+function selectColor(id){const ids=[...SEL];const i=ids.indexOf(id);return i<0?null:COLORS[i%COLORS.length];}
+function render(){
+  const R=RES, P=R.P;
+  $('out').hidden=false;
+  const sunLabel=P.twi===-6?'Civil':P.twi===-12?'Nautical':'Astronomical';
+  $('summary').innerHTML=
+    `<span>Dark window (${sunLabel}): <b>${fmtT(R.dusk,P)} &ndash; ${fmtT(R.dawn,P,true)}</b> ${tzLabel(P)} (${((R.dawn-R.dusk)/3600e3).toFixed(1)} h)</span>`+
+    `<span>Moon: <b>${Math.round(R.illum*100)}%</b> illuminated</span>`+
+    `<span>${visRows().filter(r=>r.hours>0).length} of ${visRows().length} targets reach ${P.minAlt}&deg; in the dark window</span>`+
+    (R.note?`<span class="err">${R.note}</span>`:'');
+  renderGrpBar(); renderTransits(); renderTable(); drawChart(); fillIcsTargets();
+}
+const grpOf=r=>r.tg.custom?'custom':'pandora';
+function visRows(){return RES.rows.filter(r=>!HIDE[grpOf(r)]);}
+function passFilters(r){return (!$('hideno').checked||r.hours>0)&&(!$('onlytr').checked||(r.transits&&r.transits.length));}
+function chartRows(){return visRows().filter(r=>SEL.has(r.tg.name)&&passFilters(r));}
+function topN(){let n=parseInt($('topn').value,10);if(!(n>=1))n=8;return Math.min(99,n);}
+function topObs(rows,n){return rows.slice().sort((a,b)=>b.hours-a.hours).filter(r=>r.hours>0).slice(0,n).map(r=>r.tg.name);}
+function renderGrpBar(){
+  const bar=$('grpbar'); if(!CUSTOM.length){bar.hidden=true;bar.innerHTML='';return;}
+  const nP=RES.rows.filter(r=>!r.tg.custom).length, nC=RES.rows.filter(r=>r.tg.custom).length;
+  bar.hidden=false;
+  bar.innerHTML=`<span class="msg" style="margin:0">Show:</span>`+
+    `<button class="chip" type="button" data-g="pandora" aria-pressed="${!HIDE.pandora}">Pandora targets (${nP})</button>`+
+    `<button class="chip cu" type="button" data-g="custom" aria-pressed="${!HIDE.custom}">My targets (${nC})</button>`;
+}
+function sortedRows(){
+  const hide=$('hideno').checked;
+  const nq=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,''), q=nq($('q').value);
+  let rows=visRows().filter(r=>(!q||nq(r.tg.name).includes(q))&&(!hide||r.hours>0)&&(!$('onlytr').checked||(r.transits&&r.transits.length)));
+  const k=SORT.key, dir=SORT.asc?1:-1;
+  const trScore=r=>r.transits&&r.transits.length?Math.max(...r.transits.map(t=>TCLS[t.cls][2])):-1;
+  const val=r=>({name:r.tg.name,hours:r.hours,max:r.max,merid:r.trMs,tr:trScore(r),rise:r.first??1e18,set:r.last??1e18,sep:r.sep,ra:r.tg.ra,dec:r.tg.dec,g:r.tg.g??99})[k];
+  rows=rows.slice().sort((a,b)=>{const x=val(a),y=val(b);if(typeof x==='string')return dir*x.localeCompare(y,undefined,{numeric:true});return dir*(x-y)||a.tg.name.localeCompare(b.tg.name);});
+  return rows;
+}
+function renderTable(){
+  const R=RES,P=R.P,rows=sortedRows(),grouped=CUSTOM.length>0;
+  const cols=[['','sel'],['Target','name'],['RA / Dec (J2000)','ra'],['Gaia G','g'],['Meridian transit','merid'],['Exoplanet transit tonight','tr'],['Moon sep.','sep']];
+  let h='<thead><tr>'+cols.map(([t,k])=>`<th data-k="${k}" class="${SORT.key===k?'sorted '+(SORT.asc?'asc':''):''}">${t}</th>`).join('')+'</tr></thead>';
+  const rowHtml=r=>{
+    const id=r.tg.name, col=selectColor(id), up=r.hours>0;
+    const tr=`${fmtT(r.trMs,P,true)} <span class="foot">(${r.trAlt.toFixed(0)}&deg;)</span>`+(r.trIn?'':' <span class="foot">outside dark</span>');
+    return `<tr class="${up?'':'dim'}"><td><input type="checkbox" class="chk" data-id="${escapeAttr(id)}" ${SEL.has(id)?'checked':''} aria-label="Plot ${escapeAttr(id)}"></td>`+
+      `<td>${col?`<span class="swatch" style="background:var(${col})"></span>`:''}${escapeHtml(r.tg.name)}${r.tg.custom?`<button class="small rm" type="button" data-rm="${CUSTOM.indexOf(r.tg)}" aria-label="Remove ${escapeAttr(r.tg.name)}" title="Remove this target">&times;</button>`:''}</td>`+
+      `<td>${hms(r.tg.ra,true)} ${hms(r.tg.dec,false)}</td>`+
+      `<td>${r.tg.g==null?'<span class="foot">&ndash;</span>':r.tg.g.toFixed(2)}</td>`+
+      `<td>${tr}</td><td class="tcell">${transitCell(r,P)}</td><td>${r.sep.toFixed(0)}&deg;</td></tr>`;
+  };
+  if(!rows.length){ h+='<tbody><tr><td colspan="7" class="msg">No targets match your search and filters.</td></tr></tbody>'; }
+  else if(!grouped){ h+='<tbody>'+rows.map(rowHtml).join('')+'</tbody>'; }
+  else {
+    [['custom','My targets (uploaded CSV)'],['pandora','Pandora targets']].forEach(([g,title])=>{
+      if(HIDE[g])return;
+      const all=R.rows.filter(r=>grpOf(r)===g), shown=rows.filter(r=>grpOf(r)===g);
+      h+=`<tbody class="grp grp-${g}"><tr class="grphead"><td colspan="7"><b>${title}</b> `+
+         `<span class="foot">${all.length} targets, ${all.filter(r=>r.hours>0).length} observable in the dark window${shown.length<all.length?`, ${shown.length} shown`:''}</span> `+
+         `<button class="small" type="button" data-grp="${g}">Plot the ${topN()} visible longest</button></td></tr>`+shown.map(rowHtml).join('')+'</tbody>';
+    });
+  }
+  $('tbl').innerHTML=h;
+}
+function transitCell(r,P){
+  if(r.tg.custom)return '<span class="foot">transit data not available for uploaded targets</span>';
+  if(!r.hasEph)return '<span class="foot">no known transiting planet</span>';
+  if(!r.transits.length)return '<span class="foot">none in dark window</span>';
+  return r.transits.map(t=>`<div><span class="tag ${TCLS[t.cls][1]}">${TCLS[t.cls][0]}</span> ${escapeHtml(t.pl)} ${fmtT(t.ing,P,true)}&ndash;${fmtT(t.egr,P,true)}</div>`).join('');
+}
+function renderTransits(){
+  const R=RES,P=R.P,ev=[];
+  const VR=visRows();
+  VR.forEach(r=>(r.transits||[]).forEach(t=>ev.push({r,t})));
+  ev.sort((a,b)=>a.t.mid-b.t.mid);
+  const nEph=VR.filter(r=>r.hasEph).length;
+  const item=({r,t})=>{
+    const c=TCLS[t.cls];
+    const unc=!t.known?'timing uncertainty not listed':('timing &plusmn;'+(t.sigMin<1?'&lt;1':Math.round(t.sigMin))+' min');
+    const warn=(!t.known||t.sigMin>15)?' <span class="tag warn">check ephemeris</span>':'';
+    let detail=`${t.dur.toFixed(2)} h long`+(t.depth?`, depth about ${t.depth>=10?t.depth.toFixed(0):t.depth.toFixed(1)} ppt`:'')+`, altitude ${t.altMid.toFixed(0)}&deg; at mid-transit`;
+    if(t.cls==='partial')detail+=`, observable ${fmtT(t.fo,P,true)}&ndash;${fmtT(t.lo,P,true)}`;
+    if(t.cls==='none')detail+=`, but ${t.why}`;
+    else detail+=`, baseline ${t.pre>=90?'90+':t.pre} min before / ${t.post>=90?'90+':t.post} min after`;
+    return `<div class="ev"><span class="nm">${escapeHtml(t.pl)}${!r.tg.name.startsWith(t.pl)?` <span class="foot">(${escapeHtml(r.tg.name)})</span>`:''}${r.tg.custom?' <span class="badge">my target</span>':''}</span>`+
+      `<span class="tag ${c[1]}">${c[0]}</span>`+
+      `<span class="tm">ingress <b>${fmtT(t.ing,P,true)}</b> &middot; mid <b>${fmtT(t.mid,P,true)}</b> &middot; egress <b>${fmtT(t.egr,P,true)}</b> ${tzLabel(P)}</span>`+
+      `<button class="small" data-plot="${escapeAttr(r.tg.name)}">${SEL.has(r.tg.name)?'Hide from chart':'Plot'}</button>`+
+      `<span class="meta">${detail}. ${escapeHtml(t.status)}; ${unc}.${warn}</span></div>`;
+  };
+  const good=ev.filter(x=>x.t.cls!=='none'), bad=ev.filter(x=>x.t.cls==='none');
+  $('trcard').hidden=false;
+  let h='';
+  if(good.length)h+=good.map(item).join('');
+  else h+=`<p class="msg">No known transit of these targets can be observed from your site on this night.</p>`;
+  if(bad.length)h+=`<details style="margin-top:8px"><summary class="msg" style="cursor:pointer">${bad.length} more transit${bad.length>1?'s':''} occur${bad.length>1?'':'s'} but cannot be observed from your site</summary>${bad.map(item).join('')}</details>`;
+  h+=`<p class="foot">${nEph} of ${VR.length} targets have a known transiting planet; targets without one are not listed.</p>`;
+  $('trlist').innerHTML=h;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+const escapeAttr=escapeHtml;
+
+/* ---------- chart ---------- */
+let CH=null;
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+function drawChart(hover){
+  if(!RES)return;
+  const R=RES,P=R.P,cv=$('chart'),dpr=window.devicePixelRatio||1;
+  const W=cv.clientWidth,H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr;
+  const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  const m={l:44,r:14,t:12,b:34}, pw=W-m.l-m.r, ph=H-m.t-m.b;
+  const t0=R.samples[0]-1800e3, t1=R.samples[R.samples.length-1]+1800e3;
+  const X=t=>m.l+(t-t0)/(t1-t0)*pw, Y=a=>m.t+(1-a/90)*ph;
+  // twilight bands
+  const step=120000;
+  for(let t=t0;t<t1;t+=step){
+    const a=sunAlt(P.lat,P.lon,jdOf(t+step/2));
+    const c=a>-0.833?'--day':a>-6?'--civil':a>-12?'--naut':a>-18?'--astro':'--night';
+    g.fillStyle=cssVar(c); g.fillRect(X(t),m.t,Math.max(1,X(t+step)-X(t)+0.5),ph);
+  }
+  const fg=cssVar('--fg'),muted=cssVar('--muted'),line=cssVar('--line');
+  g.font='12px system-ui,Arial,sans-serif'; g.fillStyle=muted; g.strokeStyle=line; g.lineWidth=1;
+  // y grid
+  for(let a=0;a<=90;a+=15){g.beginPath();g.moveTo(m.l,Y(a));g.lineTo(m.l+pw,Y(a));g.globalAlpha=.5;g.stroke();g.globalAlpha=1;g.textAlign='right';g.textBaseline='middle';g.fillText(a+'°',m.l-6,Y(a));}
+  // x ticks (hourly in display tz)
+  const off=(P.utcMode?0:P.tz)*3600e3;
+  let tk=Math.ceil((t0+off)/3600e3)*3600e3-off;
+  g.textAlign='center';g.textBaseline='top';
+  const every=(t1-t0)/3600e3>16?2:1;
+  for(;tk<=t1;tk+=3600e3){const hh=new Date(tk+off).getUTCHours(); if(hh%every)continue;
+    g.beginPath();g.moveTo(X(tk),m.t+ph);g.lineTo(X(tk),m.t+ph+4);g.strokeStyle=muted;g.stroke();
+    g.fillStyle=muted;g.fillText(pad(hh),X(tk),m.t+ph+7);}
+  g.textAlign='right';g.fillText(tzLabel(P),W-4,H-14);
+  // min altitude line
+  g.save();g.strokeStyle=cssVar('--warn');g.setLineDash([6,4]);g.lineWidth=1.2;g.beginPath();g.moveTo(m.l,Y(P.minAlt));g.lineTo(m.l+pw,Y(P.minAlt));g.stroke();g.restore();
+  // clip plot
+  g.save();g.beginPath();g.rect(m.l,m.t,pw,ph);g.clip();
+  const T=R.samples;
+  if($('moon').checked){g.strokeStyle=cssVar('--muted');g.setLineDash([2,4]);g.lineWidth=1.5;g.beginPath();let st=false;
+    R.moon.forEach((a,i)=>{if(a<0){st=false;return;}const y=Y(a);if(!st){g.moveTo(X(T[i]),y);st=true;}else g.lineTo(X(T[i]),y);});g.stroke();g.setLineDash([]);}
+  const sel=chartRows();
+  let lab=0;
+  sel.forEach(r=>(r.transits||[]).forEach(t=>{
+    const col=cssVar(selectColor(r.tg.name)), x0=X(Math.max(t.ing,t0)), x1=X(Math.min(t.egr,t1)); if(x1<=x0)return;
+    g.save();g.globalAlpha=.17;g.fillStyle=col;g.fillRect(x0,m.t,x1-x0,ph);g.globalAlpha=1;
+    g.strokeStyle=col;g.lineWidth=1;g.setLineDash([3,3]);
+    [t.ing,t.egr].forEach(tt=>{if(tt>=t0&&tt<=t1){g.beginPath();g.moveTo(X(tt),m.t);g.lineTo(X(tt),m.t+ph);g.stroke();}});
+    g.setLineDash([]);g.fillStyle=col;g.font='11px system-ui,Arial,sans-serif';g.textAlign='left';g.textBaseline='top';
+    g.fillText(t.pl+' transit',x0+3,m.t+3+(lab++%5)*13);g.restore();
+  }));
+  sel.forEach(r=>{
+    const col=cssVar(selectColor(r.tg.name)); g.strokeStyle=col;g.lineWidth=2;g.beginPath();let st=false;
+    r.alts.forEach((a,i)=>{if(a<0){st=false;return;}const y=Y(a);if(!st){g.moveTo(X(T[i]),y);st=true;}else g.lineTo(X(T[i]),y);});g.stroke();
+  });
+  g.restore();
+  // transit markers
+  sel.forEach(r=>{ if(r.trMs>=t0&&r.trMs<=t1&&r.trAlt>0){
+    const col=cssVar(selectColor(r.tg.name)); g.fillStyle=col;g.beginPath();g.arc(X(r.trMs),Y(r.trAlt),4.5,0,7);g.fill();
+    g.strokeStyle=cssVar('--surface');g.lineWidth=1.5;g.stroke();
+  }});
+  // hover crosshair
+  if(hover&&hover.t>=t0&&hover.t<=t1){g.strokeStyle=fg;g.globalAlpha=.5;g.lineWidth=1;g.beginPath();g.moveTo(X(hover.t),m.t);g.lineTo(X(hover.t),m.t+ph);g.stroke();g.globalAlpha=1;}
+  CH={m,pw,t0,t1,X,Y};
+  // legend
+  $('legend').innerHTML=sel.map(r=>`<span><i style="background:var(${selectColor(r.tg.name)})"></i>${escapeHtml(r.tg.name)}</span>`).join('')+
+    (sel.length?'':'<span class="msg">Tick targets in the table (or use the buttons) to plot them.</span>')+
+    `<span><i style="background:transparent;border-top:2px dashed var(--warn);height:0"></i>min. altitude ${P.minAlt}&deg;</span>`;
+}
+function chartHover(ev){
+  if(!RES||!CH)return;
+  const cv=$('chart'),rc=cv.getBoundingClientRect();
+  const x=(ev.touches?ev.touches[0].clientX:ev.clientX)-rc.left;
+  const t=CH.t0+(x-CH.m.l)/CH.pw*(CH.t1-CH.t0);
+  if(t<CH.t0||t>CH.t1){$('tip').style.display='none';return;}
+  const R=RES,P=R.P,jd=jdOf(t);
+  const lines=[`<b>${fmtT(t,P,true)}</b> ${tzLabel(P)}`,`Sun ${sunAlt(P.lat,P.lon,jd).toFixed(0)}&deg;`+($('moon').checked?` &middot; Moon ${moonAlt(P.lat,P.lon,jd).toFixed(0)}&deg;`:'')];
+  chartRows().forEach(r=>{const a=altOf(r.pr.ra,r.pr.dec,P.lat,P.lon,jd);
+    lines.push(`<span class="swatch" style="background:var(${selectColor(r.tg.name)})"></span>${escapeHtml(r.tg.name)}: ${a.toFixed(0)}&deg;`);});
+  const tip=$('tip');tip.innerHTML=lines.join('<br>');tip.style.display='block';
+  const tw=tip.offsetWidth; tip.style.left=Math.min(Math.max(4,x+12),cv.clientWidth-tw-4)+'px'; tip.style.top='14px';
+  drawChart({t});
+}
+
+/* ---------- target list / CSV ---------- */
+function parseAngle(s,isRa){
+  s=String(s).trim(); if(!s)return NaN;
+  if(/[:hHdDmMsS\s]/.test(s)&&/\d[:hHdD\s]\d/.test(s)||/:/.test(s)){
+    const neg=/^-/.test(s); const p=s.replace(/[hHdDmMsS'"°]/g,' ').replace(/:/g,' ').replace(/^[+-]/,'').trim().split(/\s+/).map(Number);
+    if(p.some(isNaN))return NaN; let v=p[0]+(p[1]||0)/60+(p[2]||0)/3600; if(neg)v=-v; return isRa?v*15:v;
+  }
+  const v=parseFloat(s); return v;
+}
+function parseCSV(text,taken){
+  text=String(text).replace(/^\uFEFF/,'');
+  const raw=text.split(/\r?\n/);
+  let first=raw.findIndex(l=>l.trim()); if(first<0||raw.slice(first+1).every(l=>!l.trim()))throw new Error('The CSV needs a header row and at least one target.');
+  const delim=raw[first].includes('\t')?'\t':(raw[first].includes(';')?';':',');
+  const split=l=>l.split(delim).map(x=>x.trim().replace(/^"|"$/g,''));
+  const hdr=split(raw[first]).map(x=>x.toLowerCase());
+  const ni=hdr.findIndex(h=>/^(name|target|object)/.test(h)), ri=hdr.findIndex(h=>/^ra/.test(h)), di=hdr.findIndex(h=>/^dec/.test(h));
+  if(ni<0||ri<0||di<0)throw new Error('Could not find name, ra and dec columns in the header row.');
+  const out=[],skipped=[],renamed=[],used=new Set(taken||[]);
+  for(let i=first+1;i<raw.length;i++){
+    if(!raw[i].trim())continue;
+    const c=split(raw[i]), ra=parseAngle(c[ri],true), dec=parseAngle(c[di],false), ln=i+1;
+    if(!c[ni]){skipped.push({line:ln,why:'no name'});continue;}
+    if(isNaN(ra)){skipped.push({line:ln,why:'RA not readable'});continue;}
+    if(isNaN(dec)){skipped.push({line:ln,why:'Dec not readable'});continue;}
+    if(ra<0||ra>360){skipped.push({line:ln,why:'RA out of range'});continue;}
+    if(dec<-90||dec>90){skipped.push({line:ln,why:'Dec out of range'});continue;}
+    let name=c[ni];
+    if(used.has(name)){let n=name+' (mine)',k=2;while(used.has(n))n=name+' (mine '+(k++)+')';renamed.push(name);name=n;}
+    used.add(name);
+    out.push({name,ra,dec,v:null,groups:['custom'],custom:true});
+  }
+  if(!out.length)throw new Error('No valid targets found. '+(skipped.length?('First problem: line '+skipped[0].line+' ('+skipped[0].why+').'):'Check RA/Dec formats.'));
+  return {targets:out,skipped,renamed};
+}
+function saveCustom(){try{if(CUSTOM.length)localStorage.setItem('pt_custom',JSON.stringify(CUSTOM.map(c=>({name:c.name,ra:c.ra,dec:c.dec}))));else localStorage.removeItem('pt_custom');}catch(e){}}
+function loadCustom(){try{const j=JSON.parse(localStorage.getItem('pt_custom')||'[]');
+  return j.filter(c=>c&&c.name&&isFinite(c.ra)&&isFinite(c.dec)).map(c=>({name:String(c.name),ra:+c.ra,dec:+c.dec,v:null,groups:['custom'],custom:true}));}catch(e){return [];}}
+
+/* ---------- actions ---------- */
+function setStatus(msg,isErr){const s=$('status');s.textContent=msg||'';s.className='msg'+(isErr?' err':'');}
+function run(keepSel){
+  try{
+    const P=readInputs(); setStatus('');
+    RES=computeNight(P);
+    if(AUTOCUSTOM){AUTOCUSTOM=false;const t=topObs(RES.rows.filter(r=>r.tg.custom),topN());if(t.length)SEL=new Set(t);else if(!SEL.size)SEL=new Set(topObs(RES.rows,topN()));}
+    else if(!keepSel||!SEL.size){SEL=new Set(topObs(visRows(),topN()));}
+    render();
+  }catch(e){setStatus(e.message,true);}
+}
+function readHash(){
+  if(!location.hash)return false; const p=new URLSearchParams(location.hash.slice(1));
+  if(!p.get('lat'))return false;
+  $('lat').value=p.get('lat')||'';$('lon').value=p.get('lon')||'';$('tz').value=p.get('tz')||'';
+  if(p.get('alt'))$('minalt').value=p.get('alt');if(p.get('twi'))$('twi').value=p.get('twi');if(p.get('mode'))$('tzmode').value=p.get('mode');
+  return true;
+}
+function setTonight(){
+  const n=new Date(); // before ~noon local counts as the night that started yesterday
+  const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getHours()<12?1:0));
+  $('date').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  if(!$('tz').value)$('tz').value=String(-n.getTimezoneOffset()/60);
+}
+$('go').onclick=()=>run(false);
+$('tonight').onclick=()=>{setTonight();run(false);};
+$('geo').onclick=()=>{
+  if(!navigator.geolocation){setStatus('Location is not available in this browser.',true);return;}
+  setStatus('Requesting your location...');
+  navigator.geolocation.getCurrentPosition(p=>{$('lat').value=p.coords.latitude.toFixed(3);$('lon').value=p.coords.longitude.toFixed(3);
+    $('tz').value=String(-new Date().getTimezoneOffset()/60);setTonight();run(false);},
+    ()=>setStatus('Could not get your location. Enter latitude and longitude by hand.',true),{timeout:10000});
+};
+$('csvbtn').onclick=()=>$('csv').click();
+$('csv').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{try{
+    const res=parseCSV(String(rd.result),TARGETS.map(t=>t.name));
+    CUSTOM=res.targets;HIDE.custom=false;AUTOCUSTOM=true;$('csvclear').hidden=false;saveCustom();
+    let msg=CUSTOM.length+' custom target'+(CUSTOM.length===1?'':'s')+' added.';
+    if(res.skipped.length)msg+=' '+res.skipped.length+' row'+(res.skipped.length===1?'':'s')+' skipped: '+res.skipped.slice(0,3).map(x=>'line '+x.line+' ('+x.why+')').join(', ')+(res.skipped.length>3?', and more':'')+'.';
+    if(res.renamed.length)msg+=' '+res.renamed.length+' name'+(res.renamed.length===1?'':'s')+' already in use, so "(mine)" was added.';
+    if(RES)run(true); else msg+=' Enter your location and press Calculate to see them.';
+    setStatus(msg,res.skipped.length>0);
+  }catch(err){setStatus(err.message,true);}};
+  rd.readAsText(f);e.target.value='';};
+$('csvclear').onclick=()=>{CUSTOM.forEach(c=>SEL.delete(c.name));CUSTOM=[];HIDE={pandora:false,custom:false};$('csvclear').hidden=true;saveCustom();if(RES)run(true);setStatus('Custom targets removed.');};
+$('csvtpl').onclick=()=>{
+  const txt='name,ra,dec\r\nExample target 1,10:12:45.3,-11:08:09\r\nExample target 2,153.1888,36.05\r\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download='my_targets_template.csv';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+  setStatus('Template downloaded. RA can be hh:mm:ss or decimal degrees; Dec can be +dd:mm:ss or decimal degrees (J2000).');};
+/* ---------- calendar export ---------- */
+let ICS_TOUCHED=false;
+const ymd=ms=>{const n=new Date(ms);return n.getUTCFullYear()+'-'+pad(n.getUTCMonth()+1)+'-'+pad(n.getUTCDate());};
+const ymdMs=v=>{const [y,m,d]=v.split('-').map(Number);return Date.UTC(y,m-1,d);};
+function fillIcsTargets(){
+  if(!ICS_TOUCHED&&$('date').value){$('icsfrom').value=$('date').value;$('icsto').value=ymd(ymdMs($('date').value)+29*86400000);}
+  const s=$('icstarget'),prev=s.value;
+  s.innerHTML=`<option value="@plotted">Plotted targets (${SEL.size})</option><option value="@all">All targets (${RES.rows.length})</option>`+
+    RES.rows.map(r=>`<option value="${escapeAttr(r.tg.name)}">${escapeHtml(r.tg.name)}</option>`).join('');
+  if([...s.options].some(o=>o.value===prev))s.value=prev;
+}
+const icsT=ms=>new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g,'');
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsFold(l){const o=[];while(l.length>74){o.push(l.slice(0,74));l=' '+l.slice(74);}o.push(l);return o.join('\r\n');}
+function buildIcs(){
+  if(!RES)throw new Error('Enter your location and press Calculate first.');
+  const d0=ymdMs(RES.P.ds), f=$('icsfrom').value?ymdMs($('icsfrom').value):d0, t=$('icsto').value?ymdMs($('icsto').value):f+29*86400000;
+  if(t<f)throw new Error('The last night must not be before the first night.');
+  const k0=Math.round((f-d0)/86400000), days=Math.round((t-f)/86400000)+1;
+  if(days>90)throw new Error(`That range is ${days} nights; the maximum is 90. Shorten it or export in two files.`);
+  const type=$('icstype').value, alarm=$('icsalarm').checked, pick=$('icstarget').value;
+  const names=pick==='@plotted'?new Set(SEL):pick==='@all'?null:new Set([pick]);
+  if(names&&!names.size)throw new Error('No targets are plotted. Choose a target or "All targets".');
+  const P0=RES.P, stamp=icsT(Date.now()), ev=[], seen=new Set();
+  const slug=s=>String(s).replace(/[^A-Za-z0-9]+/g,'-');
+  for(let k=k0;k<k0+days;k++){
+    const R=computeNight({...P0,noonMs:P0.noonMs+k*86400000});
+    R.rows.forEach(r=>{
+      if(names&&!names.has(r.tg.name))return;
+      const nm=r.tg.name;
+      if(type!=='vis'&&r.transits)r.transits.forEach(t=>{
+        if(t.cls==='none')return; const key='T'+nm+Math.round(t.mid/60000); if(seen.has(key))return; seen.add(key);
+        const lines=[`Mid-transit ${icsT(t.mid).slice(9,13).replace(/(..)(..)/,'$1:$2')} UTC`,`${TCLS[t.cls][0]}`,`Altitude at mid-transit ${t.altMid.toFixed(0)} deg`,`Duration ${t.dur.toFixed(2)} h`,t.depth?`Depth ${t.depth} ppt`:'',t.known?`Timing uncertainty +/-${Math.round(t.sigMin)} min`:'Timing uncertainty unknown',t.status&&/candidate|TOI/i.test(t.status)?'Unconfirmed candidate':''].filter(Boolean);
+        ev.push({uid:`t-${slug(nm)}-${icsT(t.mid)}@pandora-targets`,s:t.ing,e:t.egr,sum:`Transit: ${nm} (${TCLS[t.cls][0]})`,desc:lines.join('\n'),alarm:alarm});
+      });
+      if(type!=='transit'&&!R.note&&r.ints&&r.ints.length){
+        const iv=r.ints.slice().sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0], s=R.samples[iv[0]], e=R.samples[iv[1]]+300000;
+        if(e-s<1800000)return;
+        ev.push({uid:`v-${slug(nm)}-${icsT(s)}@pandora-targets`,s,e,sum:`Visible: ${nm} above ${P0.minAlt} deg`,desc:`Above ${P0.minAlt} deg in the dark window, peak altitude ${r.max.toFixed(0)} deg. Moon separation ${r.sep.toFixed(0)} deg.`,alarm:false});
+      }
+    });
+  }
+  if(!ev.length)throw new Error('No events found for these settings. Try more nights or a different target.');
+  ev.sort((a,b)=>a.s-b.s);
+  const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pandora Targets Visibility//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Pandora Targets'];
+  ev.forEach(x=>{out.push('BEGIN:VEVENT','UID:'+x.uid,'DTSTAMP:'+stamp,'DTSTART:'+icsT(x.s),'DTEND:'+icsT(x.e),'SUMMARY:'+icsEsc(x.sum),'DESCRIPTION:'+icsEsc(x.desc),'TRANSP:TRANSPARENT');
+    if(x.alarm)out.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(x.sum),'TRIGGER:-PT1H','END:VALARM');
+    out.push('END:VEVENT');});
+  out.push('END:VCALENDAR');
+  return {text:out.map(icsFold).join('\r\n')+'\r\n',n:ev.length,nt:ev.filter(x=>x.uid[0]==='t').length};
+}
+$('icsfrom').onchange=$('icsto').onchange=()=>{ICS_TOUCHED=true;};
+$('icsgo').onclick=()=>{
+  try{
+    const r=buildIcs(), a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([r.text],{type:'text/calendar'}));a.download='pandora_targets.ics';
+    document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+    $('icsmsg').className='msg';$('icsmsg').textContent=`Downloaded ${r.n} events (${r.nt} transits, ${r.n-r.nt} visibility windows). Open the file to add them to your calendar.`;
+  }catch(e){$('icsmsg').className='msg err';$('icsmsg').textContent=e.message;}
+};
+$('q').addEventListener('input',()=>{if(RES)renderTable();});
+function shiftNight(d){if(!$('date').value)setTonight();const [y,m,dd]=$('date').value.split('-').map(Number);const n=new Date(Date.UTC(y,m-1,dd+d));
+  $('date').value=n.getUTCFullYear()+'-'+pad(n.getUTCMonth()+1)+'-'+pad(n.getUTCDate());run(true);}
+$('prev').onclick=()=>shiftNight(-1);
+$('next').onclick=()=>shiftNight(1);
+$('date').onchange=()=>{if($('lat').value&&$('lon').value)run(true);};
+$('onlytr').onchange=()=>{if(RES){renderTable();drawChart();}};
+$('grpbar').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b||!RES)return;const g=b.dataset.g,o=g==='pandora'?'custom':'pandora';
+  HIDE[g]=!HIDE[g]; if(HIDE[g]&&HIDE[o])HIDE[o]=false; render();});
+$('trlist').addEventListener('click',e=>{const b=e.target.closest('button[data-plot]');if(!b)return;const id=b.getAttribute('data-plot');if(SEL.has(id))SEL.delete(id);else SEL.add(id);render();});
+{try{const v=parseInt(localStorage.getItem('pt_topn'),10);if(v>=1&&v<=99)$('topn').value=v;}catch(e){}}
+$('topn').addEventListener('input',()=>{const n=parseInt($('topn').value,10);if(!(n>=1))return;try{localStorage.setItem('pt_topn',String(Math.min(99,n)));}catch(e){}if(RES){SEL=new Set(topObs(visRows(),topN()));render();}});
+$('topn').addEventListener('change',()=>{if(!(parseInt($('topn').value,10)>=1))$('topn').value=8;else $('topn').value=topN();});
+$('selall').onclick=()=>{SEL=new Set(visRows().filter(r=>r.hours>0).map(r=>r.tg.name));render();};
+$('selnone').onclick=()=>{SEL=new Set();render();};
+$('moon').onchange=()=>drawChart();
+$('hideno').onchange=()=>{if(RES){renderTable();drawChart();}};
+$('tbl').addEventListener('click',e=>{
+  const th=e.target.closest('th');
+  if(th&&th.dataset.k&&th.dataset.k!=='sel'){const k=th.dataset.k;if(SORT.key===k)SORT.asc=!SORT.asc;else{SORT={key:k,asc:k==='name'||k==='rise'||k==='set'||k==='merid'};}renderTable();return;}
+  const rb=e.target.closest('button[data-rm]');
+  if(rb){const i=+rb.dataset.rm;if(i>=0&&i<CUSTOM.length){SEL.delete(CUSTOM[i].name);CUSTOM.splice(i,1);
+    if(!CUSTOM.length){HIDE={pandora:false,custom:false};$('csvclear').hidden=true;}saveCustom();run(true);}return;}
+  const gb=e.target.closest('button[data-grp]');
+  if(gb){const g=gb.dataset.grp;SEL=new Set(topObs(RES.rows.filter(r=>grpOf(r)===g),topN()));render();return;}
+  const cb=e.target.closest('input[data-id]');
+  if(cb){const id=cb.getAttribute('data-id');if(cb.checked)SEL.add(id);else SEL.delete(id);render();}
+});
+const cv=$('chart');
+cv.addEventListener('mousemove',chartHover);cv.addEventListener('touchmove',chartHover,{passive:true});cv.addEventListener('touchstart',chartHover,{passive:true});
+cv.addEventListener('mouseleave',()=>{$('tip').style.display='none';drawChart();});
+window.addEventListener('resize',()=>{if(RES)drawChart();});
+matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{if(RES)drawChart();});
+['lat','lon','date','tz','minalt'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')run(false);}));
+['lat','lon','tz','minalt','twi','tzmode'].forEach(id=>$(id).addEventListener('change',()=>{
+  if(!isNaN(parseCoord($('lat').value,'N','S'))&&!isNaN(parseCoord($('lon').value,'E','W')))run(true);}));
+
+/* ---------- init ---------- */
+(async function(){
+  try{localStorage.removeItem('theme');}catch(e){}
+  setTonight();
+  try{const r=await fetch('targets.json',{cache:'no-cache'});TARGETS=await r.json();}catch(e){setStatus('Could not load the target list.',true);return;}
+  try{const r=await fetch('ephemeris.json',{cache:'no-cache'});EPH=await r.json();}catch(e){EPH={};}
+  CUSTOM=loadCustom(); if(CUSTOM.length){AUTOCUSTOM=true;$('csvclear').hidden=false;}
+  if(readHash())run(false); else setStatus('Enter your latitude and longitude (or press "Use my location") and press Calculate.');
+  window.__ready=true;
+})();
+</script>
+</body>
+</html>

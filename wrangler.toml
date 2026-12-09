@@ -1,0 +1,6 @@
+name = "pandora-targets"
+compatibility_date = "2026-09-14"
+
+# Cloudflare Pages project (free, static only): https://pandora-targets.pages.dev
+# Deploy with:  npx wrangler pages deploy public --project-name pandora-targets --branch main
+pages_build_output_dir = "./public"

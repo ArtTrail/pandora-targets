@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transform spike</title>
+<style>
+body{font:14px/1.4 system-ui,Arial,sans-serif;margin:16px;max-width:980px;background:#fff;color:#1f2733}
+pre{background:#f3f5f9;padding:10px;overflow:auto;border-radius:6px}
+canvas{border:1px solid #ccd;max-width:100%}
+label{margin-right:12px}
+</style></head><body>
+<h2>Colour-term spike (FITS in browser)</h2>
+<p>Reads a plate-solved FITS frame, measures Gaia stars by aperture photometry, and fits
+(Gaia synthetic V &minus; instrumental) = ZP + T&middot;(BP&minus;RP). Test page only; not part of the site.</p>
+<p><input type="file" id="f" accept=".fit,.fits,.fts" multiple>
+<label>Aperture &times;FWHM <input id="ap" type="number" value="1.7" step="0.1" style="width:4em"></label>
+<label>G min <input id="gmin" type="number" value="11.5" step="0.1" style="width:4em"></label>
+<label>G max <input id="gmax" type="number" value="15.5" step="0.1" style="width:4em"></label>
+<label>Min S/N <input id="snr" type="number" value="50" style="width:4em"></label>
+<label>e&minus;/ADU <input id="gain" type="number" value="1" step="0.01" style="width:4em"></label></p>
+<pre id="log">Choose one or more FITS files.</pre>
+<canvas id="cv" width="900" height="360"></canvas>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), log=s=>{$('log').textContent+= '\n'+s;};
+let GAIA=null;
+/* ---------- FITS ---------- */
+function parseFits(buf){
+  const u8=new Uint8Array(buf), H={}; let pos=0, end=false;
+  while(!end){
+    for(let i=0;i<36;i++){
+      let card=''; for(let j=0;j<80;j++)card+=String.fromCharCode(u8[pos+i*80+j]);
+      const k=card.slice(0,8).trim();
+      if(k==='END'){end=true;break;}
+      if(card[8]==='='){let v=card.slice(10).split('/')[0].trim(); if(v[0]==="'")v=v.slice(1,v.lastIndexOf("'")).trim(); else if(v==='T')v=true; else if(v==='F')v=false; else if(v!==''&&!isNaN(+v))v=+v; H[k]=v;}
+    }
+    pos+=2880;
+  }
+  const bp=H.BITPIX,nx=H.NAXIS1,ny=H.NAXIS2,n=nx*ny, dv=new DataView(buf,pos);
+  const d=new Float32Array(n), bz=H.BZERO||0, bs=H.BSCALE===undefined?1:H.BSCALE;
+  if(bp===-32){for(let i=0;i<n;i++)d[i]=dv.getFloat32(i*4,false);}
+  else if(bp===16){for(let i=0;i<n;i++)d[i]=dv.getInt16(i*2,false)*bs+bz;}
+  else if(bp===8){for(let i=0;i<n;i++)d[i]=dv.getUint8(i)*bs+bz;}
+  else if(bp===32){for(let i=0;i<n;i++)d[i]=dv.getInt32(i*4,false)*bs+bz;}
+  else throw new Error('BITPIX '+bp+' not supported');
+  return {H,nx,ny,d};
+}
+/* ---------- WCS (TAN with CD matrix) ---------- */
+const D2R=Math.PI/180;
+function makeWcs(H){
+  if(H.CD1_1===undefined)throw new Error('No CD matrix; frame is not plate-solved.');
+  const det=H.CD1_1*H.CD2_2-H.CD1_2*H.CD2_1;
+  return {a:H.CRVAL1*D2R,d0:H.CRVAL2*D2R,cx:H.CRPIX1,cy:H.CRPIX2,
+    i11:H.CD2_2/det,i12:-H.CD1_2/det,i21:-H.CD2_1/det,i22:H.CD1_1/det};
+}
+function skyToPix(w,raDeg,decDeg){
+  const a=raDeg*D2R,d=decDeg*D2R, cd=Math.cos(d),sd=Math.sin(d), c0=Math.cos(w.d0),s0=Math.sin(w.d0), da=a-w.a;
+  const den=sd*s0+cd*c0*Math.cos(da); if(den<=0)return null;
+  const xi=cd*Math.sin(da)/den/D2R, eta=(sd*c0-cd*s0*Math.cos(da))/den/D2R; // degrees
+  return [w.cx+(w.i11*xi+w.i12*eta)-1, w.cy+(w.i21*xi+w.i22*eta)-1];       // 0-based pixels
+}
+/* ---------- photometry ---------- */
+function clippedMean(a){
+  let v=a.slice(); for(let it=0;it<5;it++){
+    const n=v.length; if(n<5)break; let m=0;for(const x of v)m+=x;m/=n; let s=0;for(const x of v)s+=(x-m)*(x-m); s=Math.sqrt(s/n);
+    const w=v.filter(x=>Math.abs(x-m)<=3*s); if(w.length===n)break; v=w;}
+  let m=0;for(const x of v)m+=x;m/=Math.max(1,v.length); let s=0;for(const x of v)s+=(x-m)*(x-m);
+  return {mean:m,sd:Math.sqrt(s/Math.max(1,v.length)),n:v.length};
+}
+function centroid(F,x0,y0,r){
+  let x=x0,y=y0;
+  for(let it=0;it<4;it++){
+    const xs=Math.floor(x),ys=Math.floor(y); let sw=0,sx=0,sy=0;
+    for(let j=ys-r;j<=ys+r;j++)for(let i=xs-r;i<=xs+r;i++){
+      if(i<0||j<0||i>=F.nx||j>=F.ny)continue; const v=F.d[j*F.nx+i]-F.sky; if(v<=0)continue; sw+=v;sx+=v*i;sy+=v*j;}
+    if(sw<=0)break; x=sx/sw;y=sy/sw;}
+  return [x,y];
+}
+function aperture(F,x,y,rap,rin,rout){
+  const xs=Math.floor(x),ys=Math.floor(y), R=Math.ceil(rout)+1, ring=[]; let sum=0,np=0;
+  for(let j=ys-R;j<=ys+R;j++)for(let i=xs-R;i<=xs+R;i++){
+    if(i<0||j<0||i>=F.nx||j>=F.ny)return null;
+    const rr=Math.hypot(i-x,j-y), v=F.d[j*F.nx+i];
+    if(rr<=rap){sum+=v;np++;} else if(rr>=rin&&rr<=rout)ring.push(v);}
+  const sky=clippedMean(ring); return {flux:sum-np*sky.mean,np,sky:sky.mean,skysd:sky.sd,nsky:sky.n};
+}
+function fwhmOf(F,x,y){ // half-maximum width from radial profile of background-subtracted star
+  const xs=Math.round(x),ys=Math.round(y), peak=F.d[ys*F.nx+xs]-F.sky; if(!(peak>0))return NaN;
+  const prof=[]; for(let r=0;r<=20;r++)prof.push([]);
+  for(let j=ys-20;j<=ys+20;j++)for(let i=xs-20;i<=xs+20;i++){const rr=Math.round(Math.hypot(i-x,j-y)); if(rr<=20&&i>=0&&j>=0&&i<F.nx&&j<F.ny)prof[rr].push(F.d[j*F.nx+i]-F.sky);}
+  const m=prof.map(a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:0), p0=m[0]||peak;
+  for(let r=1;r<=20;r++){if(m[r]<=p0/2)return 2*(r-1+(m[r-1]-p0/2)/Math.max(1e-9,(m[r-1]-m[r])));}
+  return NaN;
+}
+/* ---------- fit ---------- */
+function ols(x,y){const n=x.length;let sx=0,sy=0;for(let i=0;i<n;i++){sx+=x[i];sy+=y[i];}const mx=sx/n,my=sy/n;let sxx=0,sxy=0;for(let i=0;i<n;i++){sxx+=(x[i]-mx)**2;sxy+=(x[i]-mx)*(y[i]-my);}const T=sxy/sxx;return {T,zp:my-T*mx};}
+function fitClip(x,y){
+  let idx=x.map((_,i)=>i);
+  for(let it=0;it<10;it++){
+    const f=ols(idx.map(i=>x[i]),idx.map(i=>y[i])), res=idx.map(i=>y[i]-(f.zp+f.T*x[i]));
+    const m=res.reduce((s,v)=>s+v,0)/res.length, sd=Math.sqrt(res.reduce((s,v)=>s+(v-m)**2,0)/res.length);
+    const keep=idx.filter((i,k)=>Math.abs(res[k])<=3*sd); if(keep.length===idx.length||keep.length<5)break; idx=keep;
+  }
+  const f=ols(idx.map(i=>x[i]),idx.map(i=>y[i])), res=idx.map(i=>y[i]-(f.zp+f.T*x[i]));
+  const rms=Math.sqrt(res.reduce((s,v)=>s+v*v,0)/res.length);
+  const Ts=[]; let seed=12345; const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+  for(let b=0;b<500;b++){const bi=idx.map(()=>idx[Math.floor(rnd()*idx.length)]);Ts.push(ols(bi.map(i=>x[i]),bi.map(i=>y[i])).T);}
+  const mT=Ts.reduce((s,v)=>s+v,0)/Ts.length, sT=Math.sqrt(Ts.reduce((s,v)=>s+(v-mT)**2,0)/(Ts.length-1));
+  return {T:f.T,zp:f.zp,rms,sT,keep:new Set(idx)};
+}
+/* ---------- pipeline ---------- */
+function measure(name,buf){
+  const t0=performance.now(), F=parseFits(buf), H=F.H, W=makeWcs(H);
+  F.sky=(()=>{const s=[];for(let k=0;k<20000;k++)s.push(F.d[Math.floor(Math.random()*F.d.length)]);s.sort((a,b)=>a-b);return s[s.length>>1];})();
+  const epoch=H['DATE-OBS']?new Date(H['DATE-OBS']+'Z').getTime():Date.now(), yr=2000+(epoch/86400000-10957.5)/365.25;
+  const gmin=+$('gmin').value,gmax=+$('gmax').value,apF=+$('ap').value,gain=+$('gain').value;
+  const S=GAIA.map(s=>{const dt=yr-2016, cd=Math.cos(s.dec*D2R);
+    const ra=s.ra+(s.pmra||0)*dt/3.6e6/cd, dec=s.dec+(s.pmdec||0)*dt/3.6e6, p=skyToPix(W,ra,dec); return {...s,xy:p};})
+    .filter(s=>s.xy&&s.xy[0]>40&&s.xy[1]>40&&s.xy[0]<F.nx-40&&s.xy[1]<F.ny-40);
+  const scale=Math.sqrt(Math.abs(H.CD1_1*H.CD2_2-H.CD1_2*H.CD2_1))*3600;
+  const fw=[]; for(const s of S.filter(s=>s.g>=12.5&&s.g<=14.5).slice(0,60)){const c=centroid(F,s.xy[0],s.xy[1],6);const f=fwhmOf(F,c[0],c[1]);if(f>2&&f<30)fw.push(f);}
+  fw.sort((a,b)=>a-b); const FWHM=fw.length?fw[fw.length>>1]:8, rap=apF*FWHM, rin=rap+4, rout=rap+12;
+  const iso=s=>!S.some(o=>o!==s&&o.g<17&&Math.hypot(o.xy[0]-s.xy[0],o.xy[1]-s.xy[1])*scale<15);
+  const out=new Map();
+  for(const s of S){
+    if(!(s.g>=gmin&&s.g<=gmax)||s.v===null||s.bprp===null)continue;
+    if(s.ruwe>1.4||s.var==='VARIABLE')continue;
+    if(!iso(s))continue;
+    const c=centroid(F,s.xy[0],s.xy[1],Math.round(FWHM)); if(Math.hypot(c[0]-s.xy[0],c[1]-s.xy[1])>4)continue;
+    const a=aperture(F,c[0],c[1],rap,rin,rout); if(!a||!(a.flux>0))continue;
+    const snr=a.flux/Math.sqrt(a.flux/gain+a.np*a.skysd*a.skysd);
+    out.set(s.id,{id:s.id,g:s.g,bprp:s.bprp,v:s.v,inst:-2.5*Math.log10(a.flux),snr});
+  }
+  return {name,stars:out,FWHM,scale,yr,ms:performance.now()-t0,nx:F.nx,ny:F.ny};
+}
+function fitSet(list,minSn){
+  const L=list.filter(s=>s.snr>=minSn); if(L.length<10)return null;
+  const X=L.map(s=>s.bprp),Y=L.map(s=>s.v-s.inst), f=fitClip(X,Y); return {X,Y,f,L};
+}
+const med=a=>{const s=a.slice().sort((x,y)=>x-y);return s[s.length>>1];};
+async function runFiles(files){
+  $('log').textContent='';
+  if(!GAIA){GAIA=await (await fetch(window.GAIA_URL||'gaia_hatp11.json')).json(); log('Gaia field stars loaded: '+GAIA.length);}
+  const minSn=+$('snr').value, M=[];
+  for(const f of files){try{const m=measure(f.name,await f.arrayBuffer());M.push(m);
+    const fit=fitSet([...m.stars.values()],20);
+    log(`${f.name.slice(-22)}: ${m.ms.toFixed(0)} ms, FWHM ${m.FWHM.toFixed(1)} px, ${m.stars.size} stars measured`+(fit?`; single-frame (S/N>=20, ${fit.L.length} stars) T=${fit.f.T.toFixed(4)}+/-${fit.f.sT.toFixed(4)}`:''));
+  }catch(e){log(f.name+': '+e.message);}}
+  if(M.length<2){return;}
+  // combine: per-frame offset relative to frame 0 (median over bright common stars), then mean mag, S/N added in quadrature
+  const ref=M[0], acc=new Map();
+  let used=0, skipped=0;
+  M.forEach((m,k)=>{
+    let d=0;
+    if(k>0){
+      let c=[...m.stars.values()].filter(s=>s.snr>=30&&ref.stars.has(s.id)).map(s=>s.inst-ref.stars.get(s.id).inst);
+      if(c.length<8)c=[...m.stars.values()].filter(s=>s.snr>=10&&ref.stars.has(s.id)).map(s=>s.inst-ref.stars.get(s.id).inst);
+      if(c.length<8){skipped++;return;}
+      d=med(c);
+    }
+    used++;
+    m.stars.forEach(s=>{let a=acc.get(s.id);if(!a){a={id:s.id,g:s.g,bprp:s.bprp,v:s.v,sum:0,n:0,snr2:0};acc.set(s.id,a);}a.sum+=s.inst-d;a.n++;a.snr2+=s.snr*s.snr;});
+  });
+  const comb=[...acc.values()].filter(a=>a.n>=Math.ceil(used*0.7)).map(a=>({...a,inst:a.sum/a.n,snr:Math.sqrt(a.snr2)}));
+  const fit=fitSet(comb,minSn);
+  if(!fit){log('Combined: too few stars at S/N>='+minSn+' ('+comb.length+' stars measured in >=70% of frames)');return;}
+  log(`
+COMBINED ${used} frames (${skipped} skipped): ${comb.length} stars, ${fit.L.length} with S/N>=${minSn}, kept ${fit.f.keep.size}
+  T = ${fit.f.T.toFixed(4)} +/- ${fit.f.sT.toFixed(4)} mag per (BP-RP), ZP = ${fit.f.zp.toFixed(3)}, rms ${fit.f.rms.toFixed(3)}
+  (VariLab 1.6.0 on this field: T = -0.021 +/- 0.011 from 107 stars)`);
+  const gk=[...fit.f.keep].map(i=>fit.L[i].g).sort((a,b)=>a-b), gl=fit.L.map(s=>s.g).sort((a,b)=>a-b), q=(a,p)=>a[Math.min(a.length-1,Math.floor(p*a.length))].toFixed(2);
+  log(`  G of kept stars: min ${gk[0].toFixed(2)}, median ${q(gk,.5)}, p90 ${q(gk,.9)}, max ${gk[gk.length-1].toFixed(2)}; kept with G>16: ${gk.filter(g=>g>16).length}, G>16.5: ${gk.filter(g=>g>16.5).length}, G>15.5: ${gk.filter(g=>g>15.5).length}; all S/N-passing stars G>16.5: ${gl.filter(g=>g>16.5).length}`);
+  plot({X:fit.X,Y:fit.Y,f:fit.f});
+}
+function plot(r){
+  const cv=$('cv'),g=cv.getContext('2d'); g.clearRect(0,0,cv.width,cv.height);
+  const X=r.X,Y=r.Y,f=r.f, x0=Math.min(...X)-.05,x1=Math.max(...X)+.05,y0=Math.min(...Y)-.05,y1=Math.max(...Y)+.05, L=50,B=30;
+  const px=x=>L+(x-x0)/(x1-x0)*(cv.width-L-10), py=y=>cv.height-B-(y-y0)/(y1-y0)*(cv.height-B-10);
+  g.strokeStyle='#999';g.strokeRect(L,10,cv.width-L-10,cv.height-B-10);g.fillStyle='#333';g.font='12px sans-serif';
+  g.fillText('BP-RP',cv.width/2,cv.height-8);g.fillText('V(Gaia) - inst',2,20);
+  X.forEach((x,i)=>{g.fillStyle=f.keep.has(i)?'#2060c0':'#c04040';g.beginPath();g.arc(px(x),py(Y[i]),3,0,7);g.fill();});
+  g.strokeStyle='#000';g.beginPath();g.moveTo(px(x0),py(f.zp+f.T*x0));g.lineTo(px(x1),py(f.zp+f.T*x1));g.stroke();
+}
+$('f').onchange=e=>runFiles([...e.target.files]);
+window.runUrls=async urls=>{const files=urls.map(u=>({name:decodeURIComponent(u.split('/').pop()),arrayBuffer:async()=>(await fetch(u)).arrayBuffer()}));await runFiles(files);return $('log').textContent;};
+</script></body></html>
