@@ -57,6 +57,7 @@ th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-
 th{font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;user-select:none;position:sticky;top:0;background:var(--surface)}
 th.sorted::after{content:" \25BE"}th.sorted.asc::after{content:" \25B4"}
 tr.dim td{color:var(--muted);opacity:.65}
+.badge.nov{color:var(--warn);border-color:var(--warn)}
 .badge{font-size:.68rem;padding:1px 6px;border-radius:9px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
 .swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .ok{color:var(--good);font-weight:600}.no{color:var(--bad)}
@@ -145,7 +146,7 @@ tr.grphead td{background:var(--surface2);padding:12px 8px 8px;font-size:.9rem;wh
     <div class="msg" id="icsmsg" style="margin:0">Choose the first and last night (up to 90 nights; they start out as the date above plus 30 nights). Uses your location, minimum altitude and darkness settings. Import the file into Google, Apple or Outlook calendar. Times are exact UTC, so your calendar shows them in local time. Predictions drift, so download a fresh file every few weeks.</div>
   </div>
 
-  <div class="card"><div class="row" style="margin:0 0 10px"><input id="q" type="search" placeholder="Search targets by name" aria-label="Search targets" autocomplete="off" style="min-width:230px"></div><div class="row" id="grpbar" hidden style="margin:0 0 10px"></div><div class="tablewrap"><table id="tbl"></table></div></div>
+  <div class="card"><div class="row" style="margin:0 0 10px"><input id="q" type="search" placeholder="Search targets by name" aria-label="Search targets" autocomplete="off" style="min-width:230px"></div><div class="row" id="grpbar" hidden style="margin:0 0 10px"></div><div class="msg" id="vsxnote" style="margin:0 0 10px"></div><div class="tablewrap"><table id="tbl"></table></div></div>
 </div>
 
 <div class="card foot">
@@ -369,7 +370,14 @@ function sortedRows(){
 }
 const VSRC={list:['target list','From the original target list'],VSX:['VSX','Maximum V magnitude in the AAVSO Variable Star Index'],'Gaia synth':['Gaia synth.','Synthetic Johnson V computed from the Gaia DR3 XP spectrum'],'Gaia conv.':['Gaia conv.','Converted from Gaia G and BP-RP (Riello+2021); about 0.05 mag uncertainty']};
 function vCell(tg){if(tg.vm==null)return '<span class="foot">&ndash;</span>';const s=VSRC[tg.vsrc]||['',''];return `<span title="${escapeAttr(s[1])}">${tg.vm.toFixed(2)}</span> <span class="foot">${s[0]}</span>`;}
+function vsxBadge(tg){
+  if(tg.custom||tg.vsx===undefined)return '';
+  if(tg.vsx===null)return ' <span class="badge nov" title="Not in the AAVSO Variable Star Index (VSX) under any name (checked within 2 arcmin, 9 Dec 2026)">Not in VSX</span>';
+  return ` <span class="badge" title="${escapeAttr('VSX name: '+tg.vsx)}">VSX${tg.vsxType?': '+escapeHtml(tg.vsxType):''}</span>`;
+}
 function renderTable(){
+  {const P=RES.rows.filter(r=>!r.tg.custom&&r.tg.vsx!==undefined), n=P.filter(r=>r.tg.vsx===null).length;
+   $('vsxnote').textContent=P.length?`${n} of ${P.length} Pandora targets are not in the AAVSO Variable Star Index (VSX) under any name and are marked "Not in VSX". Observations of a star can be submitted to AAVSO under a VSX name only once it has a VSX entry. The other ${P.length-n} show their VSX variability type (EP = exoplanet transit).`:'';}
   const R=RES,P=R.P,rows=sortedRows(),grouped=CUSTOM.length>0;
   const cols=[['','sel'],['Target','name'],['RA / Dec (J2000)','ra'],['V','vm'],['Meridian transit','merid'],['Exoplanet transit tonight','tr'],['Moon sep.','sep']];
   let h='<thead><tr>'+cols.map(([t,k])=>`<th data-k="${k}" class="${SORT.key===k?'sorted '+(SORT.asc?'asc':''):''}">${t}</th>`).join('')+'</tr></thead>';
@@ -377,7 +385,7 @@ function renderTable(){
     const id=r.tg.name, col=selectColor(id), up=r.hours>0;
     const tr=`${fmtT(r.trMs,P,true)} <span class="foot">(${r.trAlt.toFixed(0)}&deg;)</span>`+(r.trIn?'':' <span class="foot">outside dark</span>');
     return `<tr class="${up?'':'dim'}"><td><input type="checkbox" class="chk" data-id="${escapeAttr(id)}" ${SEL.has(id)?'checked':''} aria-label="Plot ${escapeAttr(id)}"></td>`+
-      `<td>${col?`<span class="swatch" style="background:var(${col})"></span>`:''}${escapeHtml(r.tg.name)}${r.tg.custom?`<button class="small rm" type="button" data-rm="${CUSTOM.indexOf(r.tg)}" aria-label="Remove ${escapeAttr(r.tg.name)}" title="Remove this target">&times;</button>`:''}</td>`+
+      `<td>${col?`<span class="swatch" style="background:var(${col})"></span>`:''}${escapeHtml(r.tg.name)}${vsxBadge(r.tg)}${r.tg.custom?`<button class="small rm" type="button" data-rm="${CUSTOM.indexOf(r.tg)}" aria-label="Remove ${escapeAttr(r.tg.name)}" title="Remove this target">&times;</button>`:''}</td>`+
       `<td>${hms(r.tg.ra,true)} ${hms(r.tg.dec,false)}</td>`+
       `<td>${vCell(r.tg)}</td>`+
       `<td>${tr}</td><td class="tcell">${transitCell(r,P)}</td><td>${r.sep.toFixed(0)}&deg;</td></tr>`;

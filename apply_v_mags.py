@@ -3,6 +3,7 @@ Priority: 1) 'list'  = V from the original target list (ignored when it equals G
           2) 'VSX'   = VSX V-band max magnitude (vsx_raw.json from fetch_vsx.py)
           3) 'Gaia synth' = Gaia DR3 synthetic JKC V (synthetic_photometry_gspc)
           4) 'Gaia conv.' = V from G and BP-RP (Riello+2021 Table C.2: G-V = -0.02704+0.01424x-0.2156x^2+0.01426x^3, x=BP-RP, valid -0.5..2.75, rms 0.046)
+Also sets 'vsx' (VSX name) and 'vsxType'; vsx=None means the star is not in VSX under any name.
 Needs gaia_g_mags.json (source ids) and Gaia archive access. Run after apply_gaia_g.py (and fetch_vsx.py)."""
 import json,csv,io,urllib.request,urllib.parse,time
 d=json.load(open('public/targets.json',encoding='utf8')); g=json.load(open('gaia_g_mags.json')); vsx=json.load(open('vsx_raw.json'))
@@ -24,6 +25,8 @@ for t in d:
     gi=g.get(t['name']); r=G.get(gi[0]) if gi else None
     gm=gi[1] if gi else None; bprp=f(r['bp_rp']) if r else None; syn=f(r['v_jkc_mag']) if r else None
     t['bprp']=round(bprp,3) if bprp is not None else None
+    mm=vsx.get(t['name']); mm=mm[1] if isinstance(mm,list) and len(mm)>1 else None
+    t['vsx']=mm['Name'] if mm else None; t['vsxType']=(mm['Type'] or None) if mm else None   # None = not in VSX (searched 20 arcsec; re-checked at 2 arcmin 2026-12-09)
     vm=src=None
     if t.get('v') is not None and not (gm is not None and abs(t['v']-gm)<0.006): vm,src=t['v'],'list'
     if vm is None:

@@ -10,7 +10,9 @@
   "g": 9.76,
   "bprp": 0.526,
   "vm": 9.85,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "BD-21 0607",
@@ -23,7 +25,9 @@
   "g": 10.4,
   "bprp": 0.725,
   "vm": 10.55,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "GJ 3470 b",
@@ -37,7 +41,9 @@
   "g": 11.36,
   "bprp": 2.295,
   "vm": 12.33,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "GJ 3470",
+  "vsxType": "EP+BY"
  },
  {
   "name": "GJ 436 b",
@@ -50,7 +56,9 @@
   "g": 9.58,
   "bprp": 2.449,
   "vm": 10.67,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "GJ 436",
+  "vsxType": "EP"
  },
  {
   "name": "Gaia DR3 2368552456609447168",
@@ -63,7 +71,9 @@
   "g": 9.01,
   "bprp": 0.719,
   "vm": 9.13,
-  "vsrc": "Gaia conv."
+  "vsrc": "Gaia conv.",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 2403936286979081472",
@@ -76,7 +86,9 @@
   "g": 9.05,
   "bprp": 1.051,
   "vm": 9.29,
-  "vsrc": "Gaia conv."
+  "vsrc": "Gaia conv.",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 2470735535376954624",
@@ -89,7 +101,9 @@
   "g": 9.06,
   "bprp": 0.627,
   "vm": 9.18,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 2534658839312784512",
@@ -102,7 +116,9 @@
   "g": 9.21,
   "bprp": 0.626,
   "vm": 9.33,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 2536010276542438272",
@@ -115,7 +131,9 @@
   "g": 9.05,
   "bprp": 0.584,
   "vm": 9.16,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 2538696795766240640",
@@ -128,7 +146,9 @@
   "g": 9.02,
   "bprp": 1.189,
   "vm": 9.3,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 2545911550549266944",
@@ -141,7 +161,9 @@
   "g": 9.01,
   "bprp": 0.663,
   "vm": 9.12,
-  "vsrc": "Gaia conv."
+  "vsrc": "Gaia conv.",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 2560064361142667904",
@@ -154,7 +176,9 @@
   "g": 9.17,
   "bprp": 0.735,
   "vm": 9.31,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 2582910357341679360",
@@ -167,7 +191,9 @@
   "g": 10.56,
   "bprp": 0.049,
   "vm": 10.6,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 2646756626745054976",
@@ -180,7 +206,9 @@
   "g": 9.1,
   "bprp": 1.239,
   "vm": 9.41,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 2790347519572893568",
@@ -193,7 +221,9 @@
   "g": 9.02,
   "bprp": 0.546,
   "vm": 9.12,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 4834587575481479040",
@@ -206,7 +236,9 @@
   "g": 9.09,
   "bprp": 1.112,
   "vm": 9.34,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 5554044522261661440",
@@ -219,7 +251,9 @@
   "g": 9.11,
   "bprp": 0.661,
   "vm": 9.24,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 5564878457005062272",
@@ -232,7 +266,9 @@
   "g": 9.02,
   "bprp": 0.52,
   "vm": 9.12,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 5576531012520091008",
@@ -245,7 +281,9 @@
   "g": 9.24,
   "bprp": 0.745,
   "vm": 9.39,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "Gaia DR3 5581278944246273024",
@@ -258,7 +296,9 @@
   "g": 9.06,
   "bprp": 1.18,
   "vm": 9.34,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "HAT-P-11 b",
@@ -271,7 +311,9 @@
   "g": 9.16,
   "bprp": 1.269,
   "vm": 9.46,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "HAT-P-11",
+  "vsxType": "EP+BY"
  },
  {
   "name": "HAT-P-26 b",
@@ -284,7 +326,9 @@
   "g": 11.46,
   "bprp": 1.078,
   "vm": 11.76,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "HAT-P-26",
+  "vsxType": "EP"
  },
  {
   "name": "HD 110067 b",
@@ -297,7 +341,9 @@
   "g": 8.18,
   "bprp": 0.974,
   "vm": 8.42,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "HD 189733 b (V0452 Vul)",
@@ -310,7 +356,9 @@
   "g": 7.43,
   "bprp": 1.096,
   "vm": 7.67,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "V0452 Vul",
+  "vsxType": "EP+BY"
  },
  {
   "name": "HD 260655 c",
@@ -323,7 +371,9 @@
   "g": 8.88,
   "bprp": 1.954,
   "vm": 9.63,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "HD 260655",
+  "vsxType": "ROT+EP"
  },
  {
   "name": "HD 29037",
@@ -336,7 +386,9 @@
   "g": 8.33,
   "bprp": 0.658,
   "vm": 8.46,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "HD 33793 (VZ Pic)",
@@ -349,7 +401,9 @@
   "g": 8.06,
   "bprp": 2.027,
   "vm": 8.8,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "vsx": "VZ Pic",
+  "vsxType": "BY:"
  },
  {
   "name": "HD 38949",
@@ -362,7 +416,9 @@
   "g": 7.67,
   "bprp": 0.734,
   "vm": 7.81,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "L 98-59 d",
@@ -375,7 +431,9 @@
   "g": 10.61,
   "bprp": 2.504,
   "vm": 11.69,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "L 98-59",
+  "vsxType": "EP"
  },
  {
   "name": "NGTS-1",
@@ -388,10 +446,12 @@
   "g": 14.85,
   "bprp": 1.857,
   "vm": 15.67,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "vsx": "NGTS-1",
+  "vsxType": "EP"
  },
  {
-  "name": "TIC 289673491",
+  "name": "TIC 289673491 (6 Cet)",
   "ra": 2.8160752,
   "dec": -15.4679779,
   "v": null,
@@ -401,7 +461,9 @@
   "g": 4.76,
   "bprp": 0.682,
   "vm": 4.88,
-  "vsrc": "Gaia conv."
+  "vsrc": "Gaia conv.",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "TOI-1268 b (Gaia DR3 1675923009431370880)",
@@ -414,7 +476,9 @@
   "g": 10.69,
   "bprp": 1.042,
   "vm": 10.92,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "Gaia DR3 1675923009431370880",
+  "vsxType": "ROT"
  },
  {
   "name": "TOI-1807 b (Gaia DR3 1476485996883837184)",
@@ -427,7 +491,9 @@
   "g": 9.68,
   "bprp": 1.26,
   "vm": 10.0,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "Gaia DR3 1476485996883837184",
+  "vsxType": "ROT"
  },
  {
   "name": "TOI-181 b (ASASSN-V J232841.41-342929.1)",
@@ -440,7 +506,9 @@
   "g": 11.09,
   "bprp": 1.212,
   "vm": 11.19,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "ASASSN-V J232841.41-342929.1",
+  "vsxType": "ROT"
  },
  {
   "name": "TOI-2076 b",
@@ -453,7 +521,9 @@
   "g": 8.92,
   "bprp": 1.03,
   "vm": 9.14,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "TOI-2076",
+  "vsxType": "EP+BY"
  },
  {
   "name": "TOI-270",
@@ -466,7 +536,9 @@
   "g": 11.62,
   "bprp": 2.328,
   "vm": 12.6,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "vsx": "TOI-270",
+  "vsxType": "EP+BY"
  },
  {
   "name": "TOI-3714",
@@ -479,7 +551,9 @@
   "g": 14.29,
   "bprp": 2.317,
   "vm": 15.25,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "vsx": "TOI-3714",
+  "vsxType": "EP"
  },
  {
   "name": "TOI-3884 b",
@@ -492,7 +566,9 @@
   "g": 14.25,
   "bprp": 2.981,
   "vm": 15.74,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "TOI-3884",
+  "vsxType": "EP+BY"
  },
  {
   "name": "TOI-500 (NSV 3402)",
@@ -505,7 +581,9 @@
   "g": 10.1,
   "bprp": 1.406,
   "vm": 10.53,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "vsx": "NSV 3402",
+  "vsxType": null
  },
  {
   "name": "TOI-5293",
@@ -518,7 +596,9 @@
   "g": 14.96,
   "bprp": 2.249,
   "vm": 15.91,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "TOI-5349",
@@ -531,7 +611,9 @@
   "g": 14.88,
   "bprp": 2.172,
   "vm": 15.77,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "TOI-544 b",
@@ -545,7 +627,9 @@
   "g": 10.42,
   "bprp": 1.562,
   "vm": 10.78,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": null,
+  "vsxType": null
  },
  {
   "name": "TOI-674 b",
@@ -558,7 +642,9 @@
   "g": 13.07,
   "bprp": 2.536,
   "vm": 14.2,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "TOI-674",
+  "vsxType": "EP"
  },
  {
   "name": "TOI-700 c",
@@ -571,7 +657,9 @@
   "g": 12.06,
   "bprp": 2.389,
   "vm": 13.15,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "TOI-700",
+  "vsxType": "EP"
  },
  {
   "name": "V1298 Tau c",
@@ -584,7 +672,9 @@
   "g": 10.08,
   "bprp": 1.118,
   "vm": 10.12,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "V1298 Tau",
+  "vsxType": "IB"
  },
  {
   "name": "WASP-107 b",
@@ -597,7 +687,9 @@
   "g": 11.18,
   "bprp": 1.541,
   "vm": 11.59,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "WASP-107",
+  "vsxType": "EP+BY"
  },
  {
   "name": "WASP-12 b",
@@ -610,7 +702,9 @@
   "g": 11.5,
   "bprp": 0.751,
   "vm": 11.69,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "vsx": "WASP-12",
+  "vsxType": "EP"
  },
  {
   "name": "WASP-52 b",
@@ -624,7 +718,9 @@
   "g": 11.95,
   "bprp": 1.096,
   "vm": 12.19,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "WASP-52",
+  "vsxType": "EP+BY"
  },
  {
   "name": "WASP-69 b",
@@ -637,7 +733,9 @@
   "g": 9.49,
   "bprp": 1.222,
   "vm": 9.87,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "WASP-69",
+  "vsxType": "EP+BY"
  },
  {
   "name": "WASP-80 b",
@@ -650,7 +748,9 @@
   "g": 11.27,
   "bprp": 1.794,
   "vm": 11.84,
-  "vsrc": "list"
+  "vsrc": "list",
+  "vsx": "WASP-80",
+  "vsxType": "EP"
  },
  {
   "name": "WD 2341+322",
@@ -663,6 +763,8 @@
   "g": 12.97,
   "bprp": -0.043,
   "vm": 12.94,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "vsx": null,
+  "vsxType": null
  }
 ]
