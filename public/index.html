@@ -363,13 +363,15 @@ function sortedRows(){
   let rows=visRows().filter(r=>(!q||nq(r.tg.name).includes(q))&&(!hide||r.hours>0)&&(!$('onlytr').checked||(r.transits&&r.transits.length)));
   const k=SORT.key, dir=SORT.asc?1:-1;
   const trScore=r=>r.transits&&r.transits.length?Math.max(...r.transits.map(t=>TCLS[t.cls][2])):-1;
-  const val=r=>({name:r.tg.name,hours:r.hours,max:r.max,merid:r.trMs,tr:trScore(r),rise:r.first??1e18,set:r.last??1e18,sep:r.sep,ra:r.tg.ra,dec:r.tg.dec,g:r.tg.g??99})[k];
+  const val=r=>({name:r.tg.name,hours:r.hours,max:r.max,merid:r.trMs,tr:trScore(r),rise:r.first??1e18,set:r.last??1e18,sep:r.sep,ra:r.tg.ra,dec:r.tg.dec,g:r.tg.g??99,vm:r.tg.vm??99})[k];
   rows=rows.slice().sort((a,b)=>{const x=val(a),y=val(b);if(typeof x==='string')return dir*x.localeCompare(y,undefined,{numeric:true});return dir*(x-y)||a.tg.name.localeCompare(b.tg.name);});
   return rows;
 }
+const VSRC={list:['target list','From the original target list'],VSX:['VSX','Maximum V magnitude in the AAVSO Variable Star Index'],'Gaia synth':['Gaia synth.','Synthetic Johnson V computed from the Gaia DR3 XP spectrum'],'Gaia conv.':['Gaia conv.','Converted from Gaia G and BP-RP (Riello+2021); about 0.05 mag uncertainty']};
+function vCell(tg){if(tg.vm==null)return '<span class="foot">&ndash;</span>';const s=VSRC[tg.vsrc]||['',''];return `<span title="${escapeAttr(s[1])}">${tg.vm.toFixed(2)}</span> <span class="foot">${s[0]}</span>`;}
 function renderTable(){
   const R=RES,P=R.P,rows=sortedRows(),grouped=CUSTOM.length>0;
-  const cols=[['','sel'],['Target','name'],['RA / Dec (J2000)','ra'],['Gaia G','g'],['Meridian transit','merid'],['Exoplanet transit tonight','tr'],['Moon sep.','sep']];
+  const cols=[['','sel'],['Target','name'],['RA / Dec (J2000)','ra'],['V','vm'],['Gaia G','g'],['Meridian transit','merid'],['Exoplanet transit tonight','tr'],['Moon sep.','sep']];
   let h='<thead><tr>'+cols.map(([t,k])=>`<th data-k="${k}" class="${SORT.key===k?'sorted '+(SORT.asc?'asc':''):''}">${t}</th>`).join('')+'</tr></thead>';
   const rowHtml=r=>{
     const id=r.tg.name, col=selectColor(id), up=r.hours>0;
@@ -377,16 +379,17 @@ function renderTable(){
     return `<tr class="${up?'':'dim'}"><td><input type="checkbox" class="chk" data-id="${escapeAttr(id)}" ${SEL.has(id)?'checked':''} aria-label="Plot ${escapeAttr(id)}"></td>`+
       `<td>${col?`<span class="swatch" style="background:var(${col})"></span>`:''}${escapeHtml(r.tg.name)}${r.tg.custom?`<button class="small rm" type="button" data-rm="${CUSTOM.indexOf(r.tg)}" aria-label="Remove ${escapeAttr(r.tg.name)}" title="Remove this target">&times;</button>`:''}</td>`+
       `<td>${hms(r.tg.ra,true)} ${hms(r.tg.dec,false)}</td>`+
+      `<td>${vCell(r.tg)}</td>`+
       `<td>${r.tg.g==null?'<span class="foot">&ndash;</span>':r.tg.g.toFixed(2)}</td>`+
       `<td>${tr}</td><td class="tcell">${transitCell(r,P)}</td><td>${r.sep.toFixed(0)}&deg;</td></tr>`;
   };
-  if(!rows.length){ h+='<tbody><tr><td colspan="7" class="msg">No targets match your search and filters.</td></tr></tbody>'; }
+  if(!rows.length){ h+='<tbody><tr><td colspan="8" class="msg">No targets match your search and filters.</td></tr></tbody>'; }
   else if(!grouped){ h+='<tbody>'+rows.map(rowHtml).join('')+'</tbody>'; }
   else {
     [['custom','My targets (uploaded CSV)'],['pandora','Pandora targets']].forEach(([g,title])=>{
       if(HIDE[g])return;
       const all=R.rows.filter(r=>grpOf(r)===g), shown=rows.filter(r=>grpOf(r)===g);
-      h+=`<tbody class="grp grp-${g}"><tr class="grphead"><td colspan="7"><b>${title}</b> `+
+      h+=`<tbody class="grp grp-${g}"><tr class="grphead"><td colspan="8"><b>${title}</b> `+
          `<span class="foot">${all.length} targets, ${all.filter(r=>r.hours>0).length} observable in the dark window${shown.length<all.length?`, ${shown.length} shown`:''}</span> `+
          `<button class="small" type="button" data-grp="${g}">Plot the ${topN()} visible longest</button></td></tr>`+shown.map(rowHtml).join('')+'</tbody>';
     });

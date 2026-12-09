@@ -12,5 +12,5 @@ with open('Pandora_Targets_NINA.csv','w',newline='',encoding='utf-8') as f:
     w=csv.writer(f,lineterminator='\r\n')
     w.writerow(['name','v','amplitude','ra','dec','epoch','period','ocrange','phase','type','comments'])
     for t in sorted(d,key=lambda t:t['name']):
-        v=t['v'] if t['v'] is not None else (round(g[t['name']][1],2) if t['name'] in g else 12.0)
+        v=t.get('vm') if t.get('vm') is not None else (round(g[t['name']][1],2) if t['name'] in g else 12.0)
         w.writerow([t['name'],v,1,hms(t['ra']),dms(t['dec']),0,0,0,0,'--',''])
