@@ -556,21 +556,6 @@
   "vsxType": "EP"
  },
  {
-  "name": "NGC 1433 SN",
-  "ra": 55.5061863,
-  "dec": -47.2219247,
-  "v": null,
-  "groups": [
-   "schedule"
-  ],
-  "g": null,
-  "bprp": null,
-  "vsx": null,
-  "vsxType": null,
-  "vm": null,
-  "vsrc": null
- },
- {
   "name": "NGTS-1",
   "ra": 82.7143844,
   "dec": -36.6308044,
