@@ -21,3 +21,15 @@ Run in this order: `build_targets.py`, `add_new_targets.py`, `add_schedule_1214.
 `spike/` holds an unreleased in-browser port of VariLab's Transforms (colour-term fit from calibrated FITS frames and Gaia).
 
 Gaia data: ESA/Gaia/DPAC, Gaia DR3.
+
+## Weekly Pandora schedule ("Pandora observing" badges)
+
+`public/schedule.json` holds Pandora's main-target visits, read from the team's weekly "Schedule - Visibility Check" chart. The chart PNG is not committed (`PAN-*.png` is ignored).
+
+1. Save the chart PNG in this folder (keep its `PAN-...-VF-yyyymmdd-EX-yyyymmdd-Rnnn...` file name).
+2. Write its row labels, top to bottom, exactly as on the chart, to `schedule_labels/<png name>.txt` (one per line, e.g. `0001 / GJ_3470b`).
+3. `powershell -ExecutionPolicy Bypass -File read_schedule_chart.ps1 -Png <png>` measures every row (main target / occultation override / non-main is taken from the row colour) and writes `schedule_labels/<png name>.json`.
+4. `python add_schedule_week.py schedule_labels/<png name>.json` adds the week's main visits to `public/schedule.json` (an older revision of the same week is replaced; main targets not on the page are reported and skipped).
+5. Redeploy.
+
+The page marks a target "Pandora observing" when one of its visits overlaps sunset-to-sunrise on the chosen night, and "simultaneous" when that visit overlaps time it is above the minimum altitude in the dark window.

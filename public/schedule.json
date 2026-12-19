@@ -1,0 +1,140 @@
+{
+ "weeks": [
+  {
+   "chart": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility",
+   "revision": "R003",
+   "from": "2026-12-14T00:00:00Z",
+   "to": "2026-12-21T00:00:00Z",
+   "minutesPerPixel": 3.47
+  }
+ ],
+ "visits": [
+  {
+   "target": "GJ 3470 b",
+   "chart": "GJ_3470b",
+   "visit": "0001",
+   "start": "2026-12-14T00:06:00Z",
+   "end": "2026-12-14T21:11:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "TOI-3757 b",
+   "chart": "TOI-3757",
+   "visit": "0002",
+   "start": "2026-12-15T01:00:00Z",
+   "end": "2026-12-15T01:52:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "HD 260655 c",
+   "chart": "HD_260655c",
+   "visit": "0003",
+   "start": "2026-12-15T02:40:00Z",
+   "end": "2026-12-16T03:48:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "TOI-3757 b",
+   "chart": "TOI-3757",
+   "visit": "0004",
+   "start": "2026-12-16T04:26:00Z",
+   "end": "2026-12-16T06:55:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "TOI-544 b",
+   "chart": "TOI-544b",
+   "visit": "0005",
+   "start": "2026-12-16T07:40:00Z",
+   "end": "2026-12-17T00:46:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "WASP-84 b",
+   "chart": "WASP-84b",
+   "visit": "0006",
+   "start": "2026-12-17T01:41:00Z",
+   "end": "2026-12-17T08:44:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "GJ 3470 b",
+   "chart": "GJ_3470b",
+   "visit": "0007",
+   "start": "2026-12-17T09:39:00Z",
+   "end": "2026-12-18T09:03:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "BD-21 0607",
+   "chart": "BD_21_0607",
+   "visit": "0008",
+   "start": "2026-12-18T09:34:00Z",
+   "end": "2026-12-18T10:26:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "TOI-3757 b",
+   "chart": "TOI-3757",
+   "visit": "0009",
+   "start": "2026-12-18T11:14:00Z",
+   "end": "2026-12-18T15:20:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "GJ 367 b (NSV 4609)",
+   "chart": "GJ_367b",
+   "visit": "0010",
+   "start": "2026-12-18T16:36:00Z",
+   "end": "2026-12-19T03:04:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "TOI-3757 b",
+   "chart": "TOI-3757",
+   "visit": "0011",
+   "start": "2026-12-19T03:21:00Z",
+   "end": "2026-12-19T07:27:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "TOI-544 b",
+   "chart": "TOI-544b",
+   "visit": "0012",
+   "start": "2026-12-19T08:16:00Z",
+   "end": "2026-12-20T07:46:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "TOI-3757 b",
+   "chart": "TOI-3757",
+   "visit": "0013",
+   "start": "2026-12-20T11:38:00Z",
+   "end": "2026-12-20T12:30:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "GJ 3470 b",
+   "chart": "GJ_3470b",
+   "visit": "0014",
+   "start": "2026-12-20T13:25:00Z",
+   "end": "2026-12-20T23:56:00Z",
+   "continues": true,
+   "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  }
+ ],
+ "updated": "2026-12-19T23:12:00Z"
+}

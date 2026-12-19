@@ -11,17 +11,18 @@
   --accent:#2f6fd0; --accent-fg:#fff; --gold:#b8862b; --good:#1b8a57; --warn:#b36b00; --bad:#b83a2e;
   --day:#fff4cf; --civil:#e7dcc2; --naut:#c5cbe0; --astro:#9aa3c7; --night:#6a739f;
   --c0:#2f6fd0; --c1:#d9622b; --c2:#1b8a57; --c3:#8a4fc7; --c4:#c2a100; --c5:#1a9cb0; --c6:#c43c7a; --c7:#6b7a2a; --c8:#7a5a3a; --c9:#444c5c;
+  --pan:#7b4fd6; --pan-bg:#efe8fc;
   --radius:10px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0d121c; --surface:#151c2b; --surface2:#111826; --fg:#e4e9f4; --muted:#93a0b8; --line:#27324a;
-  --accent:#6aa5ff; --accent-fg:#0b1220; --gold:#e2b24c; --good:#4cc98f; --warn:#e2a23c; --bad:#ef7f70;
+  --accent:#6aa5ff; --accent-fg:#0b1220; --gold:#e2b24c; --good:#4cc98f; --warn:#e2a23c; --bad:#ef7f70; --pan:#b394ff; --pan-bg:#241b3d;
   --day:#4a4527; --civil:#3a3a43; --naut:#252d47; --astro:#1b2340; --night:#121a33;
   --c0:#6aa5ff; --c1:#ff9560; --c2:#4cc98f; --c3:#c09aff; --c4:#e8c840; --c5:#4ccce0; --c6:#ff7fb5; --c7:#b2c45a; --c8:#c9a074; --c9:#aab3c6;
   color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#0d121c; --surface:#151c2b; --surface2:#111826; --fg:#e4e9f4; --muted:#93a0b8; --line:#27324a;
-  --accent:#6aa5ff; --accent-fg:#0b1220; --gold:#e2b24c; --good:#4cc98f; --warn:#e2a23c; --bad:#ef7f70;
+  --accent:#6aa5ff; --accent-fg:#0b1220; --gold:#e2b24c; --good:#4cc98f; --warn:#e2a23c; --bad:#ef7f70; --pan:#b394ff; --pan-bg:#241b3d;
   --day:#4a4527; --civil:#3a3a43; --naut:#252d47; --astro:#1b2340; --night:#121a33;
   --c0:#6aa5ff; --c1:#ff9560; --c2:#4cc98f; --c3:#c09aff; --c4:#e8c840; --c5:#4ccce0; --c6:#ff7fb5; --c7:#b2c45a; --c8:#c9a074; --c9:#aab3c6;
   color-scheme:dark;}
@@ -79,6 +80,9 @@ tbody.grp-pandora td:first-child{border-left:4px solid var(--accent)}
 tbody.grp-custom td:first-child{border-left:4px solid var(--gold)}
 tr.grphead td{background:var(--surface2);padding:12px 8px 8px;font-size:.9rem;white-space:normal}
 .foot p{margin:6px 0}
+tr.pan td{background:var(--pan-bg)}
+.badge.pan{color:var(--pan);border-color:var(--pan);font-weight:600}
+.badge.sim{color:var(--good);border-color:var(--good);font-weight:600}
 .chk{width:18px;height:18px;min-height:0;padding:0}
 @media (max-width:640px){canvas{height:340px}}
 </style>
@@ -117,6 +121,8 @@ tr.grphead td{background:var(--surface2);padding:12px 8px 8px;font-size:.9rem;wh
 <div id="out" hidden>
   <div class="card"><div class="summary" id="summary"></div></div>
 
+  <div class="card" id="pancard" hidden style="border-left:4px solid var(--pan)"><h2>Being observed by Pandora on this night</h2><div id="panlist"></div></div>
+
   <div class="card" id="trcard" hidden><h2>Possible exoplanet transits on this night</h2><div id="trlist"></div></div>
 
   <div class="card">
@@ -152,6 +158,7 @@ tr.grphead td{background:var(--surface2);padding:12px 8px 8px;font-size:.9rem;wh
 <div class="card foot">
   <p><b>Notes.</b> This is ground-site visibility only; it does not say whether the Pandora satellite itself can see a target from its orbit. Times are accurate to about a minute. Sun and Moon use low-precision formulas, target positions are precessed from J2000 to the date, and atmospheric refraction is ignored. Moon separation is measured at the target&rsquo;s highest point during the dark window.</p>
   <p><b>Transits.</b> Transit predictions use each planet&rsquo;s period and mid-transit time from the NASA Exoplanet Archive (confirmed planets) or the TESS Objects of Interest list (unconfirmed candidates, which may turn out to be false positives). Times are converted from barycentric to Earth UTC. Ingress and egress are first and last contact (the full transit duration). Ephemerides drift as errors accumulate, so each prediction shows its estimated timing uncertainty; widen your window when it is large. &ldquo;Full transit + baseline&rdquo; means the whole transit plus at least 30 minutes before and after are inside your dark window and above your minimum altitude. Not every target has a known transiting planet.</p>
+  <p><b>Pandora schedule.</b> &ldquo;Pandora observing&rdquo; marks a target that is Pandora&rsquo;s main target at some time between sunset and sunrise on the chosen night. Visit times are read from the Pandora team&rsquo;s weekly schedule chart (about &plusmn;10 minutes); short fill-in observations are not shown. &ldquo;Simultaneous&rdquo; means Pandora is on the target while it is above your minimum altitude in your dark window, so you can observe it at the same time. Schedules change; nights outside the loaded weeks say so.</p>
   <p>The target list merges the Pandora exoplanet host stars with additional targets from Pandora observing schedules. Coordinates come from SIMBAD and the NASA Exoplanet Archive (proper-motion corrected to J2000). This page is an unofficial planning aid and is not affiliated with NASA or the Pandora mission. Your location is used only in your browser and is never sent anywhere. Targets you upload are saved only in this browser so they are there next time; the Remove buttons erase them.</p>
   <p>CSV format for custom targets: header row with <code>name,ra,dec</code>. RA in hours as <code>hh:mm:ss</code> or in decimal degrees; Dec as <code>&plusmn;dd:mm:ss</code> or decimal degrees; coordinates in J2000. The CSV template button downloads an example file. Rows that cannot be read are skipped and reported after upload.</p>
 </div>
@@ -162,7 +169,7 @@ tr.grphead td{background:var(--surface2);padding:12px 8px 8px;font-size:.9rem;wh
 const D2R=Math.PI/180, R2D=180/Math.PI;
 const $=id=>document.getElementById(id);
 const COLORS=['--c0','--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8','--c9'];
-let TARGETS=[], CUSTOM=[], EPH={}, HIDE={pandora:false,custom:false}, AUTOCUSTOM=false, RES=null, SORT={key:'hours',asc:false}, SEL=new Set();
+let TARGETS=[], CUSTOM=[], EPH={}, SCHED={weeks:[],visits:[]},HIDE={pandora:false,custom:false}, AUTOCUSTOM=false, RES=null, SORT={key:'hours',asc:false}, SEL=new Set();
 
 /* ---------- astronomy ---------- */
 const jdOf=ms=>ms/86400000+2440587.5;
@@ -268,6 +275,14 @@ function computeNight(P){
   const mp=moonPos(jdMid), sp=sunPos(jdMid);
   const elong=sepDeg(mp.ra,mp.dec,sp.ra,sp.dec);
   const illum=(1-Math.cos(elong*D2R))/2;
+  // the whole night (sunset to sunrise) decides "Pandora observes it tonight"
+  let sset=null,srise=null;
+  for(let t=startMs;t<=startMs+24*3600e3;t+=STEP){const a=sunAlt(lat,lon,jdOf(t));
+    if(sset===null&&a<-0.833)sset=t; else if(sset!==null&&a>=-0.833){srise=t;break;}}
+  if(sset===null){sset=dusk;srise=dawn;} else if(srise===null)srise=startMs+24*3600e3;
+  const wk=SCHED.weeks.filter(w=>w.s<srise&&w.e>sset);
+  const cov=SCHED.weeks.length===0?'none':!wk.length?'none':(wk.some(w=>w.s<=sset&&w.e>=srise)||(Math.min(...wk.map(w=>w.s))<=sset&&Math.max(...wk.map(w=>w.e))>=srise))?'full':'part';
+  const nightVisits=SCHED.visits.filter(v=>v.s<srise&&v.e>sset);
   const all=TARGETS.concat(CUSTOM);
   const rows=all.map(tg=>{
     const pr=precess(tg.ra,tg.dec,jdMid);
@@ -287,12 +302,18 @@ function computeNight(P){
     alts.forEach((a,i)=>{ if(a>=minAlt){ if(!cur)cur=[i,i]; else cur[1]=i;} else if(cur){ints.push(cur);cur=null;} });
     if(cur)ints.push(cur);
     const eph=tg.custom?null:EPH[tg.name]; const transits=eph?findTransits(eph,pr,lat,lon,dusk,dawn,minAlt,twi):null;
-    return {tg,pr,alts,max,maxT:samples[maxI],transits,hasEph:!!eph,hours,first:first===null?null:samples[first],last:last===null?null:samples[last],
+    // Pandora main-target visits on this night, and the dark time above min. altitude inside them
+    const pan=tg.custom?[]:nightVisits.filter(v=>v.target===tg.name||panKey(v.chart)===panKey(tg.name));
+    let simMin=0,simF=null,simL=null;
+    if(pan.length)samples.forEach((t,i)=>{if(alts[i]>=minAlt&&pan.some(v=>t>=v.s&&t<=v.e)){simMin+=nowStep/60000;if(simF===null)simF=t;simL=t;}});
+    return {tg,pr,alts,max,maxT:samples[maxI],transits,hasEph:!!eph,hours,pan,simMin,simF,simL,first:first===null?null:samples[first],last:last===null?null:samples[last],
       upAtDusk:alts[0]>=minAlt, upAtDawn:alts[alts.length-1]>=minAlt, trMs,trAlt,sep,ints,
       trIn: trMs>=dusk&&trMs<=dawn};
   });
-  return {P,dusk,dawn,samples,sun,moon,illum,rows,note,mpMid:mp,sunMid:sp};
+  return {P,dusk,dawn,samples,sun,moon,illum,rows,note,mpMid:mp,sunMid:sp,sset,srise,cov,wk};
 }
+// same name rule as add_schedule_week.py: ignore case, spaces, '_' '-', a "(VSX name)" suffix and a trailing planet letter
+const panKey=s=>String(s||'').replace(/\(.*?\)/g,'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/(\d)[b-i]$/,'$1');
 
 /* ---------- formatting ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -303,6 +324,9 @@ function fmtT(ms,P,withDay){
   if(withDay){ const base=new Date(P.noonMs+off*3600e3); const dd=Math.round((Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-Date.UTC(base.getUTCFullYear(),base.getUTCMonth(),base.getUTCDate()))/86400000); if(dd>0)s+='+'+dd; else if(dd<0)s+=dd; }
   return s;
 }
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDT(ms,P){const d=new Date(ms+(P.utcMode?0:P.tz)*3600e3);return MON[d.getUTCMonth()]+' '+d.getUTCDate()+' '+pad(d.getUTCHours())+':'+pad(d.getUTCMinutes());}
+const fmtHM=m=>m>=60?Math.floor(m/60)+' h '+pad(Math.round(m%60))+' min':Math.round(m)+' min';
 const tzLabel=P=>P.utcMode?'UTC':('UTC'+(P.tz>=0?'+':'')+P.tz);
 function hms(x,isRa){const v=isRa?x/15:Math.abs(x);const h=Math.floor(v),m=Math.floor((v-h)*60),s=Math.round(((v-h)*60-m)*60);let H=h,M=m,S=s;if(S===60){S=0;M++;}if(M===60){M=0;H++;}
   return (isRa?'':(x<0?'-':'+'))+pad(H)+':'+pad(M)+':'+pad(S);}
@@ -342,7 +366,7 @@ function render(){
     `<span>Moon: <b>${Math.round(R.illum*100)}%</b> illuminated</span>`+
     `<span>${visRows().filter(r=>r.hours>0).length} of ${visRows().length} targets reach ${P.minAlt}&deg; in the dark window</span>`+
     (R.note?`<span class="err">${R.note}</span>`:'');
-  renderGrpBar(); renderTransits(); renderTable(); drawChart(); fillIcsTargets();
+  renderGrpBar(); renderPandora(); renderTransits(); renderTable(); drawChart(); fillIcsTargets();
 }
 const grpOf=r=>r.tg.custom?'custom':'pandora';
 function visRows(){return RES.rows.filter(r=>!HIDE[grpOf(r)]);}
@@ -375,6 +399,14 @@ function vsxBadge(tg){
   if(tg.vsx===null)return ' <span class="badge nov" title="Not in the AAVSO Variable Star Index (VSX) under any name (checked within 2 arcmin, 9 Dec 2026)">Not in VSX</span>';
   return ` <span class="badge" title="${escapeAttr('VSX name: '+tg.vsx)}">VSX${tg.vsxType?': '+escapeHtml(tg.vsxType):''}</span>`;
 }
+function panVisitText(v,P){return `${fmtDT(v.s,P)} &ndash; ${fmtDT(v.e,P)}${v.continues?' (continues into the next schedule week)':''}`;}
+function panBadges(r){
+  if(!r.pan||!r.pan.length)return '';
+  const P=RES.P, tip='Pandora main target, '+r.pan.map(v=>panVisitText(v,P).replace(/&ndash;/g,'-')).join('; ')+' '+tzLabel(P);
+  let h=` <span class="badge pan" title="${escapeAttr(tip)}">&#128752; Pandora observing</span>`;
+  if(r.simMin>0)h+=` <span class="badge sim" title="${escapeAttr(`Up to ${fmtHM(r.simMin)} while Pandora observes it and it is above ${P.minAlt}° in your dark window, ${fmtT(r.simF,P,true)}-${fmtT(r.simL+300000,P,true)} ${tzLabel(P)}`)}">&#10003; simultaneous</span>`;
+  return h;
+}
 function renderTable(){
   {const P=RES.rows.filter(r=>!r.tg.custom&&r.tg.vsx!==undefined), n=P.filter(r=>r.tg.vsx===null).length;
    $('vsxnote').textContent=P.length?`${n} of ${P.length} Pandora targets are not in the AAVSO Variable Star Index (VSX) under any name and are marked "Not in VSX". Observations of a star can be submitted to AAVSO under a VSX name only once it has a VSX entry. The other ${P.length-n} show their VSX variability type (EP = exoplanet transit).`:'';}
@@ -384,8 +416,8 @@ function renderTable(){
   const rowHtml=r=>{
     const id=r.tg.name, col=selectColor(id), up=r.hours>0;
     const tr=`${fmtT(r.trMs,P,true)} <span class="foot">(${r.trAlt.toFixed(0)}&deg;)</span>`+(r.trIn?'':' <span class="foot">outside dark</span>');
-    return `<tr class="${up?'':'dim'}"><td><input type="checkbox" class="chk" data-id="${escapeAttr(id)}" ${SEL.has(id)?'checked':''} aria-label="Plot ${escapeAttr(id)}"></td>`+
-      `<td>${col?`<span class="swatch" style="background:var(${col})"></span>`:''}${escapeHtml(r.tg.name)}${vsxBadge(r.tg)}${r.tg.custom?`<button class="small rm" type="button" data-rm="${CUSTOM.indexOf(r.tg)}" aria-label="Remove ${escapeAttr(r.tg.name)}" title="Remove this target">&times;</button>`:''}</td>`+
+    return `<tr class="${up?'':'dim'}${r.pan&&r.pan.length?' pan':''}"><td><input type="checkbox" class="chk" data-id="${escapeAttr(id)}" ${SEL.has(id)?'checked':''} aria-label="Plot ${escapeAttr(id)}"></td>`+
+      `<td>${col?`<span class="swatch" style="background:var(${col})"></span>`:''}${escapeHtml(r.tg.name)}${panBadges(r)}${vsxBadge(r.tg)}${r.tg.custom?`<button class="small rm" type="button" data-rm="${CUSTOM.indexOf(r.tg)}" aria-label="Remove ${escapeAttr(r.tg.name)}" title="Remove this target">&times;</button>`:''}</td>`+
       `<td>${hms(r.tg.ra,true)} ${hms(r.tg.dec,false)}</td>`+
       `<td>${vCell(r.tg)}</td>`+
       `<td>${tr}</td><td class="tcell">${transitCell(r,P)}</td><td>${r.sep.toFixed(0)}&deg;</td></tr>`;
@@ -408,6 +440,27 @@ function transitCell(r,P){
   if(!r.hasEph)return '<span class="foot">no known transiting planet</span>';
   if(!r.transits.length)return '<span class="foot">none in dark window</span>';
   return r.transits.map(t=>`<div><span class="tag ${TCLS[t.cls][1]}">${TCLS[t.cls][0]}</span> ${escapeHtml(t.pl)} ${fmtT(t.ing,P,true)}&ndash;${fmtT(t.egr,P,true)}</div>`).join('');
+}
+function renderPandora(){
+  const R=RES,P=R.P,card=$('pancard');
+  const rows=R.rows.filter(r=>r.pan&&r.pan.length).sort((a,b)=>a.pan[0].s-b.pan[0].s);
+  let h='';
+  if(R.cov==='none'){
+    h=`<p class="msg">No Pandora schedule is loaded for this night (sunset ${fmtDT(R.sset,P)} to sunrise ${fmtDT(R.srise,P)} ${tzLabel(P)}), so it is not known which targets Pandora observes.`+
+      (SCHED.weeks.length?` Schedules loaded: ${SCHED.weeks.map(w=>fmtDT(w.s,{...P,utcMode:true}).replace(/ \d\d:\d\d$/,'')+' to '+fmtDT(w.e,{...P,utcMode:true}).replace(/ \d\d:\d\d$/,'')).join(', ')} (UTC).`:'')+'</p>';
+  } else {
+    if(!rows.length)h+=`<p class="msg">Pandora has no main-target visit between sunset and sunrise on this night.</p>`;
+    h+=rows.map(r=>{
+      const sim=r.simMin>0?`<span class="tag good">&#10003; Simultaneous: ${fmtHM(r.simMin)}, ${fmtT(r.simF,P,true)}&ndash;${fmtT(r.simL+300000,P,true)}</span>`
+        :`<span class="tag bad">Not simultaneous: ${r.hours>0?'not above '+P.minAlt+'&deg; in your dark window while Pandora observes it':'never above '+P.minAlt+'&deg; in your dark window'}</span>`;
+      return `<div class="ev"><span class="nm">${escapeHtml(r.tg.name)}</span>${sim}`+
+        `<span class="tm">Pandora: <b>${r.pan.map(v=>panVisitText(v,P)).join('</b>; <b>')}</b> ${tzLabel(P)}</span>`+
+        `<button class="small" data-plot="${escapeAttr(r.tg.name)}">${SEL.has(r.tg.name)?'Hide from chart':'Plot'}</button></div>`;
+    }).join('');
+    if(R.cov==='part')h+=`<p class="foot">The loaded schedule covers only part of this night; visits outside it are not known.</p>`;
+    h+=`<p class="foot">Main targets only, read from the Pandora schedule chart${R.wk.length?' '+R.wk.map(w=>escapeHtml(w.revision)).join(', '):''} (times to about &plusmn;10 min). &ldquo;Simultaneous&rdquo; = Pandora is on the target while it is above your minimum altitude in your dark window.</p>`;
+  }
+  card.hidden=false; $('panlist').innerHTML=h;
 }
 function renderTransits(){
   const R=RES,P=R.P,ev=[];
@@ -489,6 +542,11 @@ function drawChart(hover){
     g.setLineDash([]);g.fillStyle=col;g.font='11px system-ui,Arial,sans-serif';g.textAlign='left';g.textBaseline='top';
     g.fillText(t.pl+' transit',x0+3,m.t+3+(lab++%5)*13);g.restore();
   }));
+  sel.forEach(r=>{ if(!r.pan||!r.pan.length)return;
+    const col=cssVar(selectColor(r.tg.name)); g.save();g.strokeStyle=col;g.globalAlpha=.35;g.lineWidth=9;g.lineCap='round';g.beginPath();let st=false;
+    r.alts.forEach((a,i)=>{const on=a>=0&&r.pan.some(v=>T[i]>=v.s&&T[i]<=v.e);if(!on){st=false;return;}const y=Y(a);if(!st){g.moveTo(X(T[i]),y);st=true;}else g.lineTo(X(T[i]),y);});
+    g.stroke();g.restore();
+  });
   sel.forEach(r=>{
     const col=cssVar(selectColor(r.tg.name)); g.strokeStyle=col;g.lineWidth=2;g.beginPath();let st=false;
     r.alts.forEach((a,i)=>{if(a<0){st=false;return;}const y=Y(a);if(!st){g.moveTo(X(T[i]),y);st=true;}else g.lineTo(X(T[i]),y);});g.stroke();
@@ -505,7 +563,8 @@ function drawChart(hover){
   // legend
   $('legend').innerHTML=sel.map(r=>`<span><i style="background:var(${selectColor(r.tg.name)})"></i>${escapeHtml(r.tg.name)}</span>`).join('')+
     (sel.length?'':'<span class="msg">Tick targets in the table (or use the buttons) to plot them.</span>')+
-    `<span><i style="background:transparent;border-top:2px dashed var(--warn);height:0"></i>min. altitude ${P.minAlt}&deg;</span>`;
+    `<span><i style="background:transparent;border-top:2px dashed var(--warn);height:0"></i>min. altitude ${P.minAlt}&deg;</span>`+
+    (sel.some(r=>r.pan&&r.pan.length)?`<span><i style="height:8px;background:var(--pan);opacity:.4"></i>thick glow = Pandora observing</span>`:'');
 }
 function chartHover(ev){
   if(!RES||!CH)return;
@@ -516,7 +575,7 @@ function chartHover(ev){
   const R=RES,P=R.P,jd=jdOf(t);
   const lines=[`<b>${fmtT(t,P,true)}</b> ${tzLabel(P)}`,`Sun ${sunAlt(P.lat,P.lon,jd).toFixed(0)}&deg;`+($('moon').checked?` &middot; Moon ${moonAlt(P.lat,P.lon,jd).toFixed(0)}&deg;`:'')];
   chartRows().forEach(r=>{const a=altOf(r.pr.ra,r.pr.dec,P.lat,P.lon,jd);
-    lines.push(`<span class="swatch" style="background:var(${selectColor(r.tg.name)})"></span>${escapeHtml(r.tg.name)}: ${a.toFixed(0)}&deg;`);});
+    lines.push(`<span class="swatch" style="background:var(${selectColor(r.tg.name)})"></span>${escapeHtml(r.tg.name)}: ${a.toFixed(0)}&deg;`+((r.pan||[]).some(v=>t>=v.s&&t<=v.e)?' &middot; Pandora observing':''));});
   const tip=$('tip');tip.innerHTML=lines.join('<br>');tip.style.display='block';
   const tw=tip.offsetWidth; tip.style.left=Math.min(Math.max(4,x+12),cv.clientWidth-tw-4)+'px'; tip.style.top='14px';
   drawChart({t});
@@ -681,6 +740,7 @@ $('date').onchange=()=>{if($('lat').value&&$('lon').value)run(true);};
 $('onlytr').onchange=()=>{if(RES){renderTable();drawChart();}};
 $('grpbar').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b||!RES)return;const g=b.dataset.g,o=g==='pandora'?'custom':'pandora';
   HIDE[g]=!HIDE[g]; if(HIDE[g]&&HIDE[o])HIDE[o]=false; render();});
+$('panlist').addEventListener('click',e=>{const b=e.target.closest('button[data-plot]');if(!b)return;const id=b.getAttribute('data-plot');if(SEL.has(id))SEL.delete(id);else SEL.add(id);render();});
 $('trlist').addEventListener('click',e=>{const b=e.target.closest('button[data-plot]');if(!b)return;const id=b.getAttribute('data-plot');if(SEL.has(id))SEL.delete(id);else SEL.add(id);render();});
 {try{const v=parseInt(localStorage.getItem('pt_topn'),10);if(v>=1&&v<=99)$('topn').value=v;}catch(e){}}
 $('topn').addEventListener('input',()=>{const n=parseInt($('topn').value,10);if(!(n>=1))return;try{localStorage.setItem('pt_topn',String(Math.min(99,n)));}catch(e){}if(RES){SEL=new Set(topObs(visRows(),topN()));render();}});
@@ -715,6 +775,8 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{if(RE
   setTonight();
   try{const r=await fetch('targets.json',{cache:'no-cache'});TARGETS=await r.json();}catch(e){setStatus('Could not load the target list.',true);return;}
   try{const r=await fetch('ephemeris.json',{cache:'no-cache'});EPH=await r.json();}catch(e){EPH={};}
+  try{const r=await fetch('schedule.json',{cache:'no-cache'});const j=await r.json();
+    SCHED={weeks:(j.weeks||[]).map(w=>({...w,s:Date.parse(w.from),e:Date.parse(w.to)})),visits:(j.visits||[]).map(v=>({...v,s:Date.parse(v.start),e:Date.parse(v.end)}))};}catch(e){SCHED={weeks:[],visits:[]};}
   CUSTOM=loadCustom(); if(CUSTOM.length){AUTOCUSTOM=true;$('csvclear').hidden=false;}
   if(readHash())run(false); else setStatus('Enter your latitude and longitude (or press "Use my location") and press Calculate.');
   window.__ready=true;
