@@ -6,6 +6,20 @@
    "from": "2026-12-14T00:00:00Z",
    "to": "2026-12-21T00:00:00Z",
    "minutesPerPixel": 3.47
+  },
+  {
+   "chart": "PAN-SCICAL-SCI-20261215-VF-20261221-EX-20261228-R002_visibility",
+   "revision": "R002",
+   "from": "2026-12-21T00:00:00Z",
+   "to": "2026-12-28T00:00:00Z",
+   "minutesPerPixel": 3.36
+  },
+  {
+   "chart": "Pandora_science_calendar_visibility",
+   "revision": "science calendar",
+   "from": "2026-12-28T00:19:00Z",
+   "to": "2027-01-10T23:40:00Z",
+   "minutesPerPixel": 7.72
   }
  ],
  "visits": [
@@ -134,7 +148,241 @@
    "end": "2026-12-20T23:56:00Z",
    "continues": true,
    "week": "PAN-SCICAL-SCI-20261209-VF-20261214-EX-20261221-R003_visibility"
+  },
+  {
+   "target": "GJ 3470 b",
+   "chart": "GJ_3470b",
+   "visit": "0001",
+   "start": "2026-12-21T00:47:00Z",
+   "end": "2026-12-21T12:53:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261215-VF-20261221-EX-20261228-R002_visibility"
+  },
+  {
+   "target": "TOI-3757 b",
+   "chart": "TOI-3757",
+   "visit": "0003",
+   "start": "2026-12-21T17:02:00Z",
+   "end": "2026-12-21T18:36:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261215-VF-20261221-EX-20261228-R002_visibility"
+  },
+  {
+   "target": "TOI-3884 b",
+   "chart": "TOI-3884b",
+   "visit": "0004",
+   "start": "2026-12-21T18:36:00Z",
+   "end": "2026-12-22T17:59:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261215-VF-20261221-EX-20261228-R002_visibility"
+  },
+  {
+   "target": "TOI-544 b",
+   "chart": "TOI-544b",
+   "visit": "0006",
+   "start": "2026-12-22T21:51:00Z",
+   "end": "2026-12-23T21:20:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261215-VF-20261221-EX-20261228-R002_visibility"
+  },
+  {
+   "target": "TOI-544 b",
+   "chart": "TOI-544b",
+   "visit": "0008",
+   "start": "2026-12-24T01:19:00Z",
+   "end": "2026-12-25T00:45:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261215-VF-20261221-EX-20261228-R002_visibility"
+  },
+  {
+   "target": "BD-21 0607",
+   "chart": "BD_21_0607",
+   "visit": "0010",
+   "start": "2026-12-25T15:56:00Z",
+   "end": "2026-12-25T16:06:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261215-VF-20261221-EX-20261228-R002_visibility"
+  },
+  {
+   "target": "TOI-1807 b (Gaia DR3 1476485996883837184)",
+   "chart": "TOI-1807b",
+   "visit": "0013",
+   "start": "2026-12-25T22:36:00Z",
+   "end": "2026-12-26T22:06:00Z",
+   "continues": false,
+   "week": "PAN-SCICAL-SCI-20261215-VF-20261221-EX-20261228-R002_visibility"
+  },
+  {
+   "target": "TOI-1807 b (Gaia DR3 1476485996883837184)",
+   "chart": "TOI-1807b",
+   "visit": "0015",
+   "start": "2026-12-27T00:27:00Z",
+   "end": "2026-12-27T23:56:00Z",
+   "continues": true,
+   "week": "PAN-SCICAL-SCI-20261215-VF-20261221-EX-20261228-R002_visibility"
+  },
+  {
+   "target": "BD-21 0607",
+   "chart": "BD_21_0607",
+   "visit": "0003",
+   "start": "2026-12-29T03:44:00Z",
+   "end": "2026-12-29T04:30:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "BD-20 1790",
+   "chart": "BD_20_1790",
+   "visit": "0004",
+   "start": "2026-12-29T04:30:00Z",
+   "end": "2026-12-29T06:26:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "TOI-1807 b (Gaia DR3 1476485996883837184)",
+   "chart": "TOI-1807b",
+   "visit": "0005",
+   "start": "2026-12-29T07:05:00Z",
+   "end": "2026-12-30T06:38:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "TOI-1807 b (Gaia DR3 1476485996883837184)",
+   "chart": "TOI-1807b",
+   "visit": "0007",
+   "start": "2026-12-30T07:24:00Z",
+   "end": "2026-12-31T06:49:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "GJ 436 b",
+   "chart": "GJ_436b",
+   "visit": "0009",
+   "start": "2026-12-31T07:35:00Z",
+   "end": "2027-01-01T08:41:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "BD-20 1790",
+   "chart": "BD_20_1790",
+   "visit": "0010",
+   "start": "2027-01-01T09:20:00Z",
+   "end": "2027-01-01T11:54:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "TOI-1807 b (Gaia DR3 1476485996883837184)",
+   "chart": "TOI-1807b",
+   "visit": "0011",
+   "start": "2027-01-01T12:40:00Z",
+   "end": "2027-01-02T12:05:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "BD-20 1790",
+   "chart": "BD_20_1790",
+   "visit": "0012",
+   "start": "2027-01-02T12:52:00Z",
+   "end": "2027-01-02T13:46:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "TOI-1807 b (Gaia DR3 1476485996883837184)",
+   "chart": "TOI-1807b",
+   "visit": "0013",
+   "start": "2027-01-02T14:32:00Z",
+   "end": "2027-01-03T13:57:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "BD-20 1790",
+   "chart": "BD_20_1790",
+   "visit": "0014",
+   "start": "2027-01-03T14:36:00Z",
+   "end": "2027-01-03T15:30:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "TOI-674 b",
+   "chart": "TOI-674b",
+   "visit": "0015",
+   "start": "2027-01-03T15:38:00Z",
+   "end": "2027-01-04T15:34:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "BD-20 1790",
+   "chart": "BD_20_1790",
+   "visit": "0017",
+   "start": "2027-01-04T16:51:00Z",
+   "end": "2027-01-04T19:02:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "TOI-1807 b (Gaia DR3 1476485996883837184)",
+   "chart": "TOI-1807b",
+   "visit": "0018",
+   "start": "2027-01-04T19:48:00Z",
+   "end": "2027-01-05T19:14:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "TOI-1268 b (Gaia DR3 1675923009431370880)",
+   "chart": "TOI-1268b",
+   "visit": "0020",
+   "start": "2027-01-05T23:05:00Z",
+   "end": "2027-01-06T22:38:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "HD 260655 c",
+   "chart": "HD_260655c",
+   "visit": "0022",
+   "start": "2027-01-07T02:38:00Z",
+   "end": "2027-01-08T02:03:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "TOI-1807 b (Gaia DR3 1476485996883837184)",
+   "chart": "TOI-1807b",
+   "visit": "0025",
+   "start": "2027-01-08T04:29:00Z",
+   "end": "2027-01-09T05:35:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "TOI-2076 b",
+   "chart": "TOI-2076b",
+   "visit": "0027",
+   "start": "2027-01-09T07:54:00Z",
+   "end": "2027-01-10T07:19:00Z",
+   "continues": false,
+   "week": "Pandora_science_calendar_visibility"
+  },
+  {
+   "target": "TOI-1807 b (Gaia DR3 1476485996883837184)",
+   "chart": "TOI-1807b",
+   "visit": "0030",
+   "start": "2027-01-10T19:25:00Z",
+   "end": "2027-01-10T23:32:00Z",
+   "continues": true,
+   "week": "Pandora_science_calendar_visibility"
   }
  ],
- "updated": "2026-12-19T23:12:00Z"
+ "updated": "2026-12-22T22:33:49Z"
 }

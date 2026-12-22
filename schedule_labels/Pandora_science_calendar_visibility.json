@@ -1,0 +1,441 @@
+{
+ "chart": "Pandora_science_calendar_visibility",
+ "revision": "science calendar",
+ "from": "2026-12-28T00:19:00Z",
+ "to": "2027-01-10T23:40:00Z",
+ "minutesPerPixel": 7.72,
+ "rows": [
+  {
+   "visit": "0001",
+   "chart": "HD_260655c",
+   "kind": "nonmain",
+   "start": "2026-12-28T00:35:00Z",
+   "end": "2026-12-28T02:38:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0001",
+   "chart": "TOI-216c",
+   "kind": "main",
+   "start": "2026-12-28T01:06:00Z",
+   "end": "2026-12-28T03:32:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0001",
+   "chart": "TOI-674b",
+   "kind": "nonmain",
+   "start": "2026-12-28T03:02:00Z",
+   "end": "2026-12-28T03:17:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0002",
+   "chart": "G437431973738031744",
+   "kind": "nonmain",
+   "start": "2026-12-28T03:40:00Z",
+   "end": "2026-12-28T21:41:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0002",
+   "chart": "HD_260655c",
+   "kind": "nonmain",
+   "start": "2026-12-28T03:56:00Z",
+   "end": "2026-12-29T02:50:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0002",
+   "chart": "TOI-1338Ab",
+   "kind": "main",
+   "start": "2026-12-28T04:19:00Z",
+   "end": "2026-12-29T03:21:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0002",
+   "chart": "TOI-1807b",
+   "kind": "nonmain",
+   "start": "2026-12-28T07:09:00Z",
+   "end": "2026-12-28T20:16:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0002",
+   "chart": "TOI-674b",
+   "kind": "nonmain",
+   "start": "2026-12-28T07:16:00Z",
+   "end": "2026-12-28T23:37:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0002",
+   "chart": "GJ_436b",
+   "kind": "nonmain",
+   "start": "2026-12-28T21:41:00Z",
+   "end": "2026-12-28T21:49:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0003",
+   "chart": "BD_21_0607",
+   "kind": "main",
+   "start": "2026-12-29T03:44:00Z",
+   "end": "2026-12-29T04:30:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0004",
+   "chart": "BD_20_1790",
+   "kind": "main",
+   "start": "2026-12-29T04:30:00Z",
+   "end": "2026-12-29T06:26:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0004",
+   "chart": "TOI-674b",
+   "kind": "nonmain",
+   "start": "2026-12-29T06:34:00Z",
+   "end": "2026-12-29T06:42:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0005",
+   "chart": "G2515350487415916288",
+   "kind": "nonmain",
+   "start": "2026-12-29T06:57:00Z",
+   "end": "2026-12-30T05:44:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0005",
+   "chart": "TOI-1807b",
+   "kind": "main",
+   "start": "2026-12-29T07:05:00Z",
+   "end": "2026-12-30T06:38:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0005",
+   "chart": "TOI-674b",
+   "kind": "nonmain",
+   "start": "2026-12-29T16:13:00Z",
+   "end": "2026-12-30T00:27:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0006",
+   "chart": "G4812343218301432704",
+   "kind": "nonmain",
+   "start": "2026-12-30T06:45:00Z",
+   "end": "2026-12-30T06:53:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0006",
+   "chart": "TIC_30016911",
+   "kind": "main",
+   "start": "2026-12-30T07:01:00Z",
+   "end": "2026-12-30T07:24:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0007",
+   "chart": "TOI-1807b",
+   "kind": "main",
+   "start": "2026-12-30T07:24:00Z",
+   "end": "2026-12-31T06:49:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0007",
+   "chart": "G20063853823926912",
+   "kind": "nonmain",
+   "start": "2026-12-30T08:49:00Z",
+   "end": "2026-12-31T07:28:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0007",
+   "chart": "TOI-674b",
+   "kind": "nonmain",
+   "start": "2026-12-30T09:58:00Z",
+   "end": "2026-12-30T10:06:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0008",
+   "chart": "TYC_1766-1431-1",
+   "kind": "main",
+   "start": "2026-12-31T07:28:00Z",
+   "end": "2026-12-31T07:35:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0009",
+   "chart": "GJ_436b",
+   "kind": "main",
+   "start": "2026-12-31T07:35:00Z",
+   "end": "2027-01-01T08:41:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0010",
+   "chart": "BD_20_1790",
+   "kind": "main",
+   "start": "2027-01-01T09:20:00Z",
+   "end": "2027-01-01T11:54:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0011",
+   "chart": "G2499340528668381952",
+   "kind": "nonmain",
+   "start": "2027-01-01T12:25:00Z",
+   "end": "2027-01-02T01:32:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0011",
+   "chart": "TOI-1807b",
+   "kind": "main",
+   "start": "2027-01-01T12:40:00Z",
+   "end": "2027-01-02T12:05:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0012",
+   "chart": "BD_20_1790",
+   "kind": "main",
+   "start": "2027-01-02T12:52:00Z",
+   "end": "2027-01-02T13:46:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0013",
+   "chart": "G2499340528668381952",
+   "kind": "nonmain",
+   "start": "2027-01-02T14:17:00Z",
+   "end": "2027-01-03T13:03:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0013",
+   "chart": "TOI-1807b",
+   "kind": "main",
+   "start": "2027-01-02T14:32:00Z",
+   "end": "2027-01-03T13:57:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0014",
+   "chart": "BD_20_1790",
+   "kind": "main",
+   "start": "2027-01-03T14:36:00Z",
+   "end": "2027-01-03T15:30:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0015",
+   "chart": "TOI-674b",
+   "kind": "main",
+   "start": "2027-01-03T15:38:00Z",
+   "end": "2027-01-04T15:34:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0015",
+   "chart": "G25281620613810560",
+   "kind": "nonmain",
+   "start": "2027-01-03T16:09:00Z",
+   "end": "2027-01-04T10:02:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0015",
+   "chart": "TOI-1807b",
+   "kind": "nonmain",
+   "start": "2027-01-03T16:16:00Z",
+   "end": "2027-01-04T12:05:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0015",
+   "chart": "GJ_436b",
+   "kind": "nonmain",
+   "start": "2027-01-03T17:03:00Z",
+   "end": "2027-01-04T15:49:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0015",
+   "chart": "HD_260655c",
+   "kind": "nonmain",
+   "start": "2027-01-04T13:15:00Z",
+   "end": "2027-01-04T15:18:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0016",
+   "chart": "WD0227_050",
+   "kind": "main",
+   "start": "2027-01-04T16:20:00Z",
+   "end": "2027-01-04T16:51:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0017",
+   "chart": "BD_20_1790",
+   "kind": "main",
+   "start": "2027-01-04T16:51:00Z",
+   "end": "2027-01-04T19:02:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0018",
+   "chart": "TOI-1807b",
+   "kind": "main",
+   "start": "2027-01-04T19:48:00Z",
+   "end": "2027-01-05T19:14:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0018",
+   "chart": "G8425046503155456",
+   "kind": "nonmain",
+   "start": "2027-01-04T21:13:00Z",
+   "end": "2027-01-05T18:20:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0019",
+   "chart": "GJ_380",
+   "kind": "main",
+   "start": "2027-01-05T20:00:00Z",
+   "end": "2027-01-05T22:27:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0019",
+   "chart": "TIC_130645536",
+   "kind": "nonmain",
+   "start": "2027-01-05T20:54:00Z",
+   "end": "2027-01-05T22:42:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0020",
+   "chart": "TOI-1268b",
+   "kind": "main",
+   "start": "2027-01-05T23:05:00Z",
+   "end": "2027-01-06T22:38:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0021",
+   "chart": "GJ_380",
+   "kind": "main",
+   "start": "2027-01-06T23:24:00Z",
+   "end": "2027-01-07T01:51:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0022",
+   "chart": "HD_260655c",
+   "kind": "main",
+   "start": "2027-01-07T02:38:00Z",
+   "end": "2027-01-08T02:03:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0023",
+   "chart": "WD0227_050",
+   "kind": "main",
+   "start": "2027-01-08T02:41:00Z",
+   "end": "2027-01-08T03:12:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0024",
+   "chart": "GJ_380",
+   "kind": "main",
+   "start": "2027-01-08T03:12:00Z",
+   "end": "2027-01-08T03:43:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0025",
+   "chart": "TOI-1807b",
+   "kind": "main",
+   "start": "2027-01-08T04:29:00Z",
+   "end": "2027-01-09T05:35:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0025",
+   "chart": "BZ_Cet",
+   "kind": "nonmain",
+   "start": "2027-01-08T05:54:00Z",
+   "end": "2027-01-08T22:15:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0026",
+   "chart": "GJ_380",
+   "kind": "main",
+   "start": "2027-01-09T06:13:00Z",
+   "end": "2027-01-09T07:08:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0027",
+   "chart": "TOI-2076b",
+   "kind": "main",
+   "start": "2027-01-09T07:54:00Z",
+   "end": "2027-01-10T07:19:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0027",
+   "chart": "G5521392359823729280",
+   "kind": "nonmain",
+   "start": "2027-01-09T15:14:00Z",
+   "end": "2027-01-09T15:22:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0028",
+   "chart": "GJ_380",
+   "kind": "main",
+   "start": "2027-01-10T08:05:00Z",
+   "end": "2027-01-10T13:53:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0029",
+   "chart": "GJ_338_B",
+   "kind": "main",
+   "start": "2027-01-10T14:31:00Z",
+   "end": "2027-01-10T18:38:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0029",
+   "chart": "BZ_Cet",
+   "kind": "nonmain",
+   "start": "2027-01-10T19:09:00Z",
+   "end": "2027-01-10T19:25:00Z",
+   "toChartEnd": false
+  },
+  {
+   "visit": "0030",
+   "chart": "TOI-1807b",
+   "kind": "main",
+   "start": "2027-01-10T19:25:00Z",
+   "end": "2027-01-10T23:32:00Z",
+   "toChartEnd": true
+  }
+ ]
+}

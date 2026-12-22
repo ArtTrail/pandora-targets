@@ -1,6 +1,7 @@
 # Adds one Pandora schedule week (main-target visits only) to public/schedule.json.
 # Input: the JSON written by read_schedule_chart.ps1 (schedule_labels/<chart>.json).
-# A week with the same start/end dates (e.g. an older revision of the same chart) is replaced.
+# A week with the same start/end dates (e.g. an older revision of the same chart) is replaced, and older visits that
+# start inside this chart's span are dropped (newer chart wins). Add charts oldest first.
 # Chart names are matched to page target names (case, spaces, '_' and '-' ignored; a trailing planet letter
 # and a "(VSX name)" suffix are ignored). Unmatched main targets are reported and NOT added.
 # Usage: python add_schedule_week.py schedule_labels/<chart>.json
@@ -26,6 +27,11 @@ for w in old:
 gone = {w['chart'] for w in old}
 sched['weeks'] = [w for w in sched['weeks'] if w['chart'] not in gone]
 sched['visits'] = [v for v in sched['visits'] if v['week'] not in gone]
+# a newer chart wins where charts overlap: drop older visits that start inside this chart's span
+over = [v for v in sched['visits'] if src['from'] <= v['start'] < src['to']]
+for v in over:
+    print('superseded by this chart:', v['target'], v['start'], '(from', v['week'] + ')')
+sched['visits'] = [v for v in sched['visits'] if v not in over]
 
 added, missing = 0, []
 for r in src['rows']:
