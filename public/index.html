@@ -543,9 +543,17 @@ function drawChart(hover){
     g.fillText(t.pl+' transit',x0+3,m.t+3+(lab++%5)*13);g.restore();
   }));
   sel.forEach(r=>{ if(!r.pan||!r.pan.length)return;
-    const col=cssVar(selectColor(r.tg.name)); g.save();g.strokeStyle=col;g.globalAlpha=.35;g.lineWidth=9;g.lineCap='round';g.beginPath();let st=false;
-    r.alts.forEach((a,i)=>{const on=a>=0&&r.pan.some(v=>T[i]>=v.s&&T[i]<=v.e);if(!on){st=false;return;}const y=Y(a);if(!st){g.moveTo(X(T[i]),y);st=true;}else g.lineTo(X(T[i]),y);});
-    g.stroke();g.restore();
+    const col=cssVar(selectColor(r.tg.name)); let st=false,pk=null;
+    const path=()=>{g.beginPath();st=false;r.alts.forEach((a,i)=>{const on=a>=0&&r.pan.some(v=>T[i]>=v.s&&T[i]<=v.e);if(!on){st=false;return;}
+      if(!pk||a>pk.a)pk={a,t:T[i]};const y=Y(a);if(!st){g.moveTo(X(T[i]),y);st=true;}else g.lineTo(X(T[i]),y);});};
+    g.save();g.lineCap='round';g.lineJoin='round';
+    path();g.strokeStyle=cssVar('--fg');g.globalAlpha=.28;g.lineWidth=20;g.stroke();   // wide light halo
+    path();g.strokeStyle=col;g.globalAlpha=.75;g.lineWidth=12;g.stroke();               // strong band in the target colour
+    g.restore();
+    if(pk){g.save();g.font='bold 12px system-ui,Arial,sans-serif';g.textAlign='center';g.textBaseline='bottom';
+      const lx=Math.min(Math.max(X(pk.t),m.l+45),m.l+pw-45),ly=Math.max(Y(pk.a)-14,m.t+20),tx='\u{1F6F0} Pandora',tw=g.measureText(tx).width+10;
+      g.fillStyle=cssVar('--surface');g.globalAlpha=.9;g.fillRect(lx-tw/2,ly-16,tw,18);g.globalAlpha=1;
+      g.strokeStyle=col;g.lineWidth=1.5;g.strokeRect(lx-tw/2,ly-16,tw,18);g.fillStyle=col;g.fillText(tx,lx,ly);g.restore();}
   });
   sel.forEach(r=>{
     const col=cssVar(selectColor(r.tg.name)); g.strokeStyle=col;g.lineWidth=2;g.beginPath();let st=false;
@@ -564,7 +572,7 @@ function drawChart(hover){
   $('legend').innerHTML=sel.map(r=>`<span><i style="background:var(${selectColor(r.tg.name)})"></i>${escapeHtml(r.tg.name)}</span>`).join('')+
     (sel.length?'':'<span class="msg">Tick targets in the table (or use the buttons) to plot them.</span>')+
     `<span><i style="background:transparent;border-top:2px dashed var(--warn);height:0"></i>min. altitude ${P.minAlt}&deg;</span>`+
-    (sel.some(r=>r.pan&&r.pan.length)?`<span><i style="height:8px;background:var(--pan);opacity:.4"></i>thick glow = Pandora observing</span>`:'');
+    (sel.some(r=>r.pan&&r.pan.length)?`<span><i style="width:22px;height:10px;border-radius:5px;background:var(--fg);opacity:.75;box-shadow:0 0 0 3px rgba(128,128,128,.35)"></i>&#128752; thick band = Pandora observing</span>`:'');
 }
 function chartHover(ev){
   if(!RES||!CH)return;
