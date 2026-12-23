@@ -1,5 +1,20 @@
 [
  {
+  "name": "BD-16 251",
+  "ra": 22.3797131,
+  "dec": -16.0126379,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 11.41,
+  "bprp": 1.053,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 11.66,
+  "vsrc": "Gaia synth"
+ },
+ {
   "name": "BD-20 1790",
   "ra": 108.4537233,
   "dec": -20.4341191,
@@ -45,6 +60,21 @@
   "vsrc": "Gaia synth"
  },
  {
+  "name": "GJ 338 B (NSV 18154)",
+  "ra": 138.6028457,
+  "dec": 52.6863627,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 7.05,
+  "bprp": 1.846,
+  "vsx": "NSV 18154",
+  "vsxType": "VAR:",
+  "vm": 7.66,
+  "vsrc": "VSX"
+ },
+ {
   "name": "GJ 3470 b",
   "ra": 119.7743315,
   "dec": 15.3914555,
@@ -73,6 +103,21 @@
   "vsx": "NSV 4609",
   "vsxType": null,
   "vm": 10.11,
+  "vsrc": "VSX"
+ },
+ {
+  "name": "GJ 380 (NSV 4765)",
+  "ra": 152.8422501,
+  "dec": 49.4542359,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 5.96,
+  "bprp": 1.722,
+  "vsx": "NSV 4765",
+  "vsxType": "BY",
+  "vm": 6.58,
   "vsrc": "VSX"
  },
  {
@@ -466,6 +511,21 @@
   "vsxType": "EP+BY"
  },
  {
+  "name": "HD 240629 (V1362 Ori)",
+  "ra": 76.4182279,
+  "dec": 6.4651784,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 9.68,
+  "bprp": 1.174,
+  "vsx": "V1362 Ori",
+  "vsxType": "LB:",
+  "vm": 9.95,
+  "vsrc": "Gaia synth"
+ },
+ {
   "name": "HD 260655 c",
   "ra": 99.2949956,
   "dec": 17.5648152,
@@ -601,6 +661,21 @@
   "vsxType": null
  },
  {
+  "name": "TIC 30016911 (EP Eri)",
+  "ra": 43.1338674,
+  "dec": -12.7697141,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 5.81,
+  "bprp": 1.06,
+  "vsx": "EP Eri",
+  "vsxType": "RS",
+  "vm": 6.03,
+  "vsrc": "VSX"
+ },
+ {
   "name": "TOI-1268 b (Gaia DR3 1675923009431370880)",
   "ra": 198.3892037,
   "dec": 62.3054459,
@@ -614,6 +689,36 @@
   "vsrc": "list",
   "vsx": "Gaia DR3 1675923009431370880",
   "vsxType": "ROT"
+ },
+ {
+  "name": "TOI-1338 A b",
+  "ra": 92.1331996,
+  "dec": -59.5411334,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 11.87,
+  "bprp": 0.73,
+  "vsx": "TOI-1338",
+  "vsxType": "EP",
+  "vm": 11.72,
+  "vsrc": "VSX"
+ },
+ {
+  "name": "TOI-1670 c",
+  "ra": 259.0173378,
+  "dec": 72.1611584,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 9.82,
+  "bprp": 0.66,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 9.95,
+  "vsrc": "Gaia synth"
  },
  {
   "name": "TOI-1807 b (Gaia DR3 1476485996883837184)",
@@ -659,6 +764,21 @@
   "vsrc": "list",
   "vsx": "TOI-2076",
   "vsxType": "EP+BY"
+ },
+ {
+  "name": "TOI-216 c",
+  "ra": 73.9802301,
+  "dec": -63.2600875,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 12.16,
+  "bprp": 1.129,
+  "vsx": "TOI-216",
+  "vsxType": "EP",
+  "vm": 12.32,
+  "vsrc": "VSX"
  },
  {
   "name": "TOI-270",
@@ -812,6 +932,21 @@
   "vsxType": "EP"
  },
  {
+  "name": "TYC 1766-1431-1",
+  "ra": 35.8610257,
+  "dec": 22.7352116,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 10.43,
+  "bprp": 1.957,
+  "vsx": null,
+  "vsxType": null,
+  "vm": 11.15,
+  "vsrc": "Gaia conv."
+ },
+ {
   "name": "V1298 Tau c",
   "ra": 61.33163,
   "dec": 20.157101,
@@ -915,6 +1050,21 @@
   "vsx": "WASP-84",
   "vsxType": "EP+BY",
   "vm": 10.81,
+  "vsrc": "VSX"
+ },
+ {
+  "name": "WD 0227+050 (NSV 843)",
+  "ra": 37.569282,
+  "dec": 5.2640829,
+  "v": null,
+  "groups": [
+   "schedule"
+  ],
+  "g": 12.82,
+  "bprp": -0.251,
+  "vsx": "NSV 843",
+  "vsxType": "ZZ",
+  "vm": 12.65,
   "vsrc": "VSX"
  },
  {

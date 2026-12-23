@@ -9,6 +9,8 @@ norm=lambda s:re.sub(r'[^a-z0-9]','',s.lower())
 conf=tap("select pl_name,hostname,gaia_dr3_id,tic_id,pl_orbper,pl_orbpererr1,pl_tranmid,pl_tranmiderr1,pl_trandur,pl_ratror,pl_trandep from pscomppars where tran_flag=1 and pl_tranmid is not null and pl_orbper is not null")
 toi=tap("select toi,tid,pl_tranmid,pl_tranmiderr1,pl_orbper,pl_orbpererr1,pl_trandurh,pl_trandep,tfopwg_disp from toi where pl_tranmid is not null and pl_orbper is not null")
 f=lambda x:float(x) if x not in ('',None) else None
+# Hosts whose transits a fixed period + epoch cannot predict: TOI-1338 b is circumbinary (transit times shift by days).
+NO_LINEAR={'TOI-1338 A'}
 out={}
 for t in T:
     n=t['name']; host=re.sub(r' [b-i]$','',re.sub(r'\s*\([^)]*\)$','',n)); hn=norm(host); res=[]
@@ -26,6 +28,7 @@ for t in T:
                 res.append(dict(pl=f"TOI-{r['toi']}",per=f(r['pl_orbper']),perErr=f(r['pl_orbpererr1']) or 0,t0=f(r['pl_tranmid']),t0Err=f(r['pl_tranmiderr1']) or 0,
                                 dur=f(r['pl_trandurh']),depth_ppt=(f(r['pl_trandep'])/1000 if f(r['pl_trandep']) else None),status='TESS candidate ('+(r['tfopwg_disp'] or 'unvetted')+')'))
     res=[x for x in res if x['per'] and x['t0'] and x['dur']]
+    if host in NO_LINEAR: res=[]
     if res: out[n]=res
 json.dump(out,open('public/ephemeris.json','w'),indent=1)
 for n in [t['name'] for t in T]: print(f"{n:36s}",[(x['pl'],round(x['per'],4),round(x['dur'],2),x['status'][:9]) for x in out.get(n,[])] or '-')
