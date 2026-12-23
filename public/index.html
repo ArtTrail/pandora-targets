@@ -83,6 +83,7 @@ tr.grphead td{background:var(--surface2);padding:12px 8px 8px;font-size:.9rem;wh
 tr.pan td{background:var(--pan-bg)}
 .badge.pan{color:var(--pan);border-color:var(--pan);font-weight:600}
 .badge.sim{color:var(--good);border-color:var(--good);font-weight:600}
+.badge.toi{color:var(--accent);border-color:var(--accent);font-weight:600}
 .chk{width:18px;height:18px;min-height:0;padding:0}
 @media (max-width:640px){canvas{height:340px}}
 </style>
@@ -399,6 +400,12 @@ function vsxBadge(tg){
   if(tg.vsx===null)return ' <span class="badge nov" title="Not in the AAVSO Variable Star Index (VSX) under any name (checked within 2 arcmin, 9 Dec 2026)">Not in VSX</span>';
   return ` <span class="badge" title="${escapeAttr('VSX name: '+tg.vsx)}">VSX${tg.vsxType?': '+escapeHtml(tg.vsxType):''}</span>`;
 }
+const TOIDISP={KP:'known planet',CP:'confirmed planet',PC:'planet candidate',APC:'ambiguous planet candidate',FP:'false positive',FA:'false alarm'};
+function toiBadge(tg){
+  if(tg.custom||!tg.tois||!tg.tois.length)return '';
+  const host=tg.tois[0].toi.replace(/\.\d+$/,''), list=tg.tois.map(o=>o.toi+(o.disp?' \u2013 '+(TOIDISP[o.disp]||o.disp):'')).join('\n');
+  return ` <span class="badge toi" title="${escapeAttr('TESS Object of Interest on ExoFOP-TESS (TIC '+tg.tic+')\n'+list)}">${escapeHtml(host)}${tg.tois.length>1?' \u00d7'+tg.tois.length:''}</span>`;
+}
 function panVisitText(v,P){return `${fmtDT(v.s,P)} &ndash; ${fmtDT(v.e,P)}${v.continues?' (continues into the next schedule week)':''}`;}
 function panBadges(r){
   if(!r.pan||!r.pan.length)return '';
@@ -417,7 +424,7 @@ function renderTable(){
     const id=r.tg.name, col=selectColor(id), up=r.hours>0;
     const tr=`${fmtT(r.trMs,P,true)} <span class="foot">(${r.trAlt.toFixed(0)}&deg;)</span>`+(r.trIn?'':' <span class="foot">outside dark</span>');
     return `<tr class="${up?'':'dim'}${r.pan&&r.pan.length?' pan':''}"><td><input type="checkbox" class="chk" data-id="${escapeAttr(id)}" ${SEL.has(id)?'checked':''} aria-label="Plot ${escapeAttr(id)}"></td>`+
-      `<td>${col?`<span class="swatch" style="background:var(${col})"></span>`:''}${escapeHtml(r.tg.name)}${panBadges(r)}${vsxBadge(r.tg)}${r.tg.custom?`<button class="small rm" type="button" data-rm="${CUSTOM.indexOf(r.tg)}" aria-label="Remove ${escapeAttr(r.tg.name)}" title="Remove this target">&times;</button>`:''}</td>`+
+      `<td>${col?`<span class="swatch" style="background:var(${col})"></span>`:''}${escapeHtml(r.tg.name)}${panBadges(r)}${toiBadge(r.tg)}${vsxBadge(r.tg)}${r.tg.custom?`<button class="small rm" type="button" data-rm="${CUSTOM.indexOf(r.tg)}" aria-label="Remove ${escapeAttr(r.tg.name)}" title="Remove this target">&times;</button>`:''}</td>`+
       `<td>${hms(r.tg.ra,true)} ${hms(r.tg.dec,false)}</td>`+
       `<td>${vCell(r.tg)}</td>`+
       `<td>${tr}</td><td class="tcell">${transitCell(r,P)}</td><td>${r.sep.toFixed(0)}&deg;</td></tr>`;

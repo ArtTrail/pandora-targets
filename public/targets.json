@@ -12,7 +12,9 @@
   "vsx": null,
   "vsxType": null,
   "vm": 11.66,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "257422252",
+  "tois": []
  },
  {
   "name": "BD-20 1790",
@@ -27,7 +29,9 @@
   "vm": 9.85,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "99690559",
+  "tois": []
  },
  {
   "name": "BD-21 0607",
@@ -42,7 +46,9 @@
   "vm": 10.55,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "92260025",
+  "tois": []
  },
  {
   "name": "GD 71",
@@ -57,7 +63,9 @@
   "vsx": null,
   "vsxType": null,
   "vm": 13.05,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "247923021",
+  "tois": []
  },
  {
   "name": "GJ 338 B (NSV 18154)",
@@ -72,7 +80,9 @@
   "vsx": "NSV 18154",
   "vsxType": "VAR:",
   "vm": 7.66,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "tic": "251078597",
+  "tois": []
  },
  {
   "name": "GJ 3470 b",
@@ -88,7 +98,14 @@
   "vm": 12.33,
   "vsrc": "list",
   "vsx": "GJ 3470",
-  "vsxType": "EP+BY"
+  "vsxType": "EP+BY",
+  "tic": "19028197",
+  "tois": [
+   {
+    "toi": "TOI 5094.01",
+    "disp": "KP"
+   }
+  ]
  },
  {
   "name": "GJ 367 b (NSV 4609)",
@@ -103,7 +120,14 @@
   "vsx": "NSV 4609",
   "vsxType": null,
   "vm": 10.11,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "tic": "34068865",
+  "tois": [
+   {
+    "toi": "TOI 731.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "GJ 380 (NSV 4765)",
@@ -118,7 +142,9 @@
   "vsx": "NSV 4765",
   "vsxType": "BY",
   "vm": 6.58,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "tic": "371520835",
+  "tois": []
  },
  {
   "name": "GJ 436 b",
@@ -133,7 +159,14 @@
   "vm": 10.67,
   "vsrc": "list",
   "vsx": "GJ 436",
-  "vsxType": "EP"
+  "vsxType": "EP",
+  "tic": "138819293",
+  "tois": [
+   {
+    "toi": "TOI 1796.01",
+    "disp": "KP"
+   }
+  ]
  },
  {
   "name": "Gaia DR3 2368552456609447168",
@@ -148,7 +181,9 @@
   "vm": 9.13,
   "vsrc": "Gaia conv.",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "184449014",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2403936286979081472",
@@ -163,7 +198,9 @@
   "vm": 9.29,
   "vsrc": "Gaia conv.",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "145964012",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2463858571180401024",
@@ -178,7 +215,9 @@
   "vsx": null,
   "vsxType": null,
   "vm": 9.13,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "29918036",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2470735535376954624",
@@ -193,7 +232,9 @@
   "vm": 9.18,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "408086344",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2482164924387290752",
@@ -208,7 +249,9 @@
   "vsx": null,
   "vsxType": null,
   "vm": 9.16,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "248953763",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2484539938222707968",
@@ -223,7 +266,9 @@
   "vsx": null,
   "vsxType": null,
   "vm": 9.29,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "38350583",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2534658839312784512",
@@ -238,7 +283,9 @@
   "vm": 9.33,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "380941026",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2536010276542438272",
@@ -253,7 +300,9 @@
   "vm": 9.16,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "269532952",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2538696795766240640",
@@ -268,7 +317,9 @@
   "vm": 9.3,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "344773550",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2545911550549266944",
@@ -283,7 +334,9 @@
   "vm": 9.12,
   "vsrc": "Gaia conv.",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "300966306",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2560064361142667904",
@@ -298,7 +351,9 @@
   "vm": 9.31,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "344279940",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2560587969195507968",
@@ -313,7 +368,9 @@
   "vsx": null,
   "vsxType": null,
   "vm": 9.2,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "262877627",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2582910357341679360",
@@ -328,7 +385,9 @@
   "vm": 10.6,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "380885072",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2646756626745054976",
@@ -343,7 +402,9 @@
   "vm": 9.41,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "419938377",
+  "tois": []
  },
  {
   "name": "Gaia DR3 2790347519572893568",
@@ -358,7 +419,9 @@
   "vm": 9.12,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "243167340",
+  "tois": []
  },
  {
   "name": "Gaia DR3 4834587575481479040",
@@ -373,7 +436,9 @@
   "vm": 9.34,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "100920601",
+  "tois": []
  },
  {
   "name": "Gaia DR3 5554044522261661440",
@@ -388,7 +453,14 @@
   "vm": 9.24,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "232025086",
+  "tois": [
+   {
+    "toi": "TOI 874.01",
+    "disp": "PC"
+   }
+  ]
  },
  {
   "name": "Gaia DR3 5564878457005062272",
@@ -403,7 +475,9 @@
   "vm": 9.12,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "22729165",
+  "tois": []
  },
  {
   "name": "Gaia DR3 5576531012520091008",
@@ -418,7 +492,9 @@
   "vm": 9.39,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "148341889",
+  "tois": []
  },
  {
   "name": "Gaia DR3 5581278944246273024",
@@ -433,7 +509,9 @@
   "vm": 9.34,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "51930334",
+  "tois": []
  },
  {
   "name": "Gaia DR3 5605320762428007424",
@@ -448,7 +526,9 @@
   "vsx": null,
   "vsxType": null,
   "vm": 9.12,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "111748929",
+  "tois": []
  },
  {
   "name": "HAT-P-11 b",
@@ -463,7 +543,14 @@
   "vm": 9.46,
   "vsrc": "list",
   "vsx": "HAT-P-11",
-  "vsxType": "EP+BY"
+  "vsxType": "EP+BY",
+  "tic": "28230919",
+  "tois": [
+   {
+    "toi": "TOI 1144.01",
+    "disp": "KP"
+   }
+  ]
  },
  {
   "name": "HAT-P-26 b",
@@ -478,7 +565,14 @@
   "vm": 11.76,
   "vsrc": "list",
   "vsx": "HAT-P-26",
-  "vsxType": "EP"
+  "vsxType": "EP",
+  "tic": "420779000",
+  "tois": [
+   {
+    "toi": "TOI 5632.01",
+    "disp": "KP"
+   }
+  ]
  },
  {
   "name": "HD 110067 b",
@@ -493,7 +587,18 @@
   "vm": 8.42,
   "vsrc": "list",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "347332255",
+  "tois": [
+   {
+    "toi": "TOI 1835.01",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 1835.02",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "HD 189733 b (V0452 Vul)",
@@ -508,7 +613,14 @@
   "vm": 7.67,
   "vsrc": "list",
   "vsx": "V0452 Vul",
-  "vsxType": "EP+BY"
+  "vsxType": "EP+BY",
+  "tic": "256364928",
+  "tois": [
+   {
+    "toi": "TOI 4470.01",
+    "disp": "KP"
+   }
+  ]
  },
  {
   "name": "HD 240629 (V1362 Ori)",
@@ -523,7 +635,9 @@
   "vsx": "V1362 Ori",
   "vsxType": "LB:",
   "vm": 9.95,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "373420734",
+  "tois": []
  },
  {
   "name": "HD 260655 c",
@@ -538,7 +652,18 @@
   "vm": 9.63,
   "vsrc": "list",
   "vsx": "HD 260655",
-  "vsxType": "ROT+EP"
+  "vsxType": "ROT+EP",
+  "tic": "307809773",
+  "tois": [
+   {
+    "toi": "TOI 4599.01",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 4599.02",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "HD 29037",
@@ -553,7 +678,9 @@
   "vm": 8.46,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "408342294",
+  "tois": []
  },
  {
   "name": "HD 31128",
@@ -568,7 +695,9 @@
   "vsx": null,
   "vsxType": null,
   "vm": 9.14,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "663652",
+  "tois": []
  },
  {
   "name": "HD 33793 (VZ Pic)",
@@ -583,7 +712,9 @@
   "vm": 8.8,
   "vsrc": "VSX",
   "vsx": "VZ Pic",
-  "vsxType": "BY:"
+  "vsxType": "BY:",
+  "tic": "200385493",
+  "tois": []
  },
  {
   "name": "HD 38949",
@@ -598,7 +729,9 @@
   "vm": 7.81,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "32869782",
+  "tois": []
  },
  {
   "name": "L 98-59 d",
@@ -613,7 +746,22 @@
   "vm": 11.69,
   "vsrc": "list",
   "vsx": "L 98-59",
-  "vsxType": "EP"
+  "vsxType": "EP",
+  "tic": "307210830",
+  "tois": [
+   {
+    "toi": "TOI 175.01",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 175.02",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 175.03",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "NGTS-1",
@@ -628,7 +776,14 @@
   "vm": 15.67,
   "vsrc": "VSX",
   "vsx": "NGTS-1",
-  "vsxType": "EP"
+  "vsxType": "EP",
+  "tic": "192826603",
+  "tois": [
+   {
+    "toi": "TOI 551.01",
+    "disp": "KP"
+   }
+  ]
  },
  {
   "name": "TIC 130645536 (HD 53705)",
@@ -643,7 +798,9 @@
   "vsx": null,
   "vsxType": null,
   "vm": 5.56,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "130645536",
+  "tois": []
  },
  {
   "name": "TIC 289673491 (6 Cet)",
@@ -658,7 +815,9 @@
   "vm": 4.88,
   "vsrc": "Gaia conv.",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "289673491",
+  "tois": []
  },
  {
   "name": "TIC 30016911 (EP Eri)",
@@ -673,7 +832,9 @@
   "vsx": "EP Eri",
   "vsxType": "RS",
   "vm": 6.03,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "tic": "30016911",
+  "tois": []
  },
  {
   "name": "TOI-1268 b (Gaia DR3 1675923009431370880)",
@@ -688,7 +849,14 @@
   "vm": 10.92,
   "vsrc": "list",
   "vsx": "Gaia DR3 1675923009431370880",
-  "vsxType": "ROT"
+  "vsxType": "ROT",
+  "tic": "142394656",
+  "tois": [
+   {
+    "toi": "TOI 1268.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-1338 A b",
@@ -703,7 +871,14 @@
   "vsx": "TOI-1338",
   "vsxType": "EP",
   "vm": 11.72,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "tic": "260128333",
+  "tois": [
+   {
+    "toi": "TOI 1338.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-1670 c",
@@ -718,7 +893,22 @@
   "vsx": null,
   "vsxType": null,
   "vm": 9.95,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "441739020",
+  "tois": [
+   {
+    "toi": "TOI 1670.01",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 1670.02",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 1670.03",
+    "disp": "PC"
+   }
+  ]
  },
  {
   "name": "TOI-1807 b (Gaia DR3 1476485996883837184)",
@@ -733,7 +923,14 @@
   "vm": 10.0,
   "vsrc": "list",
   "vsx": "Gaia DR3 1476485996883837184",
-  "vsxType": "ROT"
+  "vsxType": "ROT",
+  "tic": "180695581",
+  "tois": [
+   {
+    "toi": "TOI 1807.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-181 b (ASASSN-V J232841.41-342929.1)",
@@ -748,7 +945,14 @@
   "vm": 11.19,
   "vsrc": "list",
   "vsx": "ASASSN-V J232841.41-342929.1",
-  "vsxType": "ROT"
+  "vsxType": "ROT",
+  "tic": "76923707",
+  "tois": [
+   {
+    "toi": "TOI 181.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-2076 b",
@@ -763,7 +967,22 @@
   "vm": 9.14,
   "vsrc": "list",
   "vsx": "TOI-2076",
-  "vsxType": "EP+BY"
+  "vsxType": "EP+BY",
+  "tic": "27491137",
+  "tois": [
+   {
+    "toi": "TOI 2076.01",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 2076.02",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 2076.03",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-216 c",
@@ -778,7 +997,18 @@
   "vsx": "TOI-216",
   "vsxType": "EP",
   "vm": 12.32,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "tic": "55652896",
+  "tois": [
+   {
+    "toi": "TOI 216.01",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 216.02",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-270",
@@ -793,7 +1023,22 @@
   "vm": 12.6,
   "vsrc": "VSX",
   "vsx": "TOI-270",
-  "vsxType": "EP+BY"
+  "vsxType": "EP+BY",
+  "tic": "259377017",
+  "tois": [
+   {
+    "toi": "TOI 270.01",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 270.02",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 270.03",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-3714",
@@ -808,7 +1053,14 @@
   "vm": 15.25,
   "vsrc": "VSX",
   "vsx": "TOI-3714",
-  "vsxType": "EP"
+  "vsxType": "EP",
+  "tic": "155867025",
+  "tois": [
+   {
+    "toi": "TOI 3714.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-3757 b",
@@ -823,7 +1075,14 @@
   "vsx": null,
   "vsxType": null,
   "vm": 14.8,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "445751830",
+  "tois": [
+   {
+    "toi": "TOI 3757.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-3884 b",
@@ -838,7 +1097,14 @@
   "vm": 15.74,
   "vsrc": "list",
   "vsx": "TOI-3884",
-  "vsxType": "EP+BY"
+  "vsxType": "EP+BY",
+  "tic": "86263325",
+  "tois": [
+   {
+    "toi": "TOI 3884.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-500 (NSV 3402)",
@@ -853,7 +1119,14 @@
   "vm": 10.53,
   "vsrc": "VSX",
   "vsx": "NSV 3402",
-  "vsxType": null
+  "vsxType": null,
+  "tic": "134200185",
+  "tois": [
+   {
+    "toi": "TOI 500.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-5293",
@@ -868,7 +1141,14 @@
   "vm": 15.91,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "250111245",
+  "tois": [
+   {
+    "toi": "TOI 5293.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-5349",
@@ -883,7 +1163,14 @@
   "vm": 15.77,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "26054627",
+  "tois": [
+   {
+    "toi": "TOI 5349.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-544 b",
@@ -899,7 +1186,14 @@
   "vm": 10.78,
   "vsrc": "list",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "50618703",
+  "tois": [
+   {
+    "toi": "TOI 544.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-674 b",
@@ -914,7 +1208,14 @@
   "vm": 14.2,
   "vsrc": "list",
   "vsx": "TOI-674",
-  "vsxType": "EP"
+  "vsxType": "EP",
+  "tic": "158588995",
+  "tois": [
+   {
+    "toi": "TOI 674.01",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TOI-700 c",
@@ -929,7 +1230,26 @@
   "vm": 13.15,
   "vsrc": "list",
   "vsx": "TOI-700",
-  "vsxType": "EP"
+  "vsxType": "EP",
+  "tic": "150428135",
+  "tois": [
+   {
+    "toi": "TOI 700.01",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 700.02",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 700.03",
+    "disp": "CP"
+   },
+   {
+    "toi": "TOI 700.04",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "TYC 1766-1431-1",
@@ -944,7 +1264,9 @@
   "vsx": null,
   "vsxType": null,
   "vm": 11.15,
-  "vsrc": "Gaia conv."
+  "vsrc": "Gaia conv.",
+  "tic": "246975019",
+  "tois": []
  },
  {
   "name": "V1298 Tau c",
@@ -959,7 +1281,9 @@
   "vm": 10.12,
   "vsrc": "list",
   "vsx": "V1298 Tau",
-  "vsxType": "IB"
+  "vsxType": "IB",
+  "tic": "15756231",
+  "tois": []
  },
  {
   "name": "WASP-107 b",
@@ -974,7 +1298,14 @@
   "vm": 11.59,
   "vsrc": "list",
   "vsx": "WASP-107",
-  "vsxType": "EP+BY"
+  "vsxType": "EP+BY",
+  "tic": "429302040",
+  "tois": [
+   {
+    "toi": "TOI 1905.01",
+    "disp": "KP"
+   }
+  ]
  },
  {
   "name": "WASP-12 b",
@@ -989,7 +1320,14 @@
   "vm": 11.69,
   "vsrc": "VSX",
   "vsx": "WASP-12",
-  "vsxType": "EP"
+  "vsxType": "EP",
+  "tic": "86396382",
+  "tois": [
+   {
+    "toi": "TOI 1725.01",
+    "disp": "KP"
+   }
+  ]
  },
  {
   "name": "WASP-52 b",
@@ -1005,7 +1343,14 @@
   "vm": 12.19,
   "vsrc": "list",
   "vsx": "WASP-52",
-  "vsxType": "EP+BY"
+  "vsxType": "EP+BY",
+  "tic": "427685831",
+  "tois": [
+   {
+    "toi": "TOI 7168.01",
+    "disp": "KP"
+   }
+  ]
  },
  {
   "name": "WASP-69 b",
@@ -1020,7 +1365,14 @@
   "vm": 9.87,
   "vsrc": "list",
   "vsx": "WASP-69",
-  "vsxType": "EP+BY"
+  "vsxType": "EP+BY",
+  "tic": "248853232",
+  "tois": [
+   {
+    "toi": "TOI 5823.01",
+    "disp": "KP"
+   }
+  ]
  },
  {
   "name": "WASP-80 b",
@@ -1035,7 +1387,14 @@
   "vm": 11.84,
   "vsrc": "list",
   "vsx": "WASP-80",
-  "vsxType": "EP"
+  "vsxType": "EP",
+  "tic": "243921117",
+  "tois": [
+   {
+    "toi": "TOI 5801.01",
+    "disp": "KP"
+   }
+  ]
  },
  {
   "name": "WASP-84 b",
@@ -1050,7 +1409,18 @@
   "vsx": "WASP-84",
   "vsxType": "EP+BY",
   "vm": 10.81,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "tic": "350293646",
+  "tois": [
+   {
+    "toi": "TOI 2548.01",
+    "disp": "KP"
+   },
+   {
+    "toi": "TOI 2548.02",
+    "disp": "CP"
+   }
+  ]
  },
  {
   "name": "WD 0227+050 (NSV 843)",
@@ -1065,7 +1435,9 @@
   "vsx": "NSV 843",
   "vsxType": "ZZ",
   "vm": 12.65,
-  "vsrc": "VSX"
+  "vsrc": "VSX",
+  "tic": "422888592",
+  "tois": []
  },
  {
   "name": "WD 0320-539",
@@ -1080,7 +1452,9 @@
   "vsx": null,
   "vsxType": null,
   "vm": 14.96,
-  "vsrc": "Gaia synth"
+  "vsrc": "Gaia synth",
+  "tic": "200779640",
+  "tois": []
  },
  {
   "name": "WD 2341+322",
@@ -1095,6 +1469,8 @@
   "vm": 12.94,
   "vsrc": "Gaia synth",
   "vsx": null,
-  "vsxType": null
+  "vsxType": null,
+  "tic": "288144896",
+  "tois": []
  }
 ]
