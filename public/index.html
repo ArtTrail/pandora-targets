@@ -75,7 +75,9 @@ h2{font-size:1.05rem;margin:0 0 8px}
 .chip{border-radius:18px;padding:5px 14px;font-weight:600}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 .chip.cu[aria-pressed="true"]{background:var(--gold);color:#14110a;border-color:var(--gold)}
+.chip.mn[aria-pressed="true"]{background:var(--pan);color:#fff;border-color:var(--pan)}
 .chip[aria-pressed="false"]{color:var(--muted);text-decoration:line-through}
+tbody.grp-main td:first-child{border-left:4px solid var(--pan)}
 tbody.grp-pandora td:first-child{border-left:4px solid var(--accent)}
 tbody.grp-custom td:first-child{border-left:4px solid var(--gold)}
 tr.grphead td{background:var(--surface2);padding:12px 8px 8px;font-size:.9rem;white-space:normal}
@@ -170,7 +172,7 @@ tr.pan td{background:var(--pan-bg)}
 const D2R=Math.PI/180, R2D=180/Math.PI;
 const $=id=>document.getElementById(id);
 const COLORS=['--c0','--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8','--c9'];
-let TARGETS=[], CUSTOM=[], EPH={}, SCHED={weeks:[],visits:[]},HIDE={pandora:false,custom:false}, AUTOCUSTOM=false, RES=null, SORT={key:'hours',asc:false}, SEL=new Set();
+let TARGETS=[], CUSTOM=[], EPH={}, SCHED={weeks:[],visits:[]},HIDE={main:false,pandora:false,custom:false}, AUTOCUSTOM=false, RES=null, SORT={key:'hours',asc:false}, SEL=new Set();
 
 /* ---------- astronomy ---------- */
 const jdOf=ms=>ms/86400000+2440587.5;
@@ -305,9 +307,11 @@ function computeNight(P){
     const eph=tg.custom?null:EPH[tg.name]; const transits=eph?findTransits(eph,pr,lat,lon,dusk,dawn,minAlt,twi):null;
     // Pandora main-target visits on this night, and the dark time above min. altitude inside them
     const pan=tg.custom?[]:nightVisits.filter(v=>v.target===tg.name||panKey(v.chart)===panKey(tg.name));
+    // main-target visits that have not ended by this night's sunset: the target counts as a Pandora main target until its last loaded visit is over
+    const panLeft=tg.custom?[]:SCHED.visits.filter(v=>v.e>sset&&(v.target===tg.name||panKey(v.chart)===panKey(tg.name))).sort((a,b)=>a.s-b.s);
     let simMin=0,simF=null,simL=null;
     if(pan.length)samples.forEach((t,i)=>{if(alts[i]>=minAlt&&pan.some(v=>t>=v.s&&t<=v.e)){simMin+=nowStep/60000;if(simF===null)simF=t;simL=t;}});
-    return {tg,pr,alts,max,maxT:samples[maxI],transits,hasEph:!!eph,hours,pan,simMin,simF,simL,first:first===null?null:samples[first],last:last===null?null:samples[last],
+    return {tg,pr,alts,max,maxT:samples[maxI],transits,hasEph:!!eph,hours,pan,panLeft,simMin,simF,simL,first:first===null?null:samples[first],last:last===null?null:samples[last],
       upAtDusk:alts[0]>=minAlt, upAtDawn:alts[alts.length-1]>=minAlt, trMs,trAlt,sep,ints,
       trIn: trMs>=dusk&&trMs<=dawn};
   });
@@ -369,19 +373,19 @@ function render(){
     (R.note?`<span class="err">${R.note}</span>`:'');
   renderGrpBar(); renderPandora(); renderTransits(); renderTable(); drawChart(); fillIcsTargets();
 }
-const grpOf=r=>r.tg.custom?'custom':'pandora';
+const grpOf=r=>r.tg.custom?'custom':r.panLeft.length?'main':'pandora';
+const GRPS=[['custom','My targets (uploaded CSV)','My targets','cu'],['main','Pandora main targets','Pandora main','mn'],['pandora','Other Pandora targets','Other Pandora','']];
 function visRows(){return RES.rows.filter(r=>!HIDE[grpOf(r)]);}
 function passFilters(r){return (!$('hideno').checked||r.hours>0)&&(!$('onlytr').checked||(r.transits&&r.transits.length));}
 function chartRows(){return visRows().filter(r=>SEL.has(r.tg.name)&&passFilters(r));}
 function topN(){let n=parseInt($('topn').value,10);if(!(n>=1))n=8;return Math.min(99,n);}
 function topObs(rows,n){return rows.slice().sort((a,b)=>b.hours-a.hours).filter(r=>r.hours>0).slice(0,n).map(r=>r.tg.name);}
 function renderGrpBar(){
-  const bar=$('grpbar'); if(!CUSTOM.length){bar.hidden=true;bar.innerHTML='';return;}
-  const nP=RES.rows.filter(r=>!r.tg.custom).length, nC=RES.rows.filter(r=>r.tg.custom).length;
+  const bar=$('grpbar'), G=GRPS.filter(([g])=>RES.rows.some(r=>grpOf(r)===g));
+  if(G.length<2){bar.hidden=true;bar.innerHTML='';return;}
   bar.hidden=false;
-  bar.innerHTML=`<span class="msg" style="margin:0">Show:</span>`+
-    `<button class="chip" type="button" data-g="pandora" aria-pressed="${!HIDE.pandora}">Pandora targets (${nP})</button>`+
-    `<button class="chip cu" type="button" data-g="custom" aria-pressed="${!HIDE.custom}">My targets (${nC})</button>`;
+  bar.innerHTML=`<span class="msg" style="margin:0">Show:</span>`+G.map(([g,,short,c])=>
+    `<button class="chip ${c}" type="button" data-g="${g}" aria-pressed="${!HIDE[g]}">${short} (${RES.rows.filter(r=>grpOf(r)===g).length})</button>`).join('');
 }
 function sortedRows(){
   const hide=$('hideno').checked;
@@ -417,13 +421,14 @@ function panBadges(r){
 function renderTable(){
   {const P=RES.rows.filter(r=>!r.tg.custom&&r.tg.vsx!==undefined), n=P.filter(r=>r.tg.vsx===null).length;
    $('vsxnote').textContent=P.length?`${n} of ${P.length} Pandora targets are not in the AAVSO Variable Star Index (VSX) under any name and are marked "Not in VSX". Observations of a star can be submitted to AAVSO under a VSX name only once it has a VSX entry. The other ${P.length-n} show their VSX variability type (EP = exoplanet transit).`:'';}
-  const R=RES,P=R.P,rows=sortedRows(),grouped=CUSTOM.length>0;
+  const R=RES,P=R.P,rows=sortedRows(),grouped=GRPS.filter(([g])=>R.rows.some(r=>grpOf(r)===g)).length>1;
   const cols=[['','sel'],['Target','name'],['RA / Dec (J2000)','ra'],['V','vm'],['Meridian transit','merid'],['Exoplanet transit tonight','tr'],['Moon sep.','sep']];
   let h='<thead><tr>'+cols.map(([t,k])=>`<th data-k="${k}" class="${SORT.key===k?'sorted '+(SORT.asc?'asc':''):''}">${t}</th>`).join('')+'</tr></thead>';
   const rowHtml=r=>{
     const id=r.tg.name, col=selectColor(id), up=r.hours>0;
     const tr=`${fmtT(r.trMs,P,true)} <span class="foot">(${r.trAlt.toFixed(0)}&deg;)</span>`+(r.trIn?'':' <span class="foot">outside dark</span>');
-    return `<tr class="${up?'':'dim'}${r.pan&&r.pan.length?' pan':''}"><td><input type="checkbox" class="chk" data-id="${escapeAttr(id)}" ${SEL.has(id)?'checked':''} aria-label="Plot ${escapeAttr(id)}"></td>`+
+    const nv=r.panLeft&&r.panLeft[0], tip=nv?`Pandora main target. ${nv.s<=R.sset?'Visit in progress':'Next visit'}: ${fmtDT(nv.s,P)} - ${fmtDT(nv.e,P)} ${tzLabel(P)}`+(r.panLeft.length>1?` (${r.panLeft.length-1} more scheduled)`:''):'';
+    return `<tr class="${up?'':'dim'}${r.pan&&r.pan.length?' pan':''}"${tip?` title="${escapeAttr(tip)}"`:''}><td><input type="checkbox" class="chk" data-id="${escapeAttr(id)}" ${SEL.has(id)?'checked':''} aria-label="Plot ${escapeAttr(id)}"></td>`+
       `<td>${col?`<span class="swatch" style="background:var(${col})"></span>`:''}${escapeHtml(r.tg.name)}${panBadges(r)}${toiBadge(r.tg)}${vsxBadge(r.tg)}${r.tg.custom?`<button class="small rm" type="button" data-rm="${CUSTOM.indexOf(r.tg)}" aria-label="Remove ${escapeAttr(r.tg.name)}" title="Remove this target">&times;</button>`:''}</td>`+
       `<td>${hms(r.tg.ra,true)} ${hms(r.tg.dec,false)}</td>`+
       `<td>${vCell(r.tg)}</td>`+
@@ -432,9 +437,11 @@ function renderTable(){
   if(!rows.length){ h+='<tbody><tr><td colspan="7" class="msg">No targets match your search and filters.</td></tr></tbody>'; }
   else if(!grouped){ h+='<tbody>'+rows.map(rowHtml).join('')+'</tbody>'; }
   else {
-    [['custom','My targets (uploaded CSV)'],['pandora','Pandora targets']].forEach(([g,title])=>{
+    GRPS.forEach(([g,title])=>{
       if(HIDE[g])return;
       const all=R.rows.filter(r=>grpOf(r)===g), shown=rows.filter(r=>grpOf(r)===g);
+      if(!all.length)return;
+      if(g==='main'){const end=Math.max(...SCHED.weeks.map(w=>w.e));title+=` <span class="foot" style="font-weight:400">(visits still to come, schedules to ${fmtDT(end,P).replace(/ \d\d:\d\d$/,'')}; hover a row for its next visit)</span>`;}
       h+=`<tbody class="grp grp-${g}"><tr class="grphead"><td colspan="7"><b>${title}</b> `+
          `<span class="foot">${all.length} targets, ${all.filter(r=>r.hours>0).length} observable in the dark window${shown.length<all.length?`, ${shown.length} shown`:''}</span> `+
          `<button class="small" type="button" data-grp="${g}">Plot the ${topN()} visible longest</button></td></tr>`+shown.map(rowHtml).join('')+'</tbody>';
@@ -680,7 +687,7 @@ $('csv').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileRe
     setStatus(msg,res.skipped.length>0);
   }catch(err){setStatus(err.message,true);}};
   rd.readAsText(f);e.target.value='';};
-$('csvclear').onclick=()=>{CUSTOM.forEach(c=>SEL.delete(c.name));CUSTOM=[];HIDE={pandora:false,custom:false};$('csvclear').hidden=true;saveCustom();if(RES)run(true);setStatus('Custom targets removed.');};
+$('csvclear').onclick=()=>{CUSTOM.forEach(c=>SEL.delete(c.name));CUSTOM=[];HIDE={main:false,pandora:false,custom:false};$('csvclear').hidden=true;saveCustom();if(RES)run(true);setStatus('Custom targets removed.');};
 $('csvtpl').onclick=()=>{
   const txt='name,ra,dec\r\nExample target 1,10:12:45.3,-11:08:09\r\nExample target 2,153.1888,36.05\r\n';
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download='my_targets_template.csv';
@@ -753,8 +760,8 @@ $('prev').onclick=()=>shiftNight(-1);
 $('next').onclick=()=>shiftNight(1);
 $('date').onchange=()=>{if($('lat').value&&$('lon').value)run(true);};
 $('onlytr').onchange=()=>{if(RES){renderTable();drawChart();}};
-$('grpbar').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b||!RES)return;const g=b.dataset.g,o=g==='pandora'?'custom':'pandora';
-  HIDE[g]=!HIDE[g]; if(HIDE[g]&&HIDE[o])HIDE[o]=false; render();});
+$('grpbar').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b||!RES)return;const g=b.dataset.g;
+  HIDE[g]=!HIDE[g]; if(GRPS.every(([k])=>HIDE[k]||!RES.rows.some(r=>grpOf(r)===k)))HIDE[g]=false; render();});
 $('panlist').addEventListener('click',e=>{const b=e.target.closest('button[data-plot]');if(!b)return;const id=b.getAttribute('data-plot');if(SEL.has(id))SEL.delete(id);else SEL.add(id);render();});
 $('trlist').addEventListener('click',e=>{const b=e.target.closest('button[data-plot]');if(!b)return;const id=b.getAttribute('data-plot');if(SEL.has(id))SEL.delete(id);else SEL.add(id);render();});
 {try{const v=parseInt(localStorage.getItem('pt_topn'),10);if(v>=1&&v<=99)$('topn').value=v;}catch(e){}}
@@ -769,7 +776,7 @@ $('tbl').addEventListener('click',e=>{
   if(th&&th.dataset.k&&th.dataset.k!=='sel'){const k=th.dataset.k;if(SORT.key===k)SORT.asc=!SORT.asc;else{SORT={key:k,asc:k==='name'||k==='rise'||k==='set'||k==='merid'};}renderTable();return;}
   const rb=e.target.closest('button[data-rm]');
   if(rb){const i=+rb.dataset.rm;if(i>=0&&i<CUSTOM.length){SEL.delete(CUSTOM[i].name);CUSTOM.splice(i,1);
-    if(!CUSTOM.length){HIDE={pandora:false,custom:false};$('csvclear').hidden=true;}saveCustom();run(true);}return;}
+    if(!CUSTOM.length){HIDE={main:false,pandora:false,custom:false};$('csvclear').hidden=true;}saveCustom();run(true);}return;}
   const gb=e.target.closest('button[data-grp]');
   if(gb){const g=gb.dataset.grp;SEL=new Set(topObs(RES.rows.filter(r=>grpOf(r)===g),topN()));render();return;}
   const cb=e.target.closest('input[data-id]');
