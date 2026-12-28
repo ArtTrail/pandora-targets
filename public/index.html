@@ -88,6 +88,20 @@ tr.pan td{background:var(--pan-bg)}
 .badge.toi{color:var(--accent);border-color:var(--accent);font-weight:600}
 .chk{width:18px;height:18px;min-height:0;padding:0}
 @media (max-width:640px){canvas{height:340px}}
+dialog#corrdlg{width:min(1000px,96vw);max-height:90vh;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--fg)}
+dialog#corrdlg::backdrop{background:rgba(0,0,0,.5)}
+.dlgbody{padding:16px 18px;overflow:auto;max-height:calc(90vh - 62px)}
+.dlgfoot{display:flex;justify-content:flex-end;padding:10px 18px;border-top:1px solid var(--line)}
+.corr{border-top:1px solid var(--line);padding:12px 4px;border-radius:6px}
+.corr.hl{outline:2px solid var(--accent)}
+.corr h3{margin:0 0 6px;font-size:1rem}
+.corr p{margin:0 0 8px}
+.ctabwrap{overflow-x:auto}
+.ctab{border-collapse:collapse;font-size:.86rem;min-width:100%}
+.ctab th,.ctab td{padding:4px 10px 4px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.ctab th{position:static;cursor:default;text-transform:none;letter-spacing:0;font-size:.8rem}
+.ctab td:first-child{white-space:nowrap;color:var(--muted)}
+.linkbtn{background:none;border:none;padding:0;min-height:0;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit}
 </style>
 </head>
 <body>
@@ -126,7 +140,7 @@ tr.pan td{background:var(--pan-bg)}
 
   <div class="card" id="pancard" hidden style="border-left:4px solid var(--pan)"><h2>Being observed by Pandora on this night</h2><div id="panlist"></div></div>
 
-  <div class="card" id="trcard" hidden><h2>Possible exoplanet transits on this night</h2><div id="trlist"></div></div>
+  <div class="card" id="trcard" hidden><div class="row" style="justify-content:space-between;align-items:baseline;margin:0 0 8px"><h2 style="margin:0">Possible exoplanet transits on this night</h2><button class="small" data-corr="" hidden>Ephemeris corrections</button></div><div id="trlist"></div></div>
 
   <div class="card">
     <div class="chartbox"><canvas id="chart"></canvas><div class="tip" id="tip"></div></div>
@@ -160,12 +174,16 @@ tr.pan td{background:var(--pan-bg)}
 
 <div class="card foot">
   <p><b>Notes.</b> This is ground-site visibility only; it does not say whether the Pandora satellite itself can see a target from its orbit. Times are accurate to about a minute. Sun and Moon use low-precision formulas, target positions are precessed from J2000 to the date, and atmospheric refraction is ignored. Moon separation is measured at the target&rsquo;s highest point during the dark window.</p>
-  <p><b>Transits.</b> Transit predictions use each planet&rsquo;s period and mid-transit time from the NASA Exoplanet Archive (confirmed planets) or the TESS Objects of Interest list (unconfirmed candidates, which may turn out to be false positives). Exception: GJ&nbsp;436&nbsp;b uses the Kokori et&nbsp;al. (2023) linear ephemeris, because the archive&rsquo;s default row pairs a linear-fit epoch with a period from a two-planet dynamical model, which puts 2026 transits about 55 minutes early. Times are converted from barycentric to Earth UTC. Ingress and egress are first and last contact (the full transit duration). Ephemerides drift as errors accumulate, so each prediction shows its estimated timing uncertainty; widen your window when it is large. &ldquo;Full transit + baseline&rdquo; means the whole transit plus at least 30 minutes before and after are inside your dark window and above your minimum altitude. Not every target has a known transiting planet.</p>
+  <p><b>Transits.</b> Transit predictions use each planet&rsquo;s period and mid-transit time from the NASA Exoplanet Archive (confirmed planets) or the TESS Objects of Interest list (unconfirmed candidates, which may turn out to be false positives). Every archive ephemeris was checked against the other published ephemerides in the archive. Where the archive&rsquo;s values are wrong for prediction (for example, a period and a mid-transit time taken from two different papers), this page uses a published ephemeris instead, and planets whose transit times vary too much for a fixed period get no predictions. <button class="small" data-corr="" hidden>Ephemeris corrections</button> lists each change, the reason and the papers. Times are converted from barycentric to Earth UTC. Ingress and egress are first and last contact (the full transit duration). Ephemerides drift as errors accumulate, so each prediction shows its estimated timing uncertainty; widen your window when it is large. &ldquo;Full transit + baseline&rdquo; means the whole transit plus at least 30 minutes before and after are inside your dark window and above your minimum altitude. Not every target has a known transiting planet.</p>
   <p><b>Pandora schedule.</b> &ldquo;Pandora observing&rdquo; marks a target that is Pandora&rsquo;s main target at some time between sunset and sunrise on the chosen night. Visit times are read from the Pandora team&rsquo;s weekly schedule charts (about &plusmn;15 minutes); short fill-in observations are not shown. &ldquo;Simultaneous&rdquo; means Pandora is on the target while it is above your minimum altitude in your dark window, so you can observe it at the same time. Schedules change; nights outside the loaded weeks say so.</p>
   <p>The target list merges the Pandora exoplanet host stars with additional targets from Pandora observing schedules. Coordinates come from SIMBAD and the NASA Exoplanet Archive (proper-motion corrected to J2000). This page is an unofficial planning aid and is not affiliated with NASA or the Pandora mission. Your location is used only in your browser and is never sent anywhere. Targets you upload are saved only in this browser so they are there next time; the Remove buttons erase them.</p>
   <p>CSV format for custom targets: header row with <code>name,ra,dec</code>. RA in hours as <code>hh:mm:ss</code> or in decimal degrees; Dec as <code>&plusmn;dd:mm:ss</code> or decimal degrees; coordinates in J2000. The CSV template button downloads an example file. Rows that cannot be read are skipped and reported after upload.</p>
 </div>
 </div>
+
+<dialog id="corrdlg" aria-labelledby="corrttl"><div class="dlgbody"><h2 id="corrttl">Ephemeris corrections</h2>
+<p class="foot" style="font-size:.88rem">Transit predictions on this page come from the NASA Exoplanet Archive. Each one was compared with every other published ephemeris the archive holds for the same planet (December 2026). The planets below are the ones where the archive&rsquo;s values are wrong for predicting transits; this page uses the published values shown instead, or gives no predictions. All times are BJD<sub>TDB</sub>. Paper links open the NASA ADS abstract.</p>
+<div id="corrlist"></div></div><form method="dialog" class="dlgfoot"><button class="primary">Close</button></form></dialog>
 
 <script>
 "use strict";
@@ -247,7 +265,7 @@ function findTransits(eph,pr,lat,lon,dusk,dawn,minAlt,twi){
       if(cls==='none') why=sunAlt(lat,lon,jm)>=twi?'the sky is not dark enough':'the target is below your minimum altitude';
       const known=(e.t0Err>0||e.perErr>0);
       const sigMin=Math.sqrt(e.t0Err*e.t0Err+n*n*e.perErr*e.perErr)*1440;
-      out.push({pl:e.pl,status:e.status,per:e.per,ing,mid,egr,dur:e.dur,depth:e.depth_ppt,altMid,cover,pre,post,cls,why,fo,lo,known,sigMin});
+      out.push({pl:e.pl,status:e.status,per:e.per,ref:e.ref||'',corrected:!!e.corrected,spreadMin:e.spreadMin||0,ing,mid,egr,dur:e.dur,depth:e.depth_ppt,altMid,cover,pre,post,cls,why,fo,lo,known,sigMin});
     }
   });
   return out;
@@ -311,7 +329,7 @@ function computeNight(P){
     const panLeft=tg.custom?[]:SCHED.visits.filter(v=>v.e>sset&&(v.target===tg.name||panKey(v.chart)===panKey(tg.name))).sort((a,b)=>a.s-b.s);
     let simMin=0,simF=null,simL=null;
     if(pan.length)samples.forEach((t,i)=>{if(alts[i]>=minAlt&&pan.some(v=>t>=v.s&&t<=v.e)){simMin+=nowStep/60000;if(simF===null)simF=t;simL=t;}});
-    return {tg,pr,alts,max,maxT:samples[maxI],transits,hasEph:!!eph,hours,pan,panLeft,simMin,simF,simL,first:first===null?null:samples[first],last:last===null?null:samples[last],
+    return {tg,pr,alts,max,maxT:samples[maxI],transits,hasEph:!!eph,noPred:!!eph&&!eph.length,hours,pan,panLeft,simMin,simF,simL,first:first===null?null:samples[first],last:last===null?null:samples[last],
       upAtDusk:alts[0]>=minAlt, upAtDawn:alts[alts.length-1]>=minAlt, trMs,trAlt,sep,ints,
       trIn: trMs>=dusk&&trMs<=dawn};
   });
@@ -452,6 +470,7 @@ function renderTable(){
 function transitCell(r,P){
   if(r.tg.custom)return '<span class="foot">transit data not available for uploaded targets</span>';
   if(!r.hasEph)return '<span class="foot">no known transiting planet</span>';
+  if(r.noPred){const c=CHANGES.find(c=>c.target===r.tg.name);return `<span class="foot">transit times vary; no predictions</span>`+(c?` <button class="linkbtn" data-corr="${escapeAttr(c.pl)}">why</button>`:'');}
   if(!r.transits.length)return '<span class="foot">none in dark window</span>';
   return r.transits.map(t=>`<div><span class="tag ${TCLS[t.cls][1]}">${TCLS[t.cls][0]}</span> ${escapeHtml(t.pl)} ${fmtT(t.ing,P,true)}&ndash;${fmtT(t.egr,P,true)}</div>`).join('');
 }
@@ -485,7 +504,8 @@ function renderTransits(){
   const item=({r,t})=>{
     const c=TCLS[t.cls];
     const unc=!t.known?'timing uncertainty not listed':('timing &plusmn;'+(t.sigMin<1?'&lt;1':Math.round(t.sigMin))+' min');
-    const warn=(!t.known||t.sigMin>15)?' <span class="tag warn">check ephemeris</span>':'';
+    const warn=(!t.known||t.sigMin>15||t.spreadMin>15)?' <span class="tag warn">check ephemeris</span>':'';
+    const corr=t.corrected?` <button class="linkbtn" data-corr="${escapeAttr(t.pl)}">ephemeris corrected: ${escapeHtml(t.ref)}</button>.`+(t.spreadMin>15?` Published ephemerides differ by up to about ${Math.round(t.spreadMin/60)} h.`:''):'';
     let detail=`${t.dur.toFixed(2)} h long`+(t.depth?`, depth about ${t.depth>=10?t.depth.toFixed(0):t.depth.toFixed(1)} ppt`:'')+`, altitude ${t.altMid.toFixed(0)}&deg; at mid-transit`;
     if(t.cls==='partial')detail+=`, observable ${fmtT(t.fo,P,true)}&ndash;${fmtT(t.lo,P,true)}`;
     if(t.cls==='none')detail+=`, but ${t.why}`;
@@ -494,7 +514,7 @@ function renderTransits(){
       `<span class="tag ${c[1]}">${c[0]}</span>`+
       `<span class="tm">ingress <b>${fmtT(t.ing,P,true)}</b> &middot; mid <b>${fmtT(t.mid,P,true)}</b> &middot; egress <b>${fmtT(t.egr,P,true)}</b> ${tzLabel(P)}</span>`+
       `<button class="small" data-plot="${escapeAttr(r.tg.name)}">${SEL.has(r.tg.name)?'Hide from chart':'Plot'}</button>`+
-      `<span class="meta">${detail}. ${escapeHtml(t.status)}; ${unc}.${warn}</span></div>`;
+      `<span class="meta">${detail}. ${escapeHtml(t.status)}; ${unc}.${corr}${warn}</span></div>`;
   };
   const good=ev.filter(x=>x.t.cls!=='none'), bad=ev.filter(x=>x.t.cls==='none');
   $('trcard').hidden=false;
@@ -792,11 +812,39 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{if(RE
   if(!isNaN(parseCoord($('lat').value,'N','S'))&&!isNaN(parseCoord($('lon').value,'E','W')))run(true);}));
 
 /* ---------- init ---------- */
+/* ---------- ephemeris corrections pop-up ---------- */
+let CHANGES=[];
+function fmtErr(x){if(!x)return 'no uncertainty given';const d=Math.max(0,1-Math.floor(Math.log10(x)));return '&plusmn; '+x.toFixed(d);}
+function refLink(r){return `<a href="${escapeAttr(r.url)}" target="_blank" rel="noopener">${escapeHtml(r.name)}</a>`;}
+function fmtShift(min){const a=Math.abs(min);return a<120?Math.round(a)+' min':a<2880?(a/60).toFixed(1)+' h':(a/1440).toFixed(1)+' days';}
+function corrShift(c){ // archive vs used-here prediction for the first transit after the selected date
+  const v=$('date').value, ms=v?Date.parse(v+'T12:00:00Z'):Date.now(), jd=jdOf(ms), w=c.was, n=c.now;
+  const tNew=n.t0+Math.ceil((jd-n.t0)/n.per)*n.per, tOld=w.t0+Math.round((tNew-w.t0)/w.per)*w.per, d=(tOld-tNew)*1440;
+  return `For the first transit after ${escapeHtml(v||'today')}, the archive values predict mid-transit <b>${fmtShift(d)} ${d<0?'earlier':'later'}</b> than the values used here.`;
+}
+function openCorr(pl){
+  $('corrlist').innerHTML=CHANGES.map(c=>{
+    const id='corr-'+c.pl.replace(/[^A-Za-z0-9]/g,'_');
+    if(c.action==='removed')return `<div class="corr" id="${id}" data-pl="${escapeAttr(c.pl)}"><h3>${escapeHtml(c.pl)} <span class="tag bad">no predictions</span></h3><p>${escapeHtml(c.why)}</p><p class="foot">References: ${c.refs.map(refLink).join('; ')}</p></div>`;
+    const w=c.was,n=c.now, src=w.perRef.name===w.t0Ref.name?refLink(w.perRef):`period: ${refLink(w.perRef)}<br>T0: ${refLink(w.t0Ref)}`;
+    return `<div class="corr" id="${id}" data-pl="${escapeAttr(c.pl)}"><h3>${escapeHtml(c.pl)} <span class="tag warn">replaced</span></h3><p>${escapeHtml(c.why)}</p>`+
+      `<div class="ctabwrap"><table class="ctab"><tr><th></th><th>Period (days)</th><th>Mid-transit T0 (BJD<sub>TDB</sub>)</th><th>Source</th></tr>`+
+      `<tr><td>Archive values</td><td>${w.per} ${fmtErr(w.perErr)}</td><td>${w.t0} ${fmtErr(w.t0Err)}</td><td>${src}</td></tr>`+
+      `<tr><td><b>Used here</b></td><td>${n.per} ${fmtErr(n.perErr)}</td><td>${n.t0} ${fmtErr(n.t0Err)}</td><td>${refLink(n.ref)}</td></tr></table></div>`+
+      `<p class="foot" style="margin-top:6px">${corrShift(c)}</p></div>`;
+  }).join('');
+  const dlg=$('corrdlg'); dlg.showModal(); $('corrlist').parentElement.scrollTop=0;
+  if(pl){const el=[...document.querySelectorAll('.corr')].find(e=>e.dataset.pl===pl);if(el){el.classList.add('hl');el.scrollIntoView({block:'start'});}}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-corr]');if(b)openCorr(b.dataset.corr);});
+
 (async function(){
   try{localStorage.removeItem('theme');}catch(e){}
   setTonight();
   try{const r=await fetch('targets.json',{cache:'no-cache'});TARGETS=await r.json();}catch(e){setStatus('Could not load the target list.',true);return;}
   try{const r=await fetch('ephemeris.json',{cache:'no-cache'});EPH=await r.json();}catch(e){EPH={};}
+  try{const r=await fetch('ephemeris_changes.json',{cache:'no-cache'});CHANGES=(await r.json()).changes||[];}catch(e){CHANGES=[];}
+  document.querySelectorAll('button[data-corr=""]').forEach(b=>{b.hidden=!CHANGES.length;b.textContent=`Ephemeris corrections (${CHANGES.length})`;});
   try{const r=await fetch('schedule.json',{cache:'no-cache'});const j=await r.json();
     SCHED={weeks:(j.weeks||[]).map(w=>({...w,s:Date.parse(w.from),e:Date.parse(w.to)})),visits:(j.visits||[]).map(v=>({...v,s:Date.parse(v.start),e:Date.parse(v.end)}))};}catch(e){SCHED={weeks:[],visits:[]};}
   CUSTOM=loadCustom(); if(CUSTOM.length){AUTOCUSTOM=true;$('csvclear').hidden=false;}

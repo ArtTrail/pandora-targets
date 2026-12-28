@@ -1,0 +1,359 @@
+{
+ "changes": [
+  {
+   "pl": "GJ 436 b",
+   "action": "replaced",
+   "was": {
+    "per": 2.64388312,
+    "perErr": 5.7e-07,
+    "t0": 2454510.80162,
+    "t0Err": 7e-05,
+    "perRef": {
+     "name": "Maciejewski et al. 2014",
+     "url": "https://ui.adsabs.harvard.edu/abs/2014AcA....64..323M/abstract"
+    },
+    "t0Ref": {
+     "name": "Maciejewski et al. 2014",
+     "url": "https://ui.adsabs.harvard.edu/abs/2014AcA....64..323M/abstract"
+    }
+   },
+   "now": {
+    "per": 2.643897621,
+    "perErr": 9.6e-08,
+    "t0": 2455290.751684,
+    "t0Err": 5.2e-05,
+    "ref": {
+     "name": "Kokori et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K/abstract"
+    }
+   },
+   "why": "The archive row takes T0 from the paper's linear fit (its Table 2) but the period from its two-planet dynamical model (its Table 3, 2.64388312 d, an osculating period for JD 2455959). The same paper's linear period is 2.64389754 d. Mixing them puts 2026 transits about 55 minutes early. Turner et al. 2016, Lanotte et al. 2014, Maxted et al. 2022 and Mukherjee et al. 2025 agree with the replacement within 2 minutes. Reported by a user."
+  },
+  {
+   "pl": "HAT-P-11 b",
+   "action": "replaced",
+   "was": {
+    "per": 4.888,
+    "perErr": 0.0001,
+    "t0": 2454957.8132067,
+    "t0Err": 5.3e-06,
+    "perRef": {
+     "name": "An et al. 2025",
+     "url": "https://ui.adsabs.harvard.edu/abs/2025AJ....169...22A/abstract"
+    },
+    "t0Ref": {
+     "name": "Bourrier et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023A&A...669A..63B/abstract"
+    }
+   },
+   "now": {
+    "per": 4.88780201,
+    "perErr": 1.7e-07,
+    "t0": 2455798.515261,
+    "t0Err": 2.3e-05,
+    "ref": {
+     "name": "Kokori et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K/abstract"
+    }
+   },
+   "why": "The archive takes the period from An et al. 2025, where it is given only as 4.888 d, and the T0 from Bourrier et al. 2023, whose own period is 4.887802443 d. Propagated to 2026 the mix is about 6 hours late. The 16 other published ephemerides in the archive agree with the replacement within 4 minutes (one 2010 paper: 28 minutes)."
+  },
+  {
+   "pl": "HAT-P-26 b",
+   "action": "replaced",
+   "was": {
+    "per": 4.23452,
+    "perErr": 1.5e-05,
+    "t0": 2456901.059458,
+    "t0Err": 9.4e-05,
+    "perRef": {
+     "name": "Stassun et al. 2017",
+     "url": "https://ui.adsabs.harvard.edu/abs/2017AJ....153..136S/abstract"
+    },
+    "t0Ref": {
+     "name": "Kokori et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K/abstract"
+    }
+   },
+   "now": {
+    "per": 4.2345002,
+    "perErr": 6.4e-07,
+    "t0": 2456901.059458,
+    "t0Err": 9.4e-05,
+    "ref": {
+     "name": "Kokori et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K/abstract"
+    }
+   },
+   "why": "The archive takes the period from Stassun et al. 2017 (4.23452 d, 5 decimals) and the T0 from Kokori et al. 2023. The replacement uses Kokori et al. 2023 for both. Stevenson et al. 2016, Mancini et al. 2022, Ivshina & Winn 2022 and A-thano et al. 2023 agree with it within 5 minutes."
+  },
+  {
+   "pl": "TOI-2076 b",
+   "action": "replaced",
+   "was": {
+    "per": 10.35504,
+    "perErr": 0.00014,
+    "t0": 2458805.85425,
+    "t0Err": 0.00029,
+    "perRef": {
+     "name": "Wang et al. 2026",
+     "url": "https://ui.adsabs.harvard.edu/abs/2026NatAs..10..818W/abstract"
+    },
+    "t0Ref": {
+     "name": "Kokori et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K/abstract"
+    }
+   },
+   "now": {
+    "per": 10.355096,
+    "perErr": 1.8e-05,
+    "t0": 2458743.744,
+    "t0Err": 0.001,
+    "ref": {
+     "name": "Polanski et al. 2024",
+     "url": "https://ui.adsabs.harvard.edu/abs/2024ApJS..272...32P/abstract"
+    }
+   },
+   "why": "The archive takes the period from Wang et al. 2026 and the T0 from Kokori et al. 2023, which has its own, different period. The replacement uses one paper for both. Published ephemerides for this planet do not agree: for late 2026 they span about 5 hours (Osborn et al. 2022 and Frazier et al. 2023 are within 20 minutes of the replacement; Kokori et al. 2023 and ExoFOP are 2 to 5 hours later). Allow a wide window."
+  },
+  {
+   "pl": "TOI-2076 c",
+   "action": "replaced",
+   "was": {
+    "per": 21.01447,
+    "perErr": 0.0006,
+    "t0": 2458834.6615,
+    "t0Err": 0.0005,
+    "perRef": {
+     "name": "Wang et al. 2026",
+     "url": "https://ui.adsabs.harvard.edu/abs/2026NatAs..10..818W/abstract"
+    },
+    "t0Ref": {
+     "name": "Hedges et al. 2021",
+     "url": "https://ui.adsabs.harvard.edu/abs/2021AJ....162...54H/abstract"
+    }
+   },
+   "now": {
+    "per": 21.015327,
+    "perErr": 2.3e-05,
+    "t0": 2458748.68944,
+    "t0Err": 0.00063,
+    "ref": {
+     "name": "Polanski et al. 2024",
+     "url": "https://ui.adsabs.harvard.edu/abs/2024ApJS..272...32P/abstract"
+    }
+   },
+   "why": "The archive takes the period from Wang et al. 2026 and the T0 from Hedges et al. 2021. Propagated to 2026 the mix is off by almost 2 days. The replacement uses one paper for both; ExoFOP agrees within 2 minutes and Osborn et al. 2022 within 24 minutes."
+  },
+  {
+   "pl": "TOI-2076 d",
+   "action": "replaced",
+   "was": {
+    "per": 35.12803,
+    "perErr": 0.00059,
+    "t0": 2458837.9363,
+    "t0Err": 0.0009,
+    "perRef": {
+     "name": "Wang et al. 2026",
+     "url": "https://ui.adsabs.harvard.edu/abs/2026NatAs..10..818W/abstract"
+    },
+    "t0Ref": {
+     "name": "Hedges et al. 2021",
+     "url": "https://ui.adsabs.harvard.edu/abs/2021AJ....162...54H/abstract"
+    }
+   },
+   "now": {
+    "per": 35.125686,
+    "perErr": 8.6e-05,
+    "t0": 2458938.2931,
+    "t0Err": 0.0014,
+    "ref": {
+     "name": "Polanski et al. 2024",
+     "url": "https://ui.adsabs.harvard.edu/abs/2024ApJS..272...32P/abstract"
+    }
+   },
+   "why": "The archive takes the period from Wang et al. 2026 and the T0 from Hedges et al. 2021. Propagated to 2026 the mix is off by about 5 days. The replacement uses one paper for both; ExoFOP agrees within 4 minutes and Osborn et al. 2022 within 35 minutes."
+  },
+  {
+   "pl": "TOI-2076 e",
+   "action": "replaced",
+   "was": {
+    "per": 3.0223753,
+    "perErr": 7.9e-06,
+    "t0": 2458740.21306,
+    "t0Err": 0.00081,
+    "perRef": {
+     "name": "Wang et al. 2026",
+     "url": "https://ui.adsabs.harvard.edu/abs/2026NatAs..10..818W/abstract"
+    },
+    "t0Ref": {
+     "name": "Barber et al. 2025",
+     "url": "https://ui.adsabs.harvard.edu/abs/2025AJ....170...32B/abstract"
+    }
+   },
+   "now": {
+    "per": 3.0223445,
+    "perErr": 3.3e-06,
+    "t0": 2458740.21306,
+    "t0Err": 0.00081,
+    "ref": {
+     "name": "Barber et al. 2025",
+     "url": "https://ui.adsabs.harvard.edu/abs/2025AJ....170...32B/abstract"
+    }
+   },
+   "why": "The archive takes the period from Wang et al. 2026 and the T0 from Barber et al. 2025. The replacement uses Barber et al. 2025 for both (the only other published ephemeris in the archive). The two differ by about 40 minutes in late 2026."
+  },
+  {
+   "pl": "TOI-270 b",
+   "action": "replaced",
+   "was": {
+    "per": 3.35992,
+    "perErr": 5e-05,
+    "t0": 2458461.01464,
+    "t0Err": 0.00084,
+    "perRef": {
+     "name": "Kaye et al. 2022",
+     "url": "https://ui.adsabs.harvard.edu/abs/2022MNRAS.510.5464K/abstract"
+    },
+    "t0Ref": {
+     "name": "Kaye et al. 2022",
+     "url": "https://ui.adsabs.harvard.edu/abs/2022MNRAS.510.5464K/abstract"
+    }
+   },
+   "now": {
+    "per": 3.360156,
+    "perErr": 1.2e-05,
+    "t0": 2458891.1154,
+    "t0Err": 0.0013,
+    "ref": {
+     "name": "Kokori et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K/abstract"
+    }
+   },
+   "why": "The archive's Kaye et al. 2022 period (3.35992 d) puts 2026 transits about 5 hours early compared with Van Eylen et al. 2021, Kokori et al. 2023 and ExoFOP, which agree with each other within 10 minutes."
+  },
+  {
+   "pl": "TOI-270 d",
+   "action": "replaced",
+   "was": {
+    "per": 11.38194,
+    "perErr": 0.00011,
+    "t0": 2458469.33823,
+    "t0Err": 0.00032,
+    "perRef": {
+     "name": "Kaye et al. 2022",
+     "url": "https://ui.adsabs.harvard.edu/abs/2022MNRAS.510.5464K/abstract"
+    },
+    "t0Ref": {
+     "name": "Kaye et al. 2022",
+     "url": "https://ui.adsabs.harvard.edu/abs/2022MNRAS.510.5464K/abstract"
+    }
+   },
+   "now": {
+    "per": 11.379568,
+    "perErr": 1.2e-05,
+    "t0": 2458776.58464,
+    "t0Err": 0.00037,
+    "ref": {
+     "name": "Kokori et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K/abstract"
+    }
+   },
+   "why": "The archive's Kaye et al. 2022 period (11.38194 d) puts 2026 transits about 15 hours late compared with Van Eylen et al. 2021 and Kokori et al. 2023, which agree with each other within 6 minutes (ExoFOP: 45 minutes)."
+  },
+  {
+   "pl": "TOI-674 b",
+   "action": "replaced",
+   "was": {
+    "per": 1.977143,
+    "perErr": 3e-06,
+    "t0": 2458641.404552,
+    "t0Err": 0.000102,
+    "perRef": {
+     "name": "Murgas et al. 2021",
+     "url": "https://ui.adsabs.harvard.edu/abs/2021A&A...653A..60M/abstract"
+    },
+    "t0Ref": {
+     "name": "Murgas et al. 2021",
+     "url": "https://ui.adsabs.harvard.edu/abs/2021A&A...653A..60M/abstract"
+    }
+   },
+   "now": {
+    "per": 1.9771642,
+    "perErr": 5.1e-07,
+    "t0": 2458862.847755,
+    "t0Err": 8.8e-05,
+    "ref": {
+     "name": "Kokori et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K/abstract"
+    }
+   },
+   "why": "The archive's Murgas et al. 2021 ephemeris is about 45 minutes early in late 2026 compared with Kokori et al. 2023 and ExoFOP, which agree with each other within 2 minutes."
+  },
+  {
+   "pl": "TOI-1670 c",
+   "action": "replaced",
+   "was": {
+    "per": 40.74976,
+    "perErr": 2.2e-05,
+    "t0": 2458750.88286,
+    "t0Err": 0.00085,
+    "perRef": {
+     "name": "Tran et al. 2022",
+     "url": "https://ui.adsabs.harvard.edu/abs/2022AJ....163..225T/abstract"
+    },
+    "t0Ref": {
+     "name": "Tran et al. 2022",
+     "url": "https://ui.adsabs.harvard.edu/abs/2022AJ....163..225T/abstract"
+    }
+   },
+   "now": {
+    "per": 40.750145,
+    "perErr": 2.5e-05,
+    "t0": 2459402.88333,
+    "t0Err": 0.00024,
+    "ref": {
+     "name": "Lubin et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023ApJ...959L...5L/abstract"
+    }
+   },
+   "why": "The archive's Tran et al. 2022 ephemeris is about 34 minutes early in late 2026 compared with Lubin et al. 2023 and ExoFOP, which agree with each other within 2 minutes."
+  },
+  {
+   "pl": "TOI-216.01 and TOI-216.02",
+   "target": "TOI-216 c",
+   "action": "removed",
+   "refs": [
+    {
+     "name": "Dawson et al. 2021",
+     "url": "https://ui.adsabs.harvard.edu/abs/2021AJ....161..161D/abstract"
+    },
+    {
+     "name": "Kipping et al. 2019",
+     "url": "https://ui.adsabs.harvard.edu/abs/2019MNRAS.486.4980K/abstract"
+    },
+    {
+     "name": "Kokori et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023ApJS..265....4K/abstract"
+    }
+   ],
+   "why": "TOI-216 b and c are in orbital resonance and their transit times vary strongly. The archive's default (Dawson et al. 2021) gives a period and T0 with no uncertainty, and the published fixed-period ephemerides (Kipping et al. 2019, Kokori et al. 2023, ExoFOP) predict late-2026 transits up to days apart. Use a transit-timing model from the literature instead."
+  },
+  {
+   "pl": "TOI-1338 b",
+   "target": "TOI-1338 A b",
+   "action": "removed",
+   "refs": [
+    {
+     "name": "Kostov et al. 2020",
+     "url": "https://ui.adsabs.harvard.edu/abs/2020AJ....159..253K/abstract"
+    },
+    {
+     "name": "Standing et al. 2023",
+     "url": "https://ui.adsabs.harvard.edu/abs/2023NatAs...7..702S/abstract"
+    }
+   ],
+   "why": "TOI-1338 b orbits a pair of stars (circumbinary), so its transit times shift by days from one transit to the next. A fixed period and T0 cannot predict them."
+  }
+ ]
+}

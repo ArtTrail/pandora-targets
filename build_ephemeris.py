@@ -1,4 +1,4 @@
-# Builds public/ephemeris.json: transit ephemerides for Pandora Targets from the NASA Exoplanet Archive
+# Builds ephemeris_archive.json (archive values, unchanged; apply_ephemeris_overrides.py then writes public/ephemeris.json): transit ephemerides for Pandora Targets from the NASA Exoplanet Archive
 # (pscomppars = confirmed planets; toi = TESS candidates for targets with no confirmed planet).
 import requests, json, re, csv, io
 T=json.load(open('public/targets.json',encoding='utf8'))
@@ -11,11 +11,6 @@ toi=tap("select toi,tid,pl_tranmid,pl_tranmiderr1,pl_orbper,pl_orbpererr1,pl_tra
 f=lambda x:float(x) if x not in ('',None) else None
 # Hosts whose transits a fixed period + epoch cannot predict: TOI-1338 b is circumbinary (transit times shift by days).
 NO_LINEAR={'TOI-1338 A'}
-# Planets whose archive default ephemeris is wrong for prediction, replaced with a published linear ephemeris (BJD_TDB).
-# GJ 436 b: the default row (Maciejewski et al. 2014) pairs T0 from that paper's linear fit (Table 2) with the
-# osculating period of its two-planet dynamical model (Table 3, 2.64388312 d); propagated to 2026 that puts mid-transit
-# ~55 min early. Kokori et al. 2023 (ExoClock III) linear ephemeris agrees with the other recent papers within ~1 min.
-OVERRIDE={'GJ 436 b':dict(t0=2455290.751684,t0Err=0.000052,per=2.643897621,perErr=0.000000096,ref='Kokori et al. 2023')}
 out={}
 for t in T:
     n=t['name']; host=re.sub(r' [b-i]$','',re.sub(r'\s*\([^)]*\)$','',n)); hn=norm(host); res=[]
@@ -32,10 +27,8 @@ for t in T:
                 if r['tfopwg_disp'] in ('FP','FA'): continue
                 res.append(dict(pl=f"TOI-{r['toi']}",per=f(r['pl_orbper']),perErr=f(r['pl_orbpererr1']) or 0,t0=f(r['pl_tranmid']),t0Err=f(r['pl_tranmiderr1']) or 0,
                                 dur=f(r['pl_trandurh']),depth_ppt=(f(r['pl_trandep'])/1000 if f(r['pl_trandep']) else None),status='TESS candidate ('+(r['tfopwg_disp'] or 'unvetted')+')'))
-    for x in res:
-        if x['pl'] in OVERRIDE: x.update(OVERRIDE[x['pl']])
     res=[x for x in res if x['per'] and x['t0'] and x['dur']]
     if host in NO_LINEAR: res=[]
     if res: out[n]=res
-json.dump(out,open('public/ephemeris.json','w'),indent=1)
+json.dump(out,open('ephemeris_archive.json','w'),separators=(',',':'))
 for n in [t['name'] for t in T]: print(f"{n:36s}",[(x['pl'],round(x['per'],4),round(x['dur'],2),x['status'][:9]) for x in out.get(n,[])] or '-')
